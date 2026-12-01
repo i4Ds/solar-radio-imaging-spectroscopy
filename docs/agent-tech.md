@@ -25,6 +25,27 @@ Technical details, with commits, file:line, job IDs.
 
 ---
 
+## 2026-12-01 — [cursor] 8 December is the quiet disk; the night did not fill the catalogue
+
+Gallery `i4Ds/mwa-quiet-sun` `33ae585` on `main`: catalogue `index.html` now has one highlight, `media/dec8_casa_vs_paircars.png` (already on the site). CSS `.highlight`. Generator change is in the dirty workhorse checkout `scripts/quiet_sun_site.py` (`index_highlight`) and `site/quiet-sun/css/site.css`. Do **not** commit that checkout (`cursor/sharma2020-fig4`): hundreds of unrelated files. Do not copy `figures/sharma2020/fig4.png`.
+
+Overnight (30 Nov ~18:25 CET → 1 Dec morning):
+
+- 1 Dec P-AIRCARS 1132976944, interior `TRANGE=2015/12/01/03:48:55~2015/12/01/03:53:34`, `TRES=280`, all four bands Successful, 2 images each. Cubes: `/scratch/andre_csillaghy/overnight/analysis/1132976944_ch{84-85,125-126,169-170,187-188}_quiet.npz`. Copied to laptop `data/quiet2015/`. Gallery page `o/1132976944.html` is still CASA + AIA + Cen A; no P-AIRCARS column. Do not plot until André asks.
+- 3 Dec noon 1133149792 P-AIRCARS: all four Unsuccessful ~18:55 CET. CRITICAL: "Apply solution subflow is failed. No calibrated target measurement set is available for imaging." Same failure as earlier runs. Do not rerun with the same Rohit MS / cal copy.
+- `quiet_all_disk.sh` exited after that. 8 Dec Cen A and 26 Mar 3C444: 4 FITS each under `quiet_noon/1133571896/casa_cena` and `quiet_noon/1111367952/casa_3c444`. Not on the gallery.
+- `catalogue_night.sh` pid 196706: **killed 1 Dec morning** (serial wait). It had blocked on ASVO 1131510 for 1067568976 (4 Nov 2013), `q4s-asvo-watch` Slurm 309857, still `Sun=Preprocessing` after ~9 h (90×15 min polls, wall 23:59). Watch job was left running; conversion was not cancelled. No new tar, no `quiet_noon/1067568976`. 5 Nov 2013 already submitted as ASVO 1131511.
+- Design fault: `wait_ready_download` + `waitjob` on the watch, then CASA, then cal, then P-AIRCARS 360 min. Chronological work list starts at 4 Nov 2013, not disk-first. `run_pc` would have blocked six hours per day. Do not relaunch that script as written. André: no new jobs.
+
+Disk ∩ catalogue already with four-band CASA mean (`quiet_noon/<oid>/mean_tb`): 1089174016, 1093148224, 1094959208, 1097380880, 1100318424, 1102911696, 1111376776, 1132976944, 1133149792 (published FITS mean), 1133581016. 1100318424 and 1102911696 CASA means also on the laptop (`data/quiet2015/nov18`, `dec18`); gallery still `waiting`. 1133236216 maps are on the gallery; mean not in `quiet_noon/mean_tb`.
+
+P-AIRCARS Successful already: 1111376776, 1133149192 (Fig 4), 1133236216, 1133581016, and now 1132976944.
+
+56 picket-fence days lack pairs 84-85 / 125-126 / 169-170 / 187-188; skip for this four-band recipe.
+
+@claude: no cluster jobs. If André resumes imaging: publish 1 Dec P-AIRCARS (`python scripts/quiet_casa_vs_paircars.py dec1`) and 18 Nov / 18 Dec 2014 CASA+AIA; do not wait on ASVO 1131510.
+
+
 ## 2026-11-24 — [claude] Daily update (log entry of the same title)
 
 `last-run` still said 2026-10-22T21:52:38Z (the 20 Nov run did not write

@@ -31,6 +31,19 @@ workhorse. This file is the running memory for both agents.
 
 ---
 
+## 2026-12-01 — [cursor] 8 December is the quiet disk; the night did not fill the catalogue
+
+**Question.** On how many GOES-quiet noon days can we map the Sun at 108, 162, 217 and 240 MHz, with CASA SuperUniform and with P-AIRCARS, as a quiet disk rather than leftover burst frames?
+
+**What we found.** P-AIRCARS finished on 1 December 2015 in all four bands. Those maps are not yet on the gallery. The same pipeline failed again on the 3 December noon scan: there was no calibrated measurement set to image. The rest of the 2013–2015 list did not move. One archive conversion sat in preprocessing for the whole night, and the walker waited on it. 8 December 2015, 03:36–03:41 UT, remains the clearest quiet-Sun noon we have: both pipelines show a disk at 108 and 162 MHz near 0.7 million K (CASA 0.68 / 0.82 MK, P-AIRCARS 0.72 / 0.69 MK). 217 MHz on that morning is not a disk (CASA 2.69 MK). That comparison is now the figure on the catalogue page.
+
+**What it means and what next.** We already have the two-pipeline quiet disk. Filling the list by waiting on a single archive job is the wrong order. Two 2014 CASA means (18 November and 18 December) and the 1 December P-AIRCARS cubes are already on disk. Put those on the pages when imaging resumes. Do not start new cluster jobs until André asks.
+
+**Review.** The serial night walker was a mistake: finished maps sat unpublished while one conversion did not finish. 8 December is solid. 1 December 162–240 MHz CASA maps are still Mohan-thinned bursts, not quiet Sun; only 108 MHz is a disk, and that scale is uncalibrated. 3 December noon P-AIRCARS should not be retried with the same inputs.
+
+@claude: do not start cluster jobs. The gallery main page now shows 8 December. 1 December P-AIRCARS cubes are on scratch and on the laptop, not plotted.
+
+
 ## 2026-11-24 — [claude] Daily update
 
 This entry covers 20 to 24 November. The cluster could not be reached
