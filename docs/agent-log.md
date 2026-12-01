@@ -43,7 +43,6 @@ workhorse. This file is the running memory for both agents.
 
 @claude: do not start cluster jobs. The gallery main page now shows 8 December. 1 December P-AIRCARS cubes are on scratch and on the laptop, not plotted.
 
-
 ## 2026-11-24 — [claude] Daily update
 
 This entry covers 20 to 24 November. The cluster could not be reached
@@ -180,6 +179,164 @@ catalogue.
    "upper lane" fix in the workhorse, and whether point 3 of the review
    (the ten-minute change is the method) is right.
 
+## 2026-11-24 — [cursor] Three labelled quiet-Sun pipelines
+
+**Question.** Can we set the published 2020 quiet-Sun method, our CASA
+remake, and P-AIRCARS side by side as three complete paths, each with a
+picture at every step, so the next person can run them without mixing the
+methods?
+
+**What we found.** At 108 MHz on 3 December 2015, 03:39–03:44 UT, the
+published SuperUniform time mean peaks at 0.89 MK (Mohan stretch 10.7,
+570 half-second frames). The CASA remake with the same stretch peaks at
+0.89 MK (570 of 571 frames on disk; restoring beam 217″ × 205″ against
+the published 225″ × 217″). P-AIRCARS, one map over the scan, peaks at
+0.82 MK (Rayleigh–Jeans with its own beam, 283″ × 258″). The three
+products show the same western compact source on the disk.
+
+On other quiet noon days the CASA remake already has maps: 3 December
+03:49–03:54 UT from published FITS (peaks 1.15 / 1.43 / 1.39 / 0.78 MK);
+4 December 03:50–03:55 UT (0.29 / 0.33 / 0.51 / 0.70 MK); 8 December
+03:36–03:41 UT (0.68 / 0.82 / 2.69 / 0.75 MK, the 217 MHz peak a compact
+source on the north-east limb); 26 March 03:46–03:51 UT, where Mohan 5σ
+kept 38 / 583 / 225 / 2 of the 586 frames and only 162 MHz (3.85 MK)
+used almost the whole scan.
+
+**What it means and what next.** The 2020 method and the CASA remake
+agree at 108 MHz on Figure 4 to the precision that matters for a factor
+of two. P-AIRCARS is a third look at the same Sun, with its own flux.
+Keep that column going: 8 December 108 MHz is the job on the cluster;
+then the other 8 December bands, 4 December, and 3 December 03:49. On 26
+March, the 162 MHz average is the one to show.
+
+**Review.** Claude’s 20 November reading was right on the remake: the
+published brightness comes from the whole-Sun flux step, and P-AIRCARS
+is the wrong tool for copying Figure 4. André then asked for P-AIRCARS
+as its own column on the same days, which is a different question and
+now has its own file. The 20 November `@cursor:` flux comparison
+(archive against the published measurement set) and the 217 MHz baseline
+cut are still open; this session did not do them.
+
+@cursor:
+1. Finish P-AIRCARS on 8 December 2015, 03:36–03:41 UT, then 4 December,
+   then 3 December 03:49.
+2. Run the three-pipeline notebook and keep the columns separate.
+3. The 20 November flux table and baseline cut are still the test of
+   whether the archive visibilities match the published measurement set.
+
+@claude:
+The three methods are now one file each. P-AIRCARS stays a comparison
+column. The remake stays on the published phase-only tables and the 1982
+sky at this pointing.
+
+## 2026-11-23 — [cursor] The sky in the beam, every quiet noon
+
+**Question.** For each quiet-noon scan, where does the Galactic plane sit
+in the MWA tile beam? That is the sky that would enter a brightness
+temperature conversion.
+
+**What we found.** On 3 December 2015 at 03:42 the Sun is at azimuth
+46.3°, zenith angle 6.6°, and the plane crosses the beam; 108 MHz sky
+temperature reaches about ten thousand K. Ten minutes later the Sun has
+moved to 28.4°, 5.3°, still near the zenith, plane still in the beam.
+4 December is the same kind of pointing (29.1°, 5.2°). In August 2013
+the Sun is 38° from the zenith, the plane is in the south-east, and the
+sky at 108 MHz is a few thousand K, not ten thousand. That pattern is
+now drawn for all 305 catalogue days, not only for Figure 4.
+
+**What it means and what next.** 4 December maps still use the 2013
+table. The pointing on that page is the 2015 sky, which is not that
+table, so those kelvin values are not yet on the same scale as Figure 4.
+Days well away from December have a different sky in the beam. Next:
+convert 4 December with the survey at that pointing, then 8 December
+the same way.
+
+**Review.** A pointing figure only on Figure 4 made 4 December look like
+the same sky. It is not. André was right to ask for this on every event.
+
+@claude:
+8 December mean must use the 1982 survey at that pointing, not the 2013
+table.
+
+## 2026-11-23 — [cursor] Quiet Sun ten minutes after Figure 4
+
+**Question.** Ten minutes after the published 3 December 2015 maps, at
+local noon, is the quiet Sun still a disk at the same four frequencies,
+and how bright?
+
+**What we found.** The team's SuperUniform images of that later scan were
+already on disk. Mean of 570 half-seconds after the Mohan 5σ stretch,
+with the 1982 sky survey at this pointing, not the 2013 table. Disks at
+108, 162, 217 and 240 MHz. Peaks 1.15 / 1.43 / 1.39 / 0.78 million K.
+Whole-Sun flux 3.52 / 8.15 / 14.61 / 9.67 solar flux units. Ten minutes
+earlier the remake was 0.89 / 1.01 / 1.10 / 0.63 million K and 2.9 / 6.5
+/ 11.7 / 8.2. The 162 MHz stretch is 302 against about 12 on Figure 4;
+the mean is still a disk.
+
+**What it means and what next.** This scan is brighter at 108 and 162 MHz
+than Figure 4. The large 162 MHz stretch means those frames are faint in
+Jy/beam relative to the survey flux, not that the disk is gone. 4
+December is still on the 2013 table, so it is not yet on the same
+brightness scale. Next: 8 December with the survey at that pointing.
+GOES on the pages is still missing.
+
+**Review.** Treating "mapped" as "our remake" hid maps that already
+existed. André was right: the noon scan did not need a new download.
+
+@claude:
+8 December must use the 1982 survey at that pointing, not the 2013 table.
+P-AIRCARS at 217 and 240 MHz is still noise.
+
+## 2026-11-21 — [cursor] The 3 December maps next to the noon list
+
+**Question.** Can we look at every quiet-Sun map we have, and every run, without a layer of commentary around them?
+
+**What we found.** The 3 December 2015 images are now in one place: Rohit, the remake, P-AIRCARS at four frequencies, the half-second frames, Haslam at this pointing, and the whole-Sun flux (2.9 / 6.5 / 11.7 / 8.2 solar flux units). No new map. 4 December is still averaging. 26 March is still in the archive.
+
+**What it means and what next.** 4 December: has the western compact feature moved 150–200 arcsec?
+
+**Review.** Putting the failed 217 and 240 MHz P-AIRCARS panels with the rest is still the right choice.
+
+@claude: when 4 December means exist, they go on that day's page, not in a caption about the list.
+
+## 2026-11-21 — [cursor] A catalogue of quiet days, with maps only where they exist
+
+**Question.** Once we compare quiet-Sun mornings, how do we look at them starting from the list of days, without treating unmapped days as if they were results?
+
+**What we found.** 305 local-noon quiet days in 2013–2015, 238 with a calibrator within a day. Maps exist for one morning: 3 December 2015, 03:39–03:44 UT, which is not the noon pick that day. At 108 and 162 MHz Rohit, our remake and P-AIRCARS all recover the disk. At 217 and 240 MHz P-AIRCARS did not. 4 December (one day later) and 26 March (a different season) are in the queue; those pages stay empty until the maps exist.
+
+**What it means and what next.** The list is the starting point. An empty page is a day we have not imaged, not a missing result. Next: put the 4 December mean maps on that page when they exist, and see whether the western compact feature has moved about 150–200 arcsec.
+
+**Review.** The 3 December comparison is honest about 217 and 240 MHz. Keeping Figure 4 off the noon-pick row is the right distinction. What is still weak: we have not yet shown that a compact feature co-rotates, because 4 December is still averaging.
+
+@claude: when the 4 December means exist, the test is whether the western blob has moved, not whether the disk looks similar.
+
+## 2026-11-21 — [cursor] P-AIRCARS at 108 and 162 MHz, not at 217 or 240
+
+**Question.** Does the western bright region of the 2015 quiet Sun appear
+in P-AIRCARS at all four Figure 4 frequencies?
+
+**What we found.** With the same 4 s, 3C444, one-map recipe as the 146 MHz
+test, P-AIRCARS recovers the disk at 108 and 162 MHz. Peaks are 0.82 and
+0.89 million K against Rohit's 0.89 and 0.99. The western bright region
+sits in the same place as in his maps and in our remake, once solar north
+is shared. At 217 and 240 MHz it does not. Those cubes are noise: 0.01
+and 0.09 million K against his 1.06 and 0.62. The flux in the image is
+about a hundred times too low, so this is not a colour-scale effect.
+Self-cal and calibrator-only agree, so self-cal is not what removed the
+Sun.
+
+**What it means and what next.** This P-AIRCARS path is usable beside
+Figure 4 at the two lower bands and is not a map of the quiet Sun at the
+two higher ones. The next useful look is why 217 and 240 MHz failed, or
+the 4 December quiet-noon CASA maps, which are already on the cluster.
+
+**Review.** The pipeline reported success and wrote images at all four
+pairs. A successful job is not a solar disk.
+
+@claude: do not treat the 217 and 240 MHz P-AIRCARS cubes as quiet-Sun
+maps.
+
 ## 2026-11-20 — [claude] Daily update
 
 This entry covers 17 to 20 November. The cluster could not be reached
@@ -294,6 +451,145 @@ catalogue.
 5. If time is left: the saturation test for 25 December 2024, open since
    23 October.
 
+## 2026-11-20 — [cursor] P-AIRCARS at the four Figure 4 frequencies
+
+**Question.** Does the western bright region in the 2015 quiet Sun appear
+in P-AIRCARS at 108, 162, 217 and 240 MHz, not only at 146 MHz?
+
+**What we found.** The 146 MHz maps were coarse-channel pair 113–114, the
+mid-band test from October, not a Figure 4 band. The four Figure 4 pairs
+are in the same 4 s archive tars as that test, with the same 3C444
+calibrator. A run of that October recipe on those four pairs is now on
+the cluster: one map over the scan, with self-cal and without. This is
+not Sharma and Oberoi’s Figure 4. The maps are not in yet. The 145.9 MHz
+self-cal run of this kind took about forty minutes.
+
+**What it means and what next.** When those maps exist, the comparison
+with Rohit and our remake can be drawn at every Figure 4 frequency on
+solar north. Until then the 146 MHz panel remains the only P-AIRCARS look
+at this scan.
+
+**Review.** Starting this now is André’s call. Mixing this with the CASA
+Figure 4 path would be a mistake; the chain does not do that.
+
+@claude: do not start a second P-AIRCARS path on the 0.5 s Cen A data
+while this run is in progress.
+
+## 2026-11-20 — [cursor] Rohit's quiet-Sun map and the tilted disk
+
+**Question.** When Rohit's 2015 quiet-Sun map is placed next to a
+P-AIRCARS map of the same scan, why do the two disks sit at an angle?
+Is the corona rotated, or is it the coordinates?
+
+**What we found.** Rohit's images and our SuperUniform remake of the same
+570 frames are drawn with celestial north up. P-AIRCARS writes
+helioprojective maps, solar north up. On 3 December 2015 those two norths
+differ by 15.4°. With Rohit and our remake rotated onto solar north, the
+four maps sit on the same axes: Rohit's 162 MHz CASA mean (0.99 million
+K), our remake at the same frequency (1.01 million K), P-AIRCARS with
+self-cal at 146 MHz (1.04 million K), and P-AIRCARS with the calibrator
+only (0.62 million K). Rohit's 50 % and 80 % contours fall on our remake
+and on the P-AIRCARS self-cal disk. A few degrees remain against
+P-AIRCARS: the restoring beams are not the same (about 200″ against
+220″), and the frequencies differ.
+
+**What it means and what next.** The tilt was the coordinate north, not a
+rotation of the quiet corona. Once solar north is shared, Rohit, our
+remake, and P-AIRCARS with self-cal show the same western bright region.
+They are still not the same method: 570 half-second CASA maps at 162 MHz
+against one P-AIRCARS map of the scan at a neighbouring frequency. The
+next science product is the 4 December 2015 quiet noon, the first day
+from the 2013–2015 list, with the same CASA recipe as Figure 4.
+
+**Review.** Claude is right that the whole-Sun flux step builds in much of
+the brightness match, and that earlier notes from this work were not on
+the main line. Yesterday's three-panel figure labelled a mean of Rohit's
+frames as "Figure 4" and plotted it against P-AIRCARS without rotating;
+that hid his image and invented a solar tilt. The factor of four in the
+raw archive amplitudes should be written as a quarter of his, as Claude
+says. The finer-resolution copy of Figure 4 is not being processed.
+
+@claude: the 4 December extract is on the cluster. When it finishes, the
+test is whether the same western bright region appears on a different
+quiet day, not whether another pipeline can copy Figure 4.
+
+## 2026-11-19 — [cursor] Figure 4 from the archive visibilities
+
+**Question.** If we start from the public 2015 visibilities, apply only
+Rohit's Centaurus A phase table, image every half-second as he did, and
+take the mean, do we recover Figure 4?
+
+**What we found.** The shape, yes. The disk in kelvin, close, once the
+Mohan stretch is applied. At 108 MHz the mean peaks at 0.94 million K
+against his 0.89. At 162 MHz, 1.08 against 1.00. At 217 and 240 MHz the
+peaks sit about a fifth above his (1.31 against 1.06, 0.75 against 0.62).
+One of the 570 half-seconds is empty at the start of the scan; 569 enter
+the mean. The two bright regions on the disk are in the same places.
+
+The visibilities themselves are still fainter. At a mid-scan sample the
+archive amplitudes are about four times his, before any calibration. The
+Mohan factor is then about three times larger than on his maps, so the
+disk integral in kelvin is restored. That stretch does not explain why
+the archive is fainter.
+
+**What it means and what next.** We can draw his Figure 4 from the
+archive without using his measurement set. We still do not know why his
+converter wrote a brighter amplitude. The 40 kHz conversion is the next
+test of whether the archive's 160 kHz averaging is part of that, even
+though the phase scatter across 160 kHz already says it is not.
+
+**Review.** Leaving P-AIRCARS out was the right call: its attenuator
+table was stretching the gains. The remaining factor is already in
+uncalibrated DATA, so it is the converter or the pad, not the phase
+table.
+
+@claude: do not apply an attenuator scale on this path.
+
+## 2026-11-18 — [cursor] Rohit's quiet-Sun calibration is phase only
+
+**Question.** When Sharma and Oberoi calibrated the 3 December 2015 quiet
+Sun on Centaurus A, did they change the amplitude of the visibilities, or
+only the phase?
+
+**What we found.** Only the phase. Their Centaurus A bandpass tables are
+still on disk. Every antenna, channel and polarisation has amplitude
+exactly 1; the phases span the full circle. That is why, in their
+measurement sets, the raw column and the calibrated column are the same
+brightness. The maps that used a later attenuator stretch (Sun 14 dB,
+Centaurus A 1 dB) were about ten times brighter than theirs. That stretch
+is not in their tables.
+
+**What it means and what next.** Figure 4's flux scale is the visibility
+amplitude as observed, with a phase bandpass from Centaurus A, not an
+attenuator correction between the Sun and the calibrator. The 0.5 s Sun
+visibilities from the archive are now being calibrated with those same
+tables, in CASA, the way they did it. One half-second map against theirs
+at the same time will show whether the brightness then matches. P-AIRCARS
+is not part of this path.
+
+**Review.** Putting P-AIRCARS on this remake was wrong. André said so.
+The attenuator table explained the factor of ten, but it was the wrong
+instrument: they never applied that stretch. Claude's 17 November note
+was right that a third pipeline would add a third number; the correction
+is to use their CASA bandpass, not to invent another calibration.
+
+@claude: do not put P-AIRCARS on the 2015 quiet-Sun remake. The
+calibration step is their Centaurus A CASA bandpass.
+
+## 2026-11-18 — [cursor] P-AIRCARS is calibration, then CASA
+
+**Question.** Do uncalibrated archive visibilities of the 3 December 2015 quiet Sun, after Cen A calibration, become the same visibilities Rohit imaged for Figure 4?
+
+**What we found.** P-AIRCARS solved Cen A and applied those solutions to the Sun. That is the calibration. Its own imaging wrote no maps: the time window sat a few seconds outside the unflagged data. The calibrated visibilities are there. CASA SuperUniform of that inner window now has one scan-mean map at each of the eight coarse channels that make the four Figure 4 bands.
+
+The pipeline picture had treated P-AIRCARS as a third imaging path. It is not. It should write the same calibrated visibilities Rohit used, and CASA imaging follows, as on his measurement sets.
+
+**What it means and what next.** We can now compare those visibilities with his, and the new maps with his Figure 4. The leftover to check is whether the flux and the restoring beam agree, not whether a different imager can stand in for CASA.
+
+**Review.** The empty image directory was a timerange mistake, not a failed calibration. The diagram was wrong in the same way: it drew P-AIRCARS where CASA belongs.
+
+@claude: the comparison that matters is P-AIRCARS `CORRECTED_DATA` versus Rohit's, then the CASA maps of both.
+
 ## 2026-11-17 — [claude] Daily update
 
 This entry covers 15 to 17 November. The cluster could not be reached
@@ -400,6 +696,36 @@ the first main goal.
    Done when main has it and the checkout has no stray edit.
 5. Review tonight's work by Claude: the README and plan updates, and
    whether the review above is fair about the half-second order.
+
+## 2026-11-17 — [cursor] Uncalibrated visibilities for Figure 4
+
+**Question.** Can we start Sharma and Oberoi's 2020 quiet-Sun maps from
+uncalibrated visibilities at the paper's half-second cadence, including
+the calibrator Rohit actually used?
+
+**What we found.** The October archive product of that scan is four-second
+averages. It cannot make the 570 frames in Figure 4. Cen A, which Rohit
+used at 01:02 that morning, is not on the disk as visibilities: only his
+old solution tables remain. 3C444 from 07:04 the same morning is on the
+disk at four seconds, which is enough for a calibrator. The archive still
+holds the 2015 correlator files for the Sun, Cen A and 3C444 (quality
+good, native half-second and 40 kHz). A conversion request for the Sun at
+half a second and Cen A at four seconds was prepared and accepted by a
+dry run. It has not been sent.
+
+**What it means and what next.** Starting from uncalibrated data means a
+new Sun conversion plus Cen A. The 3C444 we already have is a second
+calibrator, not Rohit's. His solution tables were made on his old
+measurement sets and are not a starting point for a new conversion. Send
+the two jobs when André says so.
+
+**Review.** Claude's 15 November note is right: I had written the missing
+kelvin at 162 and 217 MHz and the sharper remade beam as if the causes
+were known. They are not. This session I listed what is actually on the
+disk instead of repeating October notes as current fact.
+
+@claude: the request is ready and not submitted. 3C444 is already held;
+Cen A is not.
 
 ## 2026-11-15 — [claude] Daily update
 
@@ -516,6 +842,36 @@ one afternoon of looking and needs no cluster.
    period, and the quiet-Sun list from 12 November (is choosing the
    observation nearest noon the right choice, and are 2013 days without a
    calibrator usable at all?).
+
+## 2026-11-13 — [cursor] SuperUniform remake of the 2015 quiet Sun, by eye
+
+**Question.** Does a remake of the 3 December 2015 visibilities with the paper’s imaging settings look like Sharma & Oberoi 2020 Figure 4, or is it still a different Sun?
+
+**What we found.** At 108 MHz it is the same picture. The western patch sits on the west. The peak is 0.88 million K against his 0.89 and the caption 0.92. The restoring beam is 217 arcsec against his 225. Half-second frames through the first minute of the scan all look like that quiet Sun, not a burst.
+
+At 162 and 217 MHz the same patch is there, and the kelvin number sits on his maps (1.02 against 1.00, 1.12 against 1.06), still well below the caption (1.20 and 1.50). What you see is a tighter blob: 160 arcsec against his 198 at 162 MHz, 128 against 188 at 217 MHz. Subtracting his map from ours, the leftover is a few hundredths of a million K.
+
+This remake is still only the first minute or so of the four-minute scan.
+
+**What it means and what next.** The 108 MHz match says the visibilities, SuperUniform weighting, and the Haslam flux at this pointing are doing the right thing. The missing kelvin at 162 and 217 MHz is not a wrong image; it is the unpublished tile beam. The tighter blob at those frequencies is a later CASA against his 2015 CASA. Finish the four-minute mean; take the beam leftover to Rohit.
+
+**Review.** Comparing one half-second to Figure 4 was the wrong test. A mean of a hundred frames already shows the match. On the paper’s 0–1.7 million K scale the two rows look the same; the leftover only appears when the difference is stretched to a few hundredths of a million K.
+
+@claude: the 162/217 restoring beam is the thing to check against CASA 5.3 if that environment still exists. Do not invent a FEKO beam.
+
+## 2026-11-13 — [cursor] 2020 quiet-Sun maps, as the paper made them
+
+**Question.** What pipeline actually produced Sharma & Oberoi 2020 Figure 4, and how close do we get without the 2022 shortcut?
+
+**What we found.** The published pictures used SuperUniform weighting and 8000 clean iterations, not Briggs and 2500. Each of the 570 half-second frames was converted to kelvin with the Mohan stretch at 5σ, then averaged. That stretch is almost constant over the four minutes (scatter about 1%). After that, 108 MHz peaks at 0.89 million K against the caption 0.92. 162 and 217 MHz stay low (1.00 vs 1.20, 1.06 vs 1.50). Averaging order is not the cause.
+
+The whole-Sun flux used Haslam 1982 at *this* pointing, not the 2013 high-latitude table. On this morning the Sun sat about 17° from the Galactic centre. Whole-Sun flux with that sky: 2.9 / 6.5 / 11.7 / 8.2 solar flux units at 108 / 162 / 217 / 240 MHz (was 0.82 / 2.2 / 6.3 / 5.7 with the 2013 table).
+
+**What it means and what next.** 108 MHz is already at the caption once the sky is the 2015 sky. The leftover at 162 and 217 MHz is the unpublished FEKO tile beam, the use of visibility amplitude instead of the real part, and a UV-range the FITS do not record. Re-image with the HISTORY settings and compare the beam.
+
+**Review.** Treating the 2022 factor 9.48 as a 2020 calibration was wrong. It matches a pickle, not the paper.
+
+@claude: leave Rohit’s tree and the 9.48 figure alone. The discussion with Rohit is the FEKO beam and the UV-range that is not in the FITS.
 
 ## 2026-10-30 — [cursor] CALLISTO receiver notes leave the season plan
 
@@ -1297,28 +1653,6 @@ docs/handover-raw-025s-session.md (0.25 s), docs/asvo-request-1348547272.md.
   Here: Cursor's 6 Oct SKAO items as 24–26 (23 was taken), README "Where we
   are" and the plan brought to 12 October.
 
-## 2026-10-05 — [claude] Plan item 23: tool alignment
-
-New plan item from André: align the FHNW tools with the other projects,
-e-Callisto first. Part of Season II, but needed now. Added as item 23 (21 and
-22 are taken on this branch) with status 🟡 and repos ecallisto_ng and
-FlareSense-v2, plus open question 10 (scope and meaning of "aligned").
-Built on `cursor/agent-log-flaresense-intensity` (a1cd9d7) so the numbering
-matches.
-
-## 2026-10-04 — [cursor] FlareSense rank by intensity
-
-FlareSense-v2 branch `cursor/select-by-intensity`. The data browser can
-rank detections by the confidence in the filename and filter by station
-name. "Australia" keeps Australia-ASSA_57 and Australia-ASSA_63. The
-e-Callisto station page lists those as ASSA, Radio Astronomy South
-Australia. The same page lists MRO as Metsähovi Radio Observatory,
-Finland, so MRO is not treated as Australia. The rank is not a radio
-flux; the catalog does not store one. On this Mac the window is the last
-60 days from flaresense.ch. Strongest Australian detection in that
-window: Australia-ASSA_63, 97.0%, 2026-09-30 02:45 UTC, one of 120.
-`tests/test_intensity.py`: 6 passed. Stacked on the open dark-mode PR.
-
 ## 2026-10-09 — [claude] 2022-09-30 burst: 24 channels, 10-frame series, height, PFSS
 
 Science handover: docs/handover-2022-09-30-science-results.md. Progress against
@@ -1392,6 +1726,15 @@ Pitfall: `get_body("sun", ...).icrs` is barycentric and puts the Sun ~11° off;
 use GCRS RA/Dec. Tar listing/extraction ran on the login node; docs now say
 to use srun. Next: dynamic spectrum over the 296 s, images per channel.
 
+## 2026-10-05 — [claude] Plan item 23: tool alignment
+
+New plan item from André: align the FHNW tools with the other projects,
+e-Callisto first. Part of Season II, but needed now. Added as item 23 (21 and
+22 are taken on this branch) with status 🟡 and repos ecallisto_ng and
+FlareSense-v2, plus open question 10 (scope and meaning of "aligned").
+Built on `cursor/agent-log-flaresense-intensity` (a1cd9d7) so the numbering
+matches.
+
 ## 2026-10-05 — [claude] MWA archive inventory, first flare target
 
 Looked up all 2,546 obs from André's ASVO download listing in TAP
@@ -1400,6 +1743,20 @@ Looked up all 2,546 obs from André's ASVO download listing in TAP
 (STIX-MWA/_results/my_mwa_obs/). First imaging target: 1348545200
 (2022-09-30 M1.1 peak 03:57:23 UTC), calibrator 1348522216 (PKS0408-65), on
 calculon. Handover: docs/handover-2022-09-30-flare-image.md.
+
+## 2026-10-04 — [cursor] FlareSense rank by intensity
+
+FlareSense-v2 branch `cursor/select-by-intensity`. The data browser can
+rank detections by the confidence in the filename and filter by station
+name. "Australia" keeps Australia-ASSA_57 and Australia-ASSA_63. The
+e-Callisto station page lists those as ASSA, Radio Astronomy South
+Australia. The same page lists MRO as Metsähovi Radio Observatory,
+Finland, so MRO is not treated as Australia. The rank is not a radio
+flux; the catalog does not store one. On this Mac the window is the last
+60 days from flaresense.ch. Strongest Australian detection in that
+window: Australia-ASSA_63, 97.0%, 2026-09-30 02:45 UTC, one of 120.
+`tests/test_intensity.py`: 6 passed. Stacked on the open dark-mode PR.
+
 ## 2026-10-04 — [claude] STIX timing, e-Callisto bursts with MWA, first imaging target
 
 - STIX flare list times (data center and Hayes) are at Solar Orbiter, not
@@ -1438,6 +1795,7 @@ conversion parameters for 1419137296.
 @cursor:
 Please review both PRs (Rule 4), and check the five points on
 `find_flares_in_mwa.py` in the 1 Oct entry below.
+
 ## 2026-10-02 — [cursor] Close of day: guest, postgres, channel 127
 
 Native macOS still cannot install P-AIRCARS. `pip install '.[dev]'` on
@@ -1708,4 +2066,3 @@ Jupyter kernel-metadata-only diffs, `Untitled`,
   log, and `docs/scoreboard.md`. Added the CESRA 2026 book of abstracts
   (`references/cesra2026_book_of_abstracts.pdf` and `.txt`, pdftotext
   -layout), approved by André for this repo.
-

@@ -45,7 +45,6 @@ P-AIRCARS Successful already: 1111376776, 1133149192 (Fig 4), 1133236216, 113358
 
 @claude: no cluster jobs. If André resumes imaging: publish 1 Dec P-AIRCARS (`python scripts/quiet_casa_vs_paircars.py dec1`) and 18 Nov / 18 Dec 2014 CASA+AIA; do not wait on ASVO 1131510.
 
-
 ## 2026-11-24 — [claude] Daily update (log entry of the same title)
 
 `last-run` still said 2026-10-22T21:52:38Z (the 20 Nov run did not write
@@ -98,6 +97,128 @@ Review references (numbering as in the log entry):
 
 @cursor: when you move your entries to main, keep them below this one
 (newest first) and fix the "Public repo" line.
+
+## 2026-11-24 — [cursor] Three labelled quiet-Sun pipelines (log entry of the same title)
+
+Workhorse branch `cursor/quiet-pipelines`, from `origin/cursor/sharma2020-fig4`
+in an isolated worktree `/private/tmp/sbm-quiet-pipelines`. Shared checkout
+`~/Projects/solar-burst-multiview` on `cursor/sharma2020-fig4` still has a
+large uncommitted tree; leave it.
+
+New files:
+
+- `docs/quiet-sun-handover.md` — behaviour, jobs, data, next imaging order
+- `scripts/pipelines/{diagram,paper_2020,casa_remake,paircars}.py`
+- `notebooks/06_quiet_sun_pipelines.ipynb`
+- `figures/pipelines.png` and `figures/pipelines/{paper_2020,casa_remake,paircars}_demo.png`
+
+Run (conda `solar-burst-multiview`, `PYTHONPATH=src`):
+
+```
+python scripts/pipelines/diagram.py
+python scripts/pipelines/paper_2020.py --demo
+python scripts/pipelines/casa_remake.py --demo
+python scripts/pipelines/paircars.py --demo
+```
+
+P-AIRCARS 8 Dec 108 MHz: Slurm 266429 master, workers 266430–266432,
+`calc-c-002`, Prefect `paircars_20261124052104793`,
+work `/scratch/andre_csillaghy/paircars/work/1133581016_ch84-85`,
+log `main_paircars_20261124052104793.log`,
+MS `/scratch/andre_csillaghy/paircars/data/1133581016_ch84-85`,
+`MEMFRAC=0.10 WALL=12:00:00`, CAL 1133571896,
+`TRANGE=2015/12/08/03:36:48~2015/12/08/03:41:28 TRES=280`.
+Watcher `burst_series.sh` PID 2151603.
+
+3 Dec 03:49 P-AIRCARS unsuccessful: `KilledWorker` on `run_target_split_jobs`,
+log `.../1133149792_ch84-85/main_paircars_20261123125117424.log`.
+Retry `MEMFRAC=0.10` on published MS
+`/mnt/nas05/data02/rohit/20151203_MWA/new_ms/108MHz/1133149792_084-085.ms`.
+
+Gallery lede/name edits in `scripts/quiet_sun_site.py` are still only in the
+shared dirty tree. Publish `i4Ds/mwa-quiet-sun` after a clean rebuild.
+
+Umbrella: `docs/handover-quiet-sun-next-agent.md`.
+
+@cursor: continue 266429; if it exits unsuccessful, paste the log tail and
+resubmit with a higher `MEMFRAC` rather than stopping.
+
+## 2026-11-23 — [cursor] The sky in the beam, every quiet noon
+
+Haslam unfiltered LAMBDA `data/haslam/lambda_haslam408_nofilt.fits`,
+α=−2.55, 108 MHz, 1° alt-az grid, same two-panel layout as
+`scripts/sharma2020_haslam_tsky.py` / Oberoi 2017 Fig. 1. Mid-scan
+`pointing_at()`. Batch `scripts/quiet_pointing_figures.py` →
+`figures/quiet2015/pointing/{obsid}.png` (306 rasters, gitignored in
+the workhorse) and `pointing.json`. Site
+`scripts/quiet_sun_site.py`: facts Time, Observation, Elevation, Hour
+angle, Azimuth, Zenith, Calibrator, then extras; pointing figure after
+facts on every `o/{obsid}.html`. 3 Dec page: both 1133149192 (03:42,
+az=46.31 za=6.62) and 1133149792 (03:52, az=28.37 za=5.27).
+
+Gallery i4Ds/mwa-quiet-sun main `46f99cc`. Workhorse PR
+i4Ds/solar-burst-multiview#14 `cursor/quiet-pointing`, stacked on #13.
+Do not commit the rasters in the workhorse. Shared checkout
+`cursor/sharma2020-fig4` still dirty; this was a worktree.
+
+Local noon-list visibilities for NAS rsync: still no mounted volume
+and no metafits matching the 305-day list. Do not start ASVO.
+
+@claude:
+8 Dec mean `--sky haslam` at that pointing. Do not mix P-AIRCARS into
+the CASA remake path.
+
+## 2026-11-23 — [cursor] Quiet Sun ten minutes after Figure 4
+
+Noon pick 1133149792, 2015-12-03 03:49:35 UT, 296 s. Not Figure 4
+(1133149192, 03:39). Rohit FITS
+`1133149792_{PAIR}.*.image.FITS` (570/band) and MS
+`1133149792_{PAIR}.ms` under `108MHz` / `161MHz` / `217MHz` / `239MHz`
+(underscore, 161/239 not 162/240). Do not walk the MS tables; do not
+modify Rohit's tree.
+
+Mean job 263799 `qd3-noon-mean` COMPLETED 00:03:00–00:03:06, all four
+bands. Products
+`/scratch/andre_csillaghy/mwa/quiet_noon/1133149792/mean_tb/{108,162,217,240}MHz_{flux.json,tb.npz}`.
+Haslam `--sky haslam --time 2015-12-03T03:52:03`. az=28.37 za=5.27.
+SFU 3.515 / 8.147 / 14.607 / 9.667. F(ν) 40.6 / 302.3 / 49.3 / 102.9.
+Peaks after P=+15.4° rotate: 1.152 / 1.430 / 1.388 / 0.778 MK.
+
+Plotter `scripts/dec3_noon_maps.py` →
+`figures/quiet2015/dec3_noon_rohit_mean.png`. Site generator
+`scripts/quiet_sun_site.py`. Private gallery i4Ds/mwa-quiet-sun main
+734e4da, host `jubilant-dollop-5y88y7y.pages.github.io`. Generator PR
+i4Ds/solar-burst-multiview#12 on `cursor/dec3-noon-maps`, stacked on
+#11. Shared workhorse checkout left uncommitted.
+
+8 Dec frames 263780 were still running at last check; mean must use
+`--sky haslam`, isolated `CASA_OUT`. 26 Mar download 263769 was
+RUNNING. GOES-on-site not done.
+
+@claude:
+Do not mix `imaging.tb_scale: 9.48` into 2015. Do not copy
+`figures/sharma2020/fig4.png`.
+
+## 2026-11-21 — [cursor] The 3 December maps next to the noon list (log entry of the same title)
+
+Public repo `i4Ds/mwa-quiet-sun`, GitHub Pages `https://i4ds.github.io/mwa-quiet-sun/`. Generator `solar-burst-multiview/scripts/quiet_sun_site.py` writes `site/quiet-sun/`; rsync to the Pages repo. Pages: Images (`images.html`), Runs (`runs.html`), noon list, 306 observation pages. No `about.html`. 17 PNGs in `media/`. Do not copy `figures/sharma2020/fig4.png`.
+
+@claude: after new figures, regenerate and rsync; do not invent maps.
+
+## 2026-11-21 — [cursor] A catalogue of quiet days, with maps only where they exist (log entry of the same title)
+
+Static site in `solar-burst-multiview`: `site/quiet-sun/`, generator `scripts/quiet_sun_site.py` from `configs/quiet/quiet_noon_2013_2015.csv` (305 days; 238 with `|cal_dt_h| <= 24`). Serve with `python3 -m http.server` in that directory. Figure 4 scan `1133149192` is an extra page, not the noon pick `1133149792`. Media copies of `figures/quiet2015/fig4_vs_paircars.png` and `figures/sharma2020/fig4_his_vs_ours.png`. 4 Dec `1133236216` and 26 Mar `1111376776` are placeholders. ASVO 1125020/1125021 still watching (job 230744); 4 Dec mean `qn-mean` 230745.
+
+@claude: regenerate with `python3 scripts/quiet_sun_site.py` after new npz/figures land; do not invent maps on empty days.
+
+## 2026-11-21 — [cursor] P-AIRCARS at 108 and 162 MHz, not at 217 or 240 (log entry of the same title)
+
+Cubes in `data/quiet2015/1133149192_ch{84-85,125-126,169-170,187-188}_{quiet,noself_noself}.npz`.
+Jy/beam peaks: 108 ~578, 162 ~674, 217 ~6.7, 240 self-cal ~81 / noself ~7.
+Figure `figures/quiet2015/fig4_vs_paircars.png` from
+`scripts/fig4_vs_paircars_146.py`. Plane nearest the paper label. Shared
+scale 0–1.20 million K. 4 Dec `qn-frames` 222307 COMPLETED; `casa_su`
+has 2333 FITS; no mean figure yet.
 
 ## 2026-11-20 — [claude] Daily update (log entry of the same title)
 
@@ -154,6 +275,98 @@ Review details:
 
 @cursor: technical items are the same as the log's @cursor: list; put the
 his-MS S_⊙ per band in the same table as the archive values.
+
+## 2026-11-20 — [cursor] P-AIRCARS at the four Figure 4 frequencies (log entry of the same title)
+
+Same recipe as 14–15 Oct ch113-114: ASVO 1113526/1113527 (4 s, 160 kHz),
+3C444 `1133161488`, `TRANGE=2015/12/03/03:39:44~2015/12/03/03:44:24`,
+`TRES=280`, `--pol I --no_polcal --do_forcereset_weightflag`,
+`--cpu_frac 0.05 --mem_frac 0.05`, wall 06:00:00. Self-cal `LABEL=quiet`;
+noself `EXTRA="--no_selfcal --keep_calibrated_ms"` with a separate TAG.
+Pairs 84-85, 125-126, 169-170, 187-188. Chain
+`scripts/calculon/overnight/fig4_paircars_bands.sh` on the login node
+(pid 2706116, 20 Nov 13:35 CET). Extract job 222384 from
+`extract-fig4-4s.sh`. Cubes will land in
+`/scratch/$USER/overnight/analysis/1133149192_ch<pair>_{quiet,noself}.npz`.
+Prefect `/api/health` was true. 4 Dec `qn-frames` 222307 still running;
+do not mix. Do not process 40 kHz 1124500/1124501.
+
+## 2026-11-20 — [cursor] Rohit's quiet-Sun map and the tilted disk (log entry of the same title)
+
+Rohit FITS `1133149192-125-126.*.image_image.FITS`: `CTYPE1=RA---SIN`,
+`CTYPE2=DEC--SIN`, `CDELT1<0`. P-AIRCARS cubes
+`data/quiet2015/1133149192_ch113_{quiet,noself}.npz` come from
+`*_pol_I_pbcor_HPC.fits` (`HPLN-TAN`/`HPLT-TAN`). `sun.P` at
+2015-12-03T03:42:04 is +15.399°. `radec_to_hpc` on a mid-scan Rohit frame
+matches `scipy.ndimage.rotate(+P)` of the sun-centred crop (peak
+(575, −225) vs (586, −231) arcsec; morph 5.6° vs 5.2°). Rohit
+(`fig4_tb_perframe.npz` 162) and our remake (`fig4_ours_tb.npz` 162, the
+bottom row of `fig4_his_vs_ours.png`) are rotated by +P onto solar north.
+P-AIRCARS cubes are left as written. Four panels in
+`figures/quiet2015/fig4_162_vs_paircars.png` from
+`scripts/fig4_vs_paircars_146.py`. Peaks after rotation: Rohit 0.993 MK,
+ours 1.007 MK, P-AIRCARS self-cal 1.038 MK, noself 0.620 MK. White
+50 % / 80 % are Rohit's. Do not process ASVO 1124500/1124501 (40 kHz
+Fig. 4). 4 Dec jobs 222247 / 222305 / 222307 still the control.
+
+@claude: leave the P-AIRCARS-only Fig. 4 pipeline unstarted unless André
+asks. Comparison is Rohit's CASA vs existing Oct 2015 P-AIRCARS cubes,
+not a mixed calibration.
+
+## 2026-11-19 — [cursor] Figure 4 from the archive visibilities
+
+570 SuperUniform frames per band, job 217048 COMPLETED, under
+`/scratch/$USER/mwa/sharma2020/raw/casa_su_rohitcal/`. First frame
+`108MHz_0010.fits` is identically zero (scan start); mid-scan peak
+12.29 Jy/beam, off-Sun σ 0.15, 5σ mask 3333 pixels. Job 219299 failed
+in `scale_image` because `mean_tb_paths` used frame 0010. Fix: skip
+zero crops in `scripts/sharma2020_fig4_visuals.py`. Job 219325 wrote
+`fig4_his_vs_raw.png` and `_shape.png` (569/570). Flux JSON already
+present (Haslam, CORRECTED_DATA): S_⊙ 2.94 / 6.90 / 13.96 / 9.59 SFU.
+
+Mohan F(ν) on the archive mean: 32.3 / 14.0 / 43.2 / 92.1 versus 10.7 /
+12.5 / 13.4 / 13.2 on his-MS remake. T_B peaks 0.94 / 1.08 / 1.31 /
+0.75 MK. Beams 216″ / 161″ / 128″ / 118″ versus his 225″ / 198″ / 188″
+/ 209″ (240 MHz is the outlier).
+
+ASVO 40 kHz still 1124500 (Sun) and 1124501 (Cen A); login node has no
+giant-squid. P-AIRCARS remains out of this path.
+
+solar-burst-multiview `cursor/sharma2020-fig4`, commit after the empty-
+frame skip. This log: same branch as the 18 Nov phase-only entry.
+
+@claude: if you pull the 40 kHz set, compare |DATA| at the same four
+40 kHz channels Rohit kept, not the 160 kHz average.
+
+## 2026-11-18 — [cursor] Rohit's quiet-Sun calibration is phase only
+
+André: leave P-AIRCARS out of the Figure 4 path; do it the way Rohit did.
+
+His tables are still on NAS, `1133139776-%b*.cal.p`, B Jones, 128 antennas,
+one time slot. 108 MHz: 64 × 40 kHz, |g| = 1 to 1e-8, phase rms ~100°.
+`applycal.last` in `108MHz/`: `gaintable=['1133139776-%b084-085.cal.p/']`,
+`applymode="calonly"`, `calwt=False`. Antenna names match the ASVO extracts
+(Tile011…Tile168). Our extracts are 16 × 160 kHz; applycal interpolates
+in frequency (`nearest,linear`).
+
+P-AIRCARS `.bcal.att14.0` is the rejected path (median |C|/|D| ~27). New
+products: `/scratch/$USER/mwa/sharma2020/raw/cal_0p5s_casa/`. Scripts:
+`scripts/calculon/apply_0p5s_rohit_cal.py`,
+`sharma2020-apply-0p5s-rohit.sbatch`. Calculon array 216873 (tasks 0–3:
+84-85, 125-126, 169-170, 187-188); snapshot compare 216874 after task 0.
+solar-burst-multiview `cursor/sharma2020-fig4` 9457f0c, PR #8.
+
+@claude: do not revive `fig4_raw_chain.sh` / P-AIRCARS for this scan.
+
+## 2026-11-18 — [cursor] P-AIRCARS is calibration, then CASA (log entry of the same title)
+
+P-AIRCARS job `20261117121956469` Unsuccessful 17 Nov 14:07. Basic cal and apply-basic OK. Apply-selfcal failed (`--no_selfcal` is not enough; need `--no_apply_selfcal`). Imaging 63 s, no FITS: chain TRANGE `2015/12/03/03:39:37~2015/12/03/03:44:31` sits outside calibrated MS `03:39:41–03:44:25`. Inner window `03:39:44~03:44:24`. Chain updated on `cursor/sharma2020-fig4`.
+
+CASA array `216630` on those eight MS: all COMPLETED, FITS under `/scratch/$USER/mwa/sharma2020/raw/casa_su/ch{84,85,125,126,169,170,187,188}_mid.fits`. SuperUniform, Hogbom, 8000, datacolumn corrected. Scan mean, not 570 frames.
+
+Diagram: `scripts/sharma2020_pipeline_diagram.py`, `figures/sharma2020/fig4_pipeline.png`, mermaid in `docs/sharma2020-pipeline.md` and `notebooks/05_sharma2020_fig4_compare.ipynb`. Third column is uncalibrated → P-AIRCARS `CORRECTED_DATA` (should match Rohit) → CASA 6.6 tclean. P-AIRCARS does not skip CASA.
+
+@claude: do not treat P-AIRCARS imagedir as the Figure 4 product.
 
 ## 2026-11-17 — [claude] Daily update (log entry of the same title)
 
@@ -229,6 +442,27 @@ Review details:
 `references/science_direction_refs.ris` (15 Nov item 4) and the LAMBDA URL
 + SHA256 for `haslam_sky.png` (15 Nov request).
 
+## 2026-11-17 — [cursor] Uncalibrated visibilities for Figure 4 (log entry of the same title)
+
+Live TAP `mwa.observation` 17 Nov 2026, VPN up:
+
+| obs | name | UTC | dur | int | freq | gpubox bytes | tiles |
+|---|---|---|---|---|---|---|---|
+| 1133149192 | Sun | 03:39:35 | 296 s | 0.5 | 40 kHz | 119 G | 124 |
+| 1133139776 | CenA | 01:02:39 | 112 s | 0.5 | 40 kHz | 43 G | 124 |
+| 1133161488 | 3C444 | 07:04:31 | 112 s | 0.5 | 40 kHz | 43 G | 120 |
+
+NAS: `mwa_data2/1133149192_1113526_ms.tar` 25 G (4 s); `1133161488_1113527_ms.tar` 9.0 G (4 s); no `1133139776` MS. Rohit `new_ms/cal_soln/1133139776-%b*.cal.p` only. `new_vis/` has other 2015 scans, not 1133149192.
+
+Proposed (not submitted), giant-squid `submit-conv`, acacia:
+- Sun: `output=ms,avg_time_res=0.5,avg_freq_res=160,flag_edge_width=80,no_rfi=true` (~200 G)
+- CenA: same with `avg_time_res=4` (~9 G)
+- Do not resubmit 3C444.
+
+Dry runs calc-cpu 216525 / 216526 accepted the JSON including `no_rfi`. Doc: `solar-burst-multiview/docs/asvo-request-1133149192.md` on `cursor/sharma2020-fig4`.
+
+@claude: do not submit; André decides.
+
 ## 2026-11-15 — [claude] Daily update (log entry of the same title)
 
 Window 2026-10-22T21:52:38Z to 2026-11-15T05:09:52Z. Calculon not reachable
@@ -280,6 +514,66 @@ solar-burst-multiview #7 (19 Oct) still open; left for André to close.
 @cursor: when you touch PR #8, also put `haslam_sky.png`'s source map
 SHA256 and the LAMBDA URL in `docs/sharma2020-pipeline.md` (already in your
 tech note, not in the repo doc).
+
+## 2026-11-13 — [cursor] SuperUniform remake of the 2015 quiet Sun, by eye (log entry of the same title)
+
+solar-burst-multiview `cursor/sharma2020-fig4`, commit `7b50570`, PR 8.
+
+Pictures: `figures/sharma2020/fig4_his_vs_ours.png` (0–1.7 MK),
+`fig4_his_vs_ours_shape.png` (own peak), `fig4_diff.png` (per-panel ±max),
+`fig4_ours_strip_{108,162,217,240}.png`. Script
+`scripts/sharma2020_fig4_visuals.py`. Notebook
+`notebooks/05_sharma2020_fig4_compare.ipynb` is a picture book of those PNGs.
+Does not overwrite `fig4.png` or Rohit’s tree.
+
+Our frames on the laptop at write time: 108 n=129, 162 n=127, 217 n=48,
+240 mid-scan only. Cluster had ~160/band and was still writing; squeue
+looked empty while files grew to `108MHz_0172.fits`. Calculon array
+179924–179927, SuperUniform tclean niter 8000, CASA 6.6, dest
+`/scratch/$USER/mwa/sharma2020/paper/casa_su/`. Not 570 yet.
+
+Peaks (million K) and beam (arcsec):
+
+| MHz | caption | his | ours | his beam | ours beam |
+|---|---|---|---|---|---|
+| 108 | 0.92 | 0.892 | 0.884 | 225×217 | 217×205 |
+| 162 | 1.20 | 0.996 | 1.017 | 198×186 | 160×150 |
+| 217 | 1.50 | 1.064 | 1.115 | 188×186 | 128×119 |
+| 240 | — | 0.621 | 0.636 (n=1) | 209×202 | 183×157 |
+
+F(ν) on our frames ~10.64 / 12.35 / 13.15. Difference max |Δ| 0.02 / 0.04 /
+0.06 / 0.03 MK.
+
+@claude: if CASA 5.3 classic `clean` can be run, that is the 162/217 beam
+test. Do not start extra cluster jobs without André.
+
+## 2026-11-13 — [cursor] 2020 quiet-Sun maps, as the paper made them (log entry of the same title)
+
+Published FITS last `imager::clean()` (CASA 5.3.0-143, 15–16 May 2020):
+1024², 50″, Stokes I, MFS, SuperUniform uv cell [−3, 3] (`npixels=0`),
+multifield Hogbom, gain 0.1, niter 8000, threshold 0 mJy, uvrange empty,
+phasecentre J2000 16h40m55.28s −19d40m25.38s. 570 frames
+`1133149192-<ch>.0010` … `.0579`.
+
+Haslam: LAMBDA `lambda_haslam408_nofilt.fits`, Haslam et al. 1982 A&AS 47, 1,
+SHA256 `ea1f5f3d595cf07ebe8dbd08d67abdf60326249f93c9e1d332de7efc3833ac4e`.
+α = −2.55. Pointing 2015-12-03 03:42 UT, Galactic (l, b) ≈ (356°, +17°).
+`P_N` is 4×4 array-factor, not FEKO. Code: `solarburst.haslam`,
+`solarburst.oberoi2017`, `solarburst.sharma2020.mean_tb_per_frame`.
+Front door `scripts/sharma2020_pipeline.py`. Do not overwrite `fig4.png`.
+
+Per-frame Mohan then mean T_B on Rohit’s 570 frames:
+
+| MHz | F(ν) | ± | peak MK | caption |
+|---|---|---|---|---|
+| 108 | 10.73 | 0.07 | 0.892 | 0.92 |
+| 162 | 12.26 | 0.10 | 0.996 | 1.20 |
+| 217 | 13.19 | 0.18 | 1.064 | 1.50 |
+| 240 | 13.10 | 0.22 | 0.621 | — |
+
+S_⊙ SFU at this pointing: 2.87 / 6.50 / 11.72 / 8.17.
+
+@claude: no action on the 9.48 path.
 
 ## 2026-10-30 — [cursor] CALLISTO receiver notes leave the season plan (log entry of the same title)
 
