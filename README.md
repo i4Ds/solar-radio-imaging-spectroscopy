@@ -19,7 +19,43 @@ can help.
 
 ---
 
-## Highlight 1 — The quiet Sun, two ways (1 December 2015)
+## Highlight 1 — A second quiet morning: what the calibration source does (4 December 2015)
+
+![The quiet radio Sun at four frequencies on 4 December 2015, made with two pipelines, over an ultraviolet image](docs/highlights/quiet_sun_20151204.png)
+
+*The radio Sun on another morning without flares, 4 December 2015 (03:49–03:54
+UTC), at 108, 162, 217 and 240 MHz. Top: CASA, each map the average of 579
+half-second images. Middle: P-AIRCARS, one 280-second image per frequency.
+Colours: radio brightness temperature in millions of kelvin; each panel has its
+own scale. Brown circles: the visible Sun and twice its radius. Bottom: the Sun
+in extreme ultraviolet (SDO/AIA 193 Å, 03:52 UTC) with the brightest fifth of
+each radio map: CASA in cyan, P-AIRCARS in magenta.*
+
+Three days after the morning of Highlight 2, made the same way: both chains are
+calibrated on the radio galaxy Centaurus A with the same model of the radio
+sky.
+
+- **The two chains again agree on the overall picture.** Both see a radio Sun
+  larger than the visible one, with peaks of 0.9 to 1.4 million degrees. At
+  217 and 240 MHz both show the same two bright regions: a large one in the
+  south-west and a smaller one in the east.
+- **Brightness agrees to within about 40 per cent.** CASA is higher at 108
+  and 162 MHz (1.26 against 0.91 million degrees at 162 MHz), P-AIRCARS at
+  217 MHz; at 240 MHz the two agree (0.94 and 0.99).
+- **The position does not agree yet.** The CASA maps sit 200 to 280
+  arcseconds (about two resolution elements) south-east of the P-AIRCARS
+  maps. Using the proper model of Centaurus A (two radio lobes, not a single
+  point) removed about a quarter of the offset on this morning (it was 280 to
+  380 arcseconds); on 1 December the same change removed about half. The
+  cause of the rest is not known. One difference between the two mornings:
+  on 4 December Centaurus A was observed low in the sky (46° above the
+  horizon, against 76° on 1 December), and at 240 MHz almost half of the CASA
+  calibration solutions failed, which is why that CASA map is patchy. Whether
+  this explains the remaining offset has not been tested.
+
+Maps and all intermediate steps: [4 December 2015 on the quiet-Sun gallery](https://jubilant-dollop-5y88y7y.pages.github.io/o/1133236216.html).
+
+## Highlight 2 — The quiet Sun, two ways (1 December 2015)
 
 ![The quiet radio Sun at four frequencies, made with two pipelines, over an ultraviolet image](docs/highlights/quiet_sun_20151201.png)
 
@@ -58,7 +94,7 @@ sky. P-AIRCARS then refines the calibration on the Sun itself
 radio lobes on either side of the galaxy, and treating it as a point on the
 galaxy shifts the whole radio image of the Sun by 150 to 200 arcseconds.
 
-## Highlight 2 — Twenty radio bursts from the MWA archive (2022–2026)
+## Highlight 3 — Twenty radio bursts from the MWA archive (2022–2026)
 
 ![The best MWA image of each of 20 radio bursts, 2022 to 2026](docs/highlights/archive_overview_2026-10-26.png)
 
@@ -95,11 +131,11 @@ whether the brightness is right (still open, see [Where we are](#where-we-are)).
 figure: on 21 December 2023 the image shows stripes instead of the Sun, and on
 29 December 2024 P-AIRCARS stops with a programming error before the image.
 
-## Highlight 3 — Four images per second: the burst flickers (30 September 2022)
+## Highlight 4 — Four images per second: the burst flickers (30 September 2022)
 
 ![The radio burst at 148.5 MHz in quarter-second steps over an ultraviolet image of the Sun](docs/highlights/burst025s_ch116_aia.gif)
 
-*A radio burst seen by the MWA at 148.5 MHz (the one of Highlight 4 below), in
+*A radio burst seen by the MWA at 148.5 MHz (the one of Highlight 5 below), in
 steps of a quarter of a second, the finest time resolution of the MWA: 224
 images over 56 seconds, shown at half speed.
 Cyan contours: the radio burst at 148.5 MHz; background: the Sun in extreme
@@ -114,7 +150,7 @@ fraction of the instrument's resolution. For this we downloaded the raw
 telescope data (1.1 terabytes for five minutes of observation) and processed it
 ourselves. So far only the main burst has been imaged at this rate.
 
-## Highlight 4 — Watching a solar radio burst take off (30 September 2022)
+## Highlight 5 — Watching a solar radio burst take off (30 September 2022)
 
 ![A radio burst at 148.5 MHz over an ultraviolet image of the Sun](docs/highlights/burst10_ch116_aia.gif)
 
@@ -136,29 +172,6 @@ visible in 21 of them, always at the same place, just west of the active
 region. (The three noisy panels at the top end of the band did not calibrate
 well.)*
 
-## Highlight 5 — How high above the Sun? Following the magnetic field
-
-![Magnetic field lines from the active region and the radio source positions](docs/highlights/pfss_ar13110.png)
-
-*Lines: a model of the Sun's magnetic field, computed from a magnetic map of the
-solar surface taken 25 minutes earlier. Green lines are "open": they reach out
-into interplanetary space, so fast electrons can escape along them. White lines
-are closed loops. Dots: where the radio burst is seen at each frequency. The
-radio sources sit right on the bundle of open field lines leaving the active
-region.*
-
-![Radio source position versus frequency](docs/highlights/burst_height_vs_freq.png)
-
-*Left: distance of the radio source from the centre of the Sun's disk at each
-frequency, compared with what standard models of the solar atmosphere predict.
-Right: the same positions on the ultraviolet image.*
-
-Two independent methods give the same answer: the burst comes from about
-**1.2 solar radii from the Sun's centre, roughly 140,000 km above the visible
-surface** (about eleven times the diameter of the Earth). One method uses the
-radio frequency and models of how the gas density falls with height; the other
-uses where the open magnetic field lines cross the observed positions.
-
 Older highlights: [docs/older-highlights.md](docs/older-highlights.md).
 
 ---
@@ -173,7 +186,7 @@ Older highlights: [docs/older-highlights.md](docs/older-highlights.md).
   running on a laptop, on our cluster (calculon) and at the Swiss National
   Supercomputing Centre (CSCS); reproduction of Sharma et al. 2022; the first
   event from our own MWA archive (30 September 2022) imaged every 4 s, every
-  2 s and, for the main burst, every quarter of a second (Highlight 3).
+  2 s and, for the main burst, every quarter of a second (Highlight 4).
 - **The quarter-second burst (12–13 October):** 224 images over 56 seconds at
   148.5 MHz, made from the raw data (1.1 TB) with the solar pipeline P-AIRCARS
   on our cluster. The burst is a series of brightenings: 13 of them stand far
@@ -219,7 +232,7 @@ Older highlights: [docs/older-highlights.md](docs/older-highlights.md).
   two-minute observation at all eleven archived frequencies with a
   calibrator (124 to 221 MHz), as a movie with all frequencies side by side.
   The burst does not drift visibly within those two minutes. All images are
-  on the image board on André's laptop (Highlight 2 shows the best of each).
+  on the image board on André's laptop (Highlight 3 shows the best of each).
   André set the two main goals of the sabbatical (see "Goals" below): a
   catalogue of MWA bursts with e-Callisto, STIX and GOES counterparts, and a
   comparison of calibration methods. Earlier in this period: the SKA

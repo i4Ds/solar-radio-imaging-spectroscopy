@@ -3,6 +3,29 @@
 Earlier results of the sabbatical, newest first. The latest five are on the
 [main page](../README.md).
 
+## How high above the Sun? Following the magnetic field
+
+![Magnetic field lines from the active region and the radio source positions](highlights/pfss_ar13110.png)
+
+*Lines: a model of the Sun's magnetic field, computed from a magnetic map of the
+solar surface taken 25 minutes earlier. Green lines are "open": they reach out
+into interplanetary space, so fast electrons can escape along them. White lines
+are closed loops. Dots: where the radio burst is seen at each frequency. The
+radio sources sit right on the bundle of open field lines leaving the active
+region.*
+
+![Radio source position versus frequency](highlights/burst_height_vs_freq.png)
+
+*Left: distance of the radio source from the centre of the Sun's disk at each
+frequency, compared with what standard models of the solar atmosphere predict.
+Right: the same positions on the ultraviolet image.*
+
+Two independent methods give the same answer: the burst comes from about
+**1.2 solar radii from the Sun's centre, roughly 140,000 km above the visible
+surface** (about eleven times the diameter of the Earth). One method uses the
+radio frequency and models of how the gas density falls with height; the other
+uses where the open magnetic field lines cross the observed positions.
+
 ## Better images with self-calibration (P-AIRCARS on our cluster)
 
 ![Three ways of calibrating the same radio image](highlights/paircars_vs_hyperdrive_042844.png)
