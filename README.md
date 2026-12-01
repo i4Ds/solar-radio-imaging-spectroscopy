@@ -44,17 +44,19 @@ scale against which the burst images are judged.
 - **They see the same structures.** At the two lower frequencies the
   brightest emission lies south of the disk centre. At 162, 217 and 240 MHz
   both show a compact bright source at the north-west edge of the Sun, next
-  to a bright region in the ultraviolet image.
-- **They differ in detail.** The peak brightness differs by up to about 60
-  per cent, in both directions: CASA is higher at 108 and 162 MHz, P-AIRCARS at
-  240 MHz (0.77 against 1.24 million degrees). The CASA maps also sit about
-  250 arcseconds (about two resolution elements) further south than the
-  P-AIRCARS maps. Which chain is right on brightness and position is not yet
-  known.
+  to a bright region in the ultraviolet image, at the same place within
+  about 90 arcseconds (less than one resolution element).
+- **They differ in brightness.** The peak brightness differs by up to about
+  55 per cent, in both directions: CASA is higher at 108 and 162 MHz,
+  P-AIRCARS at 240 MHz (0.80 against 1.24 million degrees). Which chain is
+  right on brightness is not yet known.
 
 Both chains are calibrated on the same reference radio source, the galaxy
-Centaurus A, observed 2.8 hours earlier. P-AIRCARS then refines the
-calibration on the Sun itself (self-calibration).
+Centaurus A, observed 2.8 hours earlier, using the same model of the radio
+sky. P-AIRCARS then refines the calibration on the Sun itself
+(self-calibration). The model matters: Centaurus A is not a point but two
+radio lobes on either side of the galaxy, and treating it as a point on the
+galaxy shifts the whole radio image of the Sun by 150 to 200 arcseconds.
 
 ## Highlight 2 — Twenty radio bursts from the MWA archive (2022–2026)
 
