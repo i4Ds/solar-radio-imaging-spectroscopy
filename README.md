@@ -19,7 +19,44 @@ can help.
 
 ---
 
-## Highlight 1 — Twenty radio bursts from the MWA archive (2022–2026)
+## Highlight 1 — The quiet Sun, two ways (1 December 2015)
+
+![The quiet radio Sun at four frequencies, made with two pipelines, over an ultraviolet image](docs/highlights/quiet_sun_20151201.png)
+
+*The radio Sun on a morning without flares, 1 December 2015 (03:48–03:53
+UTC), at 108, 162, 217 and 240 MHz. Both rows are made from the same MWA
+observation by two independent processing chains. Top: CASA, the standard
+radio-astronomy package; each map is the average of 579 half-second images.
+Middle: P-AIRCARS, the MWA team's solar pipeline; one 280-second image per
+frequency. Colours: radio brightness temperature in millions of kelvin; each
+panel has its own scale. Brown circles: the visible Sun and twice its radius.
+Bottom: the Sun in extreme ultraviolet (SDO/AIA 193 Å, 03:51 UTC) with the
+brightest fifth of each radio map: CASA in cyan, P-AIRCARS in magenta.*
+
+Even without flares the Sun is bright in radio: the emission comes from its
+hot outer atmosphere, the corona. This morning is one of the quiet-Sun days
+we picked from the MWA archive for 2013–2015. Such days set the brightness
+scale against which the burst images are judged.
+
+- **The two chains agree on the overall picture.** Both see a radio Sun
+  larger than the visible one, with peak brightness temperatures of 0.8 to
+  1.6 million degrees, as expected for the corona.
+- **They see the same structures.** At the two lower frequencies the
+  brightest emission lies south of the disk centre. At 162, 217 and 240 MHz
+  both show a compact bright source at the north-west edge of the Sun, next
+  to a bright region in the ultraviolet image.
+- **They differ in detail.** The peak brightness differs by up to about 60
+  per cent, in both directions: CASA is higher at 108 and 162 MHz, P-AIRCARS at
+  240 MHz (0.77 against 1.24 million degrees). The CASA maps also sit about
+  250 arcseconds (about two resolution elements) further south than the
+  P-AIRCARS maps. Which chain is right on brightness and position is not yet
+  known.
+
+Both chains are calibrated on the same reference radio source, the galaxy
+Centaurus A, observed 2.8 hours earlier. P-AIRCARS then refines the
+calibration on the Sun itself (self-calibration).
+
+## Highlight 2 — Twenty radio bursts from the MWA archive (2022–2026)
 
 ![The best MWA image of each of 20 radio bursts, 2022 to 2026](docs/highlights/archive_overview_2026-10-26.png)
 
@@ -56,11 +93,11 @@ whether the brightness is right (still open, see [Where we are](#where-we-are)).
 figure: on 21 December 2023 the image shows stripes instead of the Sun, and on
 29 December 2024 P-AIRCARS stops with a programming error before the image.
 
-## Highlight 2 — Four images per second: the burst flickers (30 September 2022)
+## Highlight 3 — Four images per second: the burst flickers (30 September 2022)
 
 ![The radio burst at 148.5 MHz in quarter-second steps over an ultraviolet image of the Sun](docs/highlights/burst025s_ch116_aia.gif)
 
-*A radio burst seen by the MWA at 148.5 MHz (the one of Highlight 3 below), in
+*A radio burst seen by the MWA at 148.5 MHz (the one of Highlight 4 below), in
 steps of a quarter of a second, the finest time resolution of the MWA: 224
 images over 56 seconds, shown at half speed.
 Cyan contours: the radio burst at 148.5 MHz; background: the Sun in extreme
@@ -75,7 +112,7 @@ fraction of the instrument's resolution. For this we downloaded the raw
 telescope data (1.1 terabytes for five minutes of observation) and processed it
 ourselves. So far only the main burst has been imaged at this rate.
 
-## Highlight 3 — Watching a solar radio burst take off (30 September 2022)
+## Highlight 4 — Watching a solar radio burst take off (30 September 2022)
 
 ![A radio burst at 148.5 MHz over an ultraviolet image of the Sun](docs/highlights/burst10_ch116_aia.gif)
 
@@ -97,7 +134,7 @@ visible in 21 of them, always at the same place, just west of the active
 region. (The three noisy panels at the top end of the band did not calibrate
 well.)*
 
-## Highlight 4 — How high above the Sun? Following the magnetic field
+## Highlight 5 — How high above the Sun? Following the magnetic field
 
 ![Magnetic field lines from the active region and the radio source positions](docs/highlights/pfss_ar13110.png)
 
@@ -120,37 +157,6 @@ surface** (about eleven times the diameter of the Earth). One method uses the
 radio frequency and models of how the gas density falls with height; the other
 uses where the open magnetic field lines cross the observed positions.
 
-## Highlight 5 — Better images with self-calibration (P-AIRCARS on our cluster)
-
-![Three ways of calibrating the same radio image](docs/highlights/paircars_vs_hyperdrive_042844.png)
-
-*The same 4-second radio image produced three ways, on an ultraviolet image of
-the active region. Left: standard calibration on a reference radio source.
-Middle and right: with P-AIRCARS, a pipeline built specifically for solar MWA
-data, without and with self-calibration. Self-calibration refines the
-calibration using the Sun itself, which makes the image about 4.5 times
-cleaner. All three agree on where the burst is.*
-
-Getting P-AIRCARS to run on our cluster uncovered several software problems in
-the pipeline's cluster mode, which we fixed and documented; we plan to offer
-the fixes to its developers.
-
-## Highlight 6 — Combining a large radio telescope with a citizen-science network
-
-![Radio spectrum over one hour: MWA and e-Callisto](docs/highlights/flare_20220930_spectrogram_mwa.png)
-
-*Radio "dynamic spectra": frequency (vertical) against time (horizontal) over
-about an hour. Bright vertical streaks are bursts of fast electrons. The top
-panel combines all instruments; below are stations of e-Callisto, a worldwide
-network of small radio spectrometers coordinated at FHNW (Australia and India
-here), and the MWA (bottom, twice: each MWA frequency channel at its true
-frequency, with gaps where the MWA does not observe, and one row per channel).*
-
-e-Callisto stations observe the Sun around the clock with simple receivers; the
-MWA observes only at certain times, but with far higher sensitivity and with
-images. Put together, they show which events the small stations catch and
-which only the large telescope sees.
-
 Older highlights: [docs/older-highlights.md](docs/older-highlights.md).
 
 ---
@@ -165,7 +171,7 @@ Older highlights: [docs/older-highlights.md](docs/older-highlights.md).
   running on a laptop, on our cluster (calculon) and at the Swiss National
   Supercomputing Centre (CSCS); reproduction of Sharma et al. 2022; the first
   event from our own MWA archive (30 September 2022) imaged every 4 s, every
-  2 s and, for the main burst, every quarter of a second (Highlight 2).
+  2 s and, for the main burst, every quarter of a second (Highlight 3).
 - **The quarter-second burst (12–13 October):** 224 images over 56 seconds at
   148.5 MHz, made from the raw data (1.1 TB) with the solar pipeline P-AIRCARS
   on our cluster. The burst is a series of brightenings: 13 of them stand far
@@ -211,7 +217,7 @@ Older highlights: [docs/older-highlights.md](docs/older-highlights.md).
   two-minute observation at all eleven archived frequencies with a
   calibrator (124 to 221 MHz), as a movie with all frequencies side by side.
   The burst does not drift visibly within those two minutes. All images are
-  on the image board on André's laptop (Highlight 1 shows the best of each).
+  on the image board on André's laptop (Highlight 2 shows the best of each).
   André set the two main goals of the sabbatical (see "Goals" below): a
   catalogue of MWA bursts with e-Callisto, STIX and GOES counterparts, and a
   comparison of calibration methods. Earlier in this period: the SKA

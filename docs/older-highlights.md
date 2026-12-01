@@ -3,6 +3,37 @@
 Earlier results of the sabbatical, newest first. The latest five are on the
 [main page](../README.md).
 
+## Better images with self-calibration (P-AIRCARS on our cluster)
+
+![Three ways of calibrating the same radio image](highlights/paircars_vs_hyperdrive_042844.png)
+
+*The same 4-second radio image produced three ways, on an ultraviolet image of
+the active region. Left: standard calibration on a reference radio source.
+Middle and right: with P-AIRCARS, a pipeline built specifically for solar MWA
+data, without and with self-calibration. Self-calibration refines the
+calibration using the Sun itself, which makes the image about 4.5 times
+cleaner. All three agree on where the burst is.*
+
+Getting P-AIRCARS to run on our cluster uncovered several software problems in
+the pipeline's cluster mode, which we fixed and documented; we plan to offer
+the fixes to its developers.
+
+## Combining a large radio telescope with a citizen-science network
+
+![Radio spectrum over one hour: MWA and e-Callisto](highlights/flare_20220930_spectrogram_mwa.png)
+
+*Radio "dynamic spectra": frequency (vertical) against time (horizontal) over
+about an hour. Bright vertical streaks are bursts of fast electrons. The top
+panel combines all instruments; below are stations of e-Callisto, a worldwide
+network of small radio spectrometers coordinated at FHNW (Australia and India
+here), and the MWA (bottom, twice: each MWA frequency channel at its true
+frequency, with gaps where the MWA does not observe, and one row per channel).*
+
+e-Callisto stations observe the Sun around the clock with simple receivers; the
+MWA observes only at certain times, but with far higher sensitivity and with
+images. Put together, they show which events the small stations catch and
+which only the large telescope sees.
+
 ## Three instruments, one picture: radio, X-rays and ultraviolet
 
 ![MWA, STIX and AIA images of the same morning](highlights/flare20220930_mwa_stix_aia.png)
