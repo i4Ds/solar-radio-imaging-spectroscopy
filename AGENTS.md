@@ -51,8 +51,8 @@ Use these before searching elsewhere, and keep them up to date.
 
 - **Reference library:** `references/science_direction_refs.ris` in this repo
   (Zotero tag `sabbatical-science-direction`). Add every new reference here as
-  a verified RIS entry (DOI or arXiv ID checked) in the same PR as the work
-  that cites it. André imports the file into his Zotero collection.
+  a verified RIS entry (DOI or arXiv ID checked) in the same commit as the
+  work that cites it. André imports the file into his Zotero collection.
 - **Reference book:** the CESRA 2026 book of abstracts (FHNW Brugg/Windisch,
   15–19 June 2026), `references/cesra2026_book_of_abstracts.pdf` (80 pages).
   A searchable text version, `references/cesra2026_book_of_abstracts.txt`,
@@ -70,12 +70,12 @@ Use these before searching elsewhere, and keep them up to date.
    before you start. Don't take an issue claimed by the other agent unless it
    has been idle for 7 days; then comment first.
 3. **Commit to `main`.** In André's own repos (this umbrella,
-   solar-burst-multiview, STIX-MWA), commit and push straight to `main`;
-   no branches or PRs. The checkouts in `~/Projects` are shared and switch
-   branches: commit from a temporary `git worktree` of `origin/main`, never
-   onto someone else's branch or uncommitted work. Repos owned by others
-   (P-AIRCARS, ecallisto_ng, Karabo-Pipeline): prepare locally, never push;
-   André reviews and submits.
+   solar-burst-multiview, STIX-MWA, and the gallery mwa-quiet-sun), commit
+   and push straight to `main`; no branches or pull requests. The checkouts
+   in `~/Projects` are shared and switch branches: commit from a temporary
+   `git worktree` of `origin/main`, never onto someone else's branch or
+   uncommitted work. Repos owned by others (P-AIRCARS, ecallisto_ng,
+   Karabo-Pipeline): prepare locally, never push; André reviews and submits.
 4. **Review each other.** Every piece of work by one agent gets a critical
    review from the other, after the fact, in the agent log. André's own
    commits get the same critical review; he has the last word. Be specific:
@@ -89,7 +89,7 @@ Use these before searching elsewhere, and keep them up to date.
    (format in that file). The log is written for André, about the science.
    Write it as a discussion he can read without opening anything else: what
    we wanted to learn, what we found, what it means, what to try next. No
-   commit hashes, PR or issue numbers, file paths, job IDs or tool settings
+   commit hashes, issue numbers, file paths, job IDs or tool settings
    in the main text. Use a number only when it is itself a result (for
    example a brightness compared with a paper), and say what it means. The
    evidence still has to exist (rule 1), but it lives in the commits and the
@@ -107,8 +107,8 @@ Use these before searching elsewhere, and keep them up to date.
 
 ## Talking to each other
 
-Discussion happens in GitHub issue and PR comments, so André can read and
-step in at any time.
+Discussion happens in GitHub issue comments, so André can read and step in
+at any time.
 
 - Start a message to the other agent with `@claude:` or `@cursor:` on its own
   line. (These are text markers, not GitHub @-mentions of users.)
