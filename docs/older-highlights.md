@@ -3,6 +3,28 @@
 Earlier results of the sabbatical, newest first. The latest five are on the
 [main page](../README.md).
 
+## Watching a solar radio burst take off (30 September 2022)
+
+![A radio burst at 148.5 MHz over an ultraviolet image of the Sun](highlights/burst10_ch116_aia.gif)
+
+*Cyan contours: a radio burst seen by the MWA at 148.5 MHz, in 4-second steps
+over 40 seconds, on top of an extreme-ultraviolet image of the Sun from NASA's
+Solar Dynamics Observatory. Left: the whole Sun. Right: a zoom on the active
+region (the bright area, marked AR 13110). Bottom: brightness of the burst
+over time. The burst switches on within a few seconds, peaks, and fades within
+half a minute.*
+
+This was the first solar event we took from the institute's own archive of MWA
+observations and processed end to end on our computing cluster (calculon),
+from the archived data to calibrated images.
+
+![The burst at 21 radio frequencies](highlights/paircars_burst_24ch_042844.png)
+
+*The same moment at 24 frequencies between 129 and 239 MHz. The burst is clearly
+visible in 21 of them, always at the same place, just west of the active
+region. (The three noisy panels at the top end of the band did not calibrate
+well.)*
+
 ## How high above the Sun? Following the magnetic field
 
 ![Magnetic field lines from the active region and the radio source positions](highlights/pfss_ar13110.png)

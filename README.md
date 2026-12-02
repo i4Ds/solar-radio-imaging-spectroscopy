@@ -19,7 +19,49 @@ can help.
 
 ---
 
-## Highlight 1 — A second quiet morning: what the calibration source does (4 December 2015)
+## Highlight 1 — A third pipeline on the quiet Sun: rapthor (3 December 2015)
+
+![The quiet radio Sun at 108 MHz made with CASA, P-AIRCARS and rapthor, over an ultraviolet image](docs/highlights/rapthor_quiet_20151203.png)
+
+*The radio Sun at 108 MHz on the morning of 3 December 2015 (03:40–03:44
+UTC), the observation the MWA team published as their Figure 4 (Sharma &
+Oberoi 2020). Top, from left: our CASA remake (the average of 570
+half-second images); P-AIRCARS without and with self-calibration; rapthor
+after its first and its third round of self-calibration. Colours: radio
+brightness temperature in millions of kelvin, the same scale in every panel;
+black lines at 70 to 95 per cent of the peak. Brown circles: the visible Sun
+and twice its radius. Bottom: the Sun in extreme ultraviolet (SDO/AIA 193 Å)
+with each radio map's 50 per cent (white, dashed) and 80 per cent (cyan)
+contours.*
+
+Rapthor is the self-calibration pipeline of the European LOFAR telescope;
+a version adapted to the MWA now runs on our cluster. This is the first time
+we ran it on the Sun, as a third, independent check next to CASA and
+P-AIRCARS.
+
+- **Brightness agrees.** Rapthor gives a peak of 0.83 million degrees and a
+  total of 26.6 kJy within twice the Sun's radius. P-AIRCARS with
+  self-calibration gives 0.82 and 27.5, the CASA remake 0.89 and 29.4: all
+  three within about 10 per cent.
+- **The brightest part differs.** After three rounds, rapthor's brightest
+  emission (cyan) lies on a ridge south of the disk centre, as in the CASA
+  remake. P-AIRCARS also has a second bright patch in the north. Which
+  picture is right is not known yet.
+- **The Sun is not what rapthor was built for.** LOFAR's settings expect a
+  sky of many small sources, not one bright source half a degree across.
+  With them, rapthor's later rounds grew a false bulge of emission below the
+  Sun's southern edge. Tests on 1 December 2026 traced it to the faint outer
+  corona (between one and two solar radii) missing from rapthor's model of
+  the Sun. Cleaning deeper, so that the model holds 92 per cent of the Sun's
+  flux instead of 76, removed the bulge; that is the run shown here.
+
+So far this is one five-minute scan at one frequency. The same settings
+still have to be tried at 160 MHz and on other mornings.
+
+Maps, the bulge tests and all intermediate steps: [3 December 2015 on the
+quiet-Sun gallery](https://jubilant-dollop-5y88y7y.pages.github.io/o/1133149192.html).
+
+## Highlight 2 — A second quiet morning: what the calibration source does (4 December 2015)
 
 ![The quiet radio Sun at four frequencies on 4 December 2015, made with two pipelines, over an ultraviolet image](docs/highlights/quiet_sun_20151204.png)
 
@@ -31,7 +73,7 @@ own scale. Brown circles: the visible Sun and twice its radius. Bottom: the Sun
 in extreme ultraviolet (SDO/AIA 193 Å, 03:52 UTC) with the brightest fifth of
 each radio map: CASA in cyan, P-AIRCARS in magenta.*
 
-Three days after the morning of Highlight 2, made the same way: both chains are
+Three days after the morning of Highlight 3, made the same way: both chains are
 calibrated on the radio galaxy Centaurus A with the same model of the radio
 sky.
 
@@ -55,7 +97,7 @@ sky.
 
 Maps and all intermediate steps: [4 December 2015 on the quiet-Sun gallery](https://jubilant-dollop-5y88y7y.pages.github.io/o/1133236216.html).
 
-## Highlight 2 — The quiet Sun, two ways (1 December 2015)
+## Highlight 3 — The quiet Sun, two ways (1 December 2015)
 
 ![The quiet radio Sun at four frequencies, made with two pipelines, over an ultraviolet image](docs/highlights/quiet_sun_20151201.png)
 
@@ -94,7 +136,7 @@ sky. P-AIRCARS then refines the calibration on the Sun itself
 radio lobes on either side of the galaxy, and treating it as a point on the
 galaxy shifts the whole radio image of the Sun by 150 to 200 arcseconds.
 
-## Highlight 3 — Twenty radio bursts from the MWA archive (2022–2026)
+## Highlight 4 — Twenty radio bursts from the MWA archive (2022–2026)
 
 ![The best MWA image of each of 20 radio bursts, 2022 to 2026](docs/highlights/archive_overview_2026-10-26.png)
 
@@ -131,11 +173,11 @@ whether the brightness is right (still open, see [Where we are](#where-we-are)).
 figure: on 21 December 2023 the image shows stripes instead of the Sun, and on
 29 December 2024 P-AIRCARS stops with a programming error before the image.
 
-## Highlight 4 — Four images per second: the burst flickers (30 September 2022)
+## Highlight 5 — Four images per second: the burst flickers (30 September 2022)
 
 ![The radio burst at 148.5 MHz in quarter-second steps over an ultraviolet image of the Sun](docs/highlights/burst025s_ch116_aia.gif)
 
-*A radio burst seen by the MWA at 148.5 MHz (the one of Highlight 5 below), in
+*A radio burst seen by the MWA at 148.5 MHz (the one of [Watching a solar radio burst take off](docs/older-highlights.md#watching-a-solar-radio-burst-take-off-30-september-2022)), in
 steps of a quarter of a second, the finest time resolution of the MWA: 224
 images over 56 seconds, shown at half speed.
 Cyan contours: the radio burst at 148.5 MHz; background: the Sun in extreme
@@ -149,28 +191,6 @@ flashes come from the same place, just west of the active region, within a
 fraction of the instrument's resolution. For this we downloaded the raw
 telescope data (1.1 terabytes for five minutes of observation) and processed it
 ourselves. So far only the main burst has been imaged at this rate.
-
-## Highlight 5 — Watching a solar radio burst take off (30 September 2022)
-
-![A radio burst at 148.5 MHz over an ultraviolet image of the Sun](docs/highlights/burst10_ch116_aia.gif)
-
-*Cyan contours: a radio burst seen by the MWA at 148.5 MHz, in 4-second steps
-over 40 seconds, on top of an extreme-ultraviolet image of the Sun from NASA's
-Solar Dynamics Observatory. Left: the whole Sun. Right: a zoom on the active
-region (the bright area, marked AR 13110). Bottom: brightness of the burst
-over time. The burst switches on within a few seconds, peaks, and fades within
-half a minute.*
-
-This was the first solar event we took from the institute's own archive of MWA
-observations and processed end to end on our computing cluster (calculon),
-from the archived data to calibrated images.
-
-![The burst at 21 radio frequencies](docs/highlights/paircars_burst_24ch_042844.png)
-
-*The same moment at 24 frequencies between 129 and 239 MHz. The burst is clearly
-visible in 21 of them, always at the same place, just west of the active
-region. (The three noisy panels at the top end of the band did not calibrate
-well.)*
 
 Older highlights: [docs/older-highlights.md](docs/older-highlights.md).
 
@@ -186,7 +206,7 @@ Older highlights: [docs/older-highlights.md](docs/older-highlights.md).
   running on a laptop, on our cluster (calculon) and at the Swiss National
   Supercomputing Centre (CSCS); reproduction of Sharma et al. 2022; the first
   event from our own MWA archive (30 September 2022) imaged every 4 s, every
-  2 s and, for the main burst, every quarter of a second (Highlight 4).
+  2 s and, for the main burst, every quarter of a second (Highlight 5).
 - **The quarter-second burst (12–13 October):** 224 images over 56 seconds at
   148.5 MHz, made from the raw data (1.1 TB) with the solar pipeline P-AIRCARS
   on our cluster. The burst is a series of brightenings: 13 of them stand far
@@ -232,7 +252,7 @@ Older highlights: [docs/older-highlights.md](docs/older-highlights.md).
   two-minute observation at all eleven archived frequencies with a
   calibrator (124 to 221 MHz), as a movie with all frequencies side by side.
   The burst does not drift visibly within those two minutes. All images are
-  on the image board on André's laptop (Highlight 3 shows the best of each).
+  on the image board on André's laptop (Highlight 4 shows the best of each).
   André set the two main goals of the sabbatical (see "Goals" below): a
   catalogue of MWA bursts with e-Callisto, STIX and GOES counterparts, and a
   comparison of calibration methods. Earlier in this period: the SKA
