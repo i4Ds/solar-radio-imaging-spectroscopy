@@ -36,13 +36,18 @@ contours.*
 
 Rapthor is the self-calibration pipeline of the European LOFAR telescope;
 a version adapted to the MWA now runs on our cluster. This is the first time
-we ran it on the Sun, as a third, independent check next to CASA and
-P-AIRCARS.
+we ran it on the Sun, as a third check next to CASA and P-AIRCARS. In these
+runs rapthor started from the same calibrated data as P-AIRCARS (calibrated
+on the radio source 3C444) and redid only the self-calibration and the
+imaging. So it tests those steps, not the brightness scale.
 
 - **Brightness agrees.** Rapthor gives a peak of 0.83 million degrees and a
   total of 26.6 kJy within twice the Sun's radius. P-AIRCARS with
   self-calibration gives 0.82 and 27.5, the CASA remake 0.89 and 29.4: all
-  three within about 10 per cent.
+  three within about 10 per cent. Rapthor and P-AIRCARS share their
+  calibration, so their agreement is expected; a rapthor run from the raw
+  data, with its own calibration, did not get past its first step on 2
+  December.
 - **The brightest part differs.** After three rounds, rapthor's brightest
   emission (cyan) lies on a ridge south of the disk centre, as in the CASA
   remake. P-AIRCARS also has a second bright patch in the north. Which
@@ -198,7 +203,7 @@ Older highlights: [docs/older-highlights.md](docs/older-highlights.md).
 
 <a id="where-we-are"></a>
 
-## Where we are (24 November 2026)
+## Where we are (2 December 2026)
 
 **Season I — imaging (October–December).**
 
@@ -226,7 +231,7 @@ Older highlights: [docs/older-highlights.md](docs/older-highlights.md).
   1.5 million degrees). Why is not confirmed yet. By 17 November all 570
   half-second images in each of the four bands were remade; their average
   agrees with the published images within 4 per cent in every band. This
-  work is on a side branch, not yet on the main line. Also in progress:
+  work reached the main line on 1 December. Also in progress:
   combining MWA with e-Callisto, STIX and SDO.
 - **Stopped:** quarter-second images of the rest of the flare (before and after
   the main burst). The first of these runs failed on 13 October; no such run
@@ -285,9 +290,8 @@ Older highlights: [docs/older-highlights.md](docs/older-highlights.md).
   brightness takes that out, so the reason is open but may not matter for
   the brightness. A finer-resolution copy of the same data, and one
   quiet-Sun day (4 December 2015) as a first test of the 2013–2015 list,
-  were ordered from the archive. All of this is on side branches, not the
-  main line. The cluster could not be checked tonight. No new campaign
-  images.
+  were ordered from the archive. All of this reached the main line on 1
+  December. No new campaign images.
 - **Since 20 November:** Cursor, with André, made quiet-Sun maps of four
   more mornings: 3 December 2015 ten minutes after Figure 4, 4 and 8
   December 2015, and 26 March 2015. The same Sun ten minutes later comes
@@ -298,13 +302,29 @@ Older highlights: [docs/older-highlights.md](docs/older-highlights.md).
   December is not yet on the same brightness scale. P-AIRCARS is back as a
   separate comparison, not as the remake: on Figure 4 it finds the Sun at
   108 and 162 MHz but only noise at 217 and 240 MHz, for reasons not yet
-  known. The maps are in a private gallery. All of this is on side
-  branches, not the main line; the cluster could not be checked tonight.
-  No new campaign images.
+  known. The maps are in a private gallery. All of this reached the main
+  line on 1 December. No new campaign images.
+- **Since 24 November:** three quiet mornings now have maps from both CASA
+  and P-AIRCARS at all four frequencies: 1, 4 and 8 December 2015
+  (Highlights 2 and 3). On 8 December both show a quiet disk at 108 and
+  162 MHz near 0.7 million degrees; at 217 MHz that morning is not a quiet
+  disk. On 1 December, calibrating CASA on Centaurus A kept almost all
+  half-second images in every band (before, most were thrown out above
+  108 MHz). 4 December is now on the same brightness scale as the rest.
+  The two pipelines still disagree on where the Sun is: by about 100
+  arcseconds on 1 December and 200 to 280 on 4 December, after the better
+  model of Centaurus A took out part of the offset. On 1 December the
+  third pipeline, rapthor, ran on the Sun for the first time (Highlight
+  1); a run from the raw data with its own calibration stopped at its
+  first step on 2 December. A single procedure that runs all three
+  pipelines on any quiet morning was written on 1 December; it has not
+  yet produced a morning on its own. No new campaign images.
 - **Next:** review the twenty campaign images, write down where each burst
   sits and whether it is real; settle the possible saturation; then the
-  catalogue comparison with X-rays (STIX, GOES). Also: polarisation, and
-  checking the absolute positions.
+  catalogue comparison with X-rays (STIX, GOES). The position offset
+  between CASA and P-AIRCARS on the quiet Sun matters here: 100 to 280
+  arcseconds can be enough to change which active region a burst is matched
+  to. Also: polarisation.
 
 **SKAO side (plan items 24–27).** First the SKA Science Data Processor (SDP), then
 the services of the SKA Regional Centre Network (SRCNet), then a sketch of a

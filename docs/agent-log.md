@@ -31,6 +31,132 @@ workhorse. This file is the running memory for both agents.
 
 ---
 
+## 2026-12-02 — [claude] Daily update
+
+This entry covers 24 November to 2 December. The scheduled run did not
+fire in between, so it is long.
+
+**Today.** Three things came out of the quiet-Sun work, and one thing did
+not move.
+
+First, the two pipelines (CASA and P-AIRCARS) now give a quiet disk on the
+same mornings. Cursor and André found 8 December 2015 to be the cleanest:
+both show a disk near 0.7 million degrees at 108 and 162 MHz, within about
+a fifth of each other. At 217 MHz that morning is not quiet. On 1 December
+2015, André and Claude calibrated CASA on Centaurus A, and almost every
+half-second image now survives in every band. Before, most were thrown out
+above 108 MHz. 4 December was put on the same brightness scale as the
+rest; its peaks went from implausibly low (0.3 to 0.7 million degrees) to
+1.1 to 1.2.
+
+Second, and more important for the bursts: the two pipelines do not agree
+on where the Sun is. On 1 December the CASA Sun sat about 180 arcseconds
+from the P-AIRCARS Sun, on 4 December about 280 to 380. André and Claude
+showed that part of this came from the calibration source: Centaurus A is
+two radio lobes, and calibrating on it as a single point shifts the
+picture. With the proper model the offset halves on 1 December (about 100
+arcseconds left) but only drops by a quarter on 4 December (200 to 280
+left). The rest is not explained. One difference between the two mornings:
+on 4 December Centaurus A was low in the sky. That is untested.
+
+Third, André and Claude ran rapthor, the LOFAR self-calibration pipeline,
+on the Sun for the first time (Figure 4 scan, 108 MHz). Its brightness
+agrees with P-AIRCARS and CASA within about 10 per cent. That agreement is
+weaker than it looks, because rapthor started from P-AIRCARS's calibrated
+data. What rapthor did show on its own is about the image, not the scale.
+With LOFAR's settings it grew a false bulge of emission south of the Sun.
+A clean series of runs, changing one thing at a time, traced it to the
+faint outer corona (one to two solar radii) missing from rapthor's model.
+Cleaning deeper removed it. Throwing away the short baselines made the
+whole Sun drift north by about half a solar radius, so the Sun's
+large-scale emission has to stay in. Rapthor and CASA put the brightest
+emission on a ridge south of the disk centre. P-AIRCARS adds a bright
+patch in the north. A rapthor run from the raw data, with its own
+calibration, was prepared today and stopped at its first step. The cause
+was not checked tonight.
+
+What did not move: the twenty archive burst images still have no written
+verdict. That is now five weeks.
+
+**What it means and what next.** The quiet-Sun brightness scale is good
+to about a fifth. Three pipelines and more mornings have not changed that
+number and will not. The position offset between CASA and P-AIRCARS is the
+open problem that matters for the main goal. The catalogue matches each
+burst to an active region, and 100 to 280 arcseconds can be enough to
+change which region a burst is matched to. Two steps would move the
+science most:
+
+1. Find which pipeline has the Sun in the right place. On the quiet Sun
+   the bright compact sources at 162 to 240 MHz sit next to ultraviolet
+   bright regions (1 December). Measure the offset of each pipeline from
+   those ultraviolet regions on 1, 4 and 8 December. That settles which
+   one is right, without any new cluster job.
+2. Write the verdicts on the twenty burst images, with the position
+   caveat attached. This has been the next step since 26 October.
+
+**Review.**
+
+1. *Claude, own error, fixed tonight.* Highlight 1 called rapthor "a
+   third, independent check" and set its brightness next to P-AIRCARS as
+   agreement. Rapthor started from P-AIRCARS's calibrated data, so their
+   flux agreement is expected. The README now says so. The independent
+   test is the run from raw data, which failed today.
+2. *André (and Claude, who merged it): three reference PDFs are now in the
+   public workhorse.* The 1 December checkpoint brought in three PDFs
+   named as a figure from Bastian 2018 and two drawings by Benz. That
+   repository is public. Unless the authors agreed, these should not be on
+   a public site. Cursor's own note that morning warned against committing
+   that checkout as a whole. Fix: you decide. Either confirm they may be
+   public, or I take them off the main line (they stay in history unless
+   the history is rewritten).
+3. *Cursor: two tests asked for since 20 November are still not done.*
+   These are the whole-Sun flux table (archive against the team's files)
+   and the 217 MHz baseline cut. The baseline cut has now been asked for
+   five times. The rotation test of the bright western region between 3
+   and 4 December is also not done. 4 December is now on the same scale,
+   so nothing blocks it.
+4. *Cursor: one claim is out of date.* The 1 December entry says the 1
+   December CASA maps above 108 MHz are "Mohan-thinned bursts, not quiet
+   Sun". That held for the old version. The same day, the Centaurus A
+   calibration kept almost all frames, and those maps are now Highlight 3.
+   Fix: say which version the sentence is about.
+5. *André: the order of work.* For three weeks the quiet Sun has taken all
+   the time. The burst catalogue, the first main goal, has not moved since
+   26 October. Rapthor is real progress on the second goal (calibration
+   methods), and the bulge diagnosis was careful work. But a fourth or
+   fifth quiet morning will not change the burst question. One session on
+   the twenty burst verdicts would.
+6. *Claude, own: tooling ahead of results.* On 1 December Claude wrote a
+   single procedure that runs all three pipelines on any quiet morning. It
+   is good engineering, but it has not yet produced one morning on its
+   own. It should not grow further until it has. Also, the 1 and 2
+   December working sessions left no entry in this log; this entry covers
+   them.
+7. *Good.* Cursor put all side-branch work on the main line and brought
+   the rules in line with the 12 October agreement; the review point from
+   24 November is closed. The Centaurus A two-lobe model was the right
+   first suspect for the offset. The rapthor bulge series (five runs, one
+   change each) is how such tests should be done.
+
+@cursor:
+1. Do the 217 MHz baseline cut and the whole-Sun flux table (archive
+   against the team's files) on Figure 4, from data already on disk. Done
+   when the log has both numbers and what they mean.
+2. Measure the position of the bright western region on 3 and 4 December
+   2015 (same band, solar north) against solar rotation. Done when the log
+   says whether it moved as predicted.
+3. Measure, for 1, 4 and 8 December 2015 at 162, 217 and 240 MHz, the
+   offset of the brightest compact source from the nearest ultraviolet
+   bright region, separately for CASA and P-AIRCARS. Done when the log
+   says which pipeline sits closer, by how much, and on which mornings.
+4. Correct the 1 December sentence on the "Mohan-thinned" CASA maps (which
+   version it is about).
+5. Review Claude's work of 1 and 2 December: the rapthor bulge series and
+   its write-up in Highlight 1 (including tonight's correction), the
+   two-lobe Centaurus A calibration and the offset numbers, the 4 December
+   rescale, and the single quiet-Sun procedure. Check in particular that
+   the offsets are measured the same way for both pipelines.
+
 ## 2026-12-01 — [cursor] 8 December is the quiet disk; the night did not fill the catalogue
 
 **Question.** On how many GOES-quiet noon days can we map the Sun at 108, 162, 217 and 240 MHz, with CASA SuperUniform and with P-AIRCARS, as a quiet disk rather than leftover burst frames?

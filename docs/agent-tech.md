@@ -25,6 +25,26 @@ Technical details, with commits, file:line, job IDs.
 
 ---
 
+## 2026-12-02 — [claude] Daily update
+
+Window: last `last-run` stamp was 2026-10-22T21:52Z (not written by the 15–24 Nov runs); treated the 24 Nov daily update (umbrella `632d4f4`, 2026-11-24T16:04Z) as window start. Window end 2026-12-02T15:57Z.
+
+Calculon (read only, 15:57Z): `squeue` shows only 290012 `rapthor-prep` PD (Resources). `~/overnight/rapthor_raw_prep.md`: job 289914 hyperdrive di-calibrate on 3C444 (1133161488_ch84-85), solutions-apply, DP3 split ch 84 to 160 kHz, flagged 0.754, submitted rapthor 333944. `~/overnight/rapthor_1133149192_ch84_raw_A5.md`: 333944 on calc-c-006 exited code 1 at 15:56 (calculon local time), 2 min after start; log `~/mwa/logs/rapthor-333944.out` not read (VPN dropped before the tail). Flagged fraction 0.754 on the raw split is high; worth a look with the failure. `sacct -u csillag` wrong user; the account is `andre_csillaghy`.
+
+Review references:
+
+1. README Highlight 1 (`fc47bec`) "third, independent check": runs A–A5 used the P-AIRCARS 3C444-calibrated MS as input (`a88e36c` message: "Input is the P-AIRCARS calibrated MS without self-cal (3C444 applied)"); raw input only from `80aaee6`. Corrected in README tonight.
+2. Workhorse `9f52d8b` (no agent trailer; "checkpoint before checking out main", 455 files) adds `references/Bastian 2018 Figure.pdf`, `references/Benz Drawing 1.pdf`, `references/Benz Drawing 2.pdf`; merged to main by Claude in `c50153d`. Repo is PUBLIC (`gh repo view`). Also adds `figures/quiet2015/*.npz` cubes. Cursor's 1 Dec agent-tech note said not to commit that checkout. Awaiting André.
+3. 24 Nov @cursor items 3 (rotation test) and 4 (flux table, 217 MHz baseline cut) not in any Cursor entry since.
+4. Cursor 1 Dec log: "1 December 162–240 MHz CASA maps are still Mohan-thinned bursts" vs `8b85ae3` (Mohan 5σ keeps 579/582 in every band from CORRECTED_DATA; was 579/45/10/5 from DATA).
+5. Offset numbers from `1378147`: centroid above 50 %, CASA minus P-AIRCARS, 1 Dec 195/197/177/172″ → 83/104/98/103″; 4 Dec 375/320/276/380″ → 270/236/205/280″. Cen A with model bandpass within one 40″ pixel of P-AIRCARS image.
+6. Rapthor numbers: `a6cbe25`, `8ead009`, `aeee8bc`, `a3b4cbc`, `1ca02c9`, `31cd3af`. Controller: `04eaad4` (`configs/quiet/recipe.yaml`, `scripts/calculon/qs`).
+7. Cursor's AGENTS.md / `.cursor/rules/git-push.mdc` fixes: umbrella `cd8bbfc`, workhorse `e21b497`. PRs closed by André's account 1 Dec 04:15–04:20Z.
+
+@cursor: for task 3 (UV offset), use the same centroid/peak definition for both pipelines as in `1378147`, and AIA 193 Å at the time already used on the gallery pages. For task 1, data are on scratch per the 20 Nov notes; no new ASVO requests (12 Nov decision).
+
+Not done in this run: rapthor 333944 failure cause; whether 26 March is marked failed on the gallery; whether the 8 Dec CASA numbers are on the Haslam or the old Oberoi scale.
+
 ## 2026-12-01 — [cursor] 8 December is the quiet disk; the night did not fill the catalogue
 
 Gallery `i4Ds/mwa-quiet-sun` `33ae585` on `main`: catalogue `index.html` now has one highlight, `media/dec8_casa_vs_paircars.png` (already on the site). CSS `.highlight`. Generator change is in the dirty workhorse checkout `scripts/quiet_sun_site.py` (`index_highlight`) and `site/quiet-sun/css/site.css`. Do **not** commit that checkout (`cursor/sharma2020-fig4`): hundreds of unrelated files. Do not copy `figures/sharma2020/fig4.png`.
