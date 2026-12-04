@@ -36,29 +36,40 @@ contours.*
 
 Rapthor is the self-calibration pipeline of the European LOFAR telescope;
 a version adapted to the MWA now runs on our cluster. This is the first time
-we ran it on the Sun, as a third check next to CASA and P-AIRCARS. In these
-runs rapthor started from the same calibrated data as P-AIRCARS (calibrated
-on the radio source 3C444) and redid only the self-calibration and the
-imaging. So it tests those steps, not the brightness scale.
+we ran it on the Sun, as a third check next to CASA and P-AIRCARS. Rapthor
+started from the raw MWA data, independent of P-AIRCARS. We calibrated those
+data ourselves with DP3, the calibration program rapthor itself uses. DP3
+measured the antenna gains on the radio source 3C444, using a catalogue of
+the 300 brightest sources around it and the MWA antenna pattern. The Sun
+was observed with 13 dB more signal attenuation than 3C444, so the
+calibrated data were multiplied by 20, as P-AIRCARS also does.
 
-- **Brightness agrees.** Rapthor gives a peak of 0.83 million degrees and a
-  total of 26.6 kJy within twice the Sun's radius. P-AIRCARS with
-  self-calibration gives 0.82 and 27.5, the CASA remake 0.89 and 29.4: all
-  three within about 10 per cent. Rapthor and P-AIRCARS share their
-  calibration, so their agreement is expected; a rapthor run from the raw
-  data, with its own calibration, did not get past its first step on 2
-  December.
+- **Brightness agrees.** After three rounds, rapthor gives a peak of 0.92
+  million degrees and a total of 29.9 kJy within twice the Sun's radius.
+  The CASA remake gives 0.89 and 29.4, P-AIRCARS with self-calibration 0.82
+  and 27.5: all three within about 10 per cent, with three independent
+  calibrations. An earlier rapthor run that started from P-AIRCARS's
+  calibrated data gave 26.6 kJy, 11 per cent less; the cause of that
+  difference is not confirmed.
 - **The brightest part differs.** After three rounds, rapthor's brightest
   emission (cyan) lies on a ridge south of the disk centre, as in the CASA
-  remake. P-AIRCARS also has a second bright patch in the north. Which
-  picture is right is not known yet.
+  remake, with only a small island left in the north. P-AIRCARS has a
+  second bright patch there. After its first round rapthor still shows
+  that northern patch, so it shrinks during rapthor's self-calibration, not
+  because of where rapthor started. Which picture is right is not known
+  yet.
 - **The Sun is not what rapthor was built for.** LOFAR's settings expect a
   sky of many small sources, not one bright source half a degree across.
   With them, rapthor's later rounds grew a false bulge of emission below the
   Sun's southern edge. Tests on 1 December 2026 traced it to the faint outer
   corona (between one and two solar radii) missing from rapthor's model of
   the Sun. Cleaning deeper, so that the model holds 92 per cent of the Sun's
-  flux instead of 76, removed the bulge; that is the run shown here.
+  flux instead of 76, removed the bulge; the run shown here uses that
+  setting.
+- **Hyperdrive could not calibrate these data.** The MWA's own calibration
+  program, which we use for the 2022 flare, converged only on the lowest
+  0.3 MHz of each band of these 2015 files, whatever we changed. CASA and
+  DP3 calibrate the same files. The cause is not confirmed.
 
 So far this is one five-minute scan at one frequency. The same settings
 still have to be tried at 160 MHz and on other mornings.
