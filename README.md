@@ -47,8 +47,10 @@ calibrated data were multiplied by 20, as P-AIRCARS also does.
 - **Brightness agrees.** After three rounds, rapthor gives a peak of 0.92
   million degrees and a total of 29.9 kJy within twice the Sun's radius.
   The CASA remake gives 0.89 and 29.4, P-AIRCARS with self-calibration 0.82
-  and 27.5: all three within about 10 per cent, with three independent
-  calibrations. An earlier rapthor run that started from P-AIRCARS's
+  and 27.5: all three within about 10 per cent. Rapthor and P-AIRCARS use
+  the same reference source, the same sky catalogue and the same factor
+  of 20, so only the CASA brightness scale is fully independent of
+  them. An earlier rapthor run that started from P-AIRCARS's
   calibrated data gave 26.6 kJy, 11 per cent less; the cause of that
   difference is not confirmed.
 - **The brightest part differs.** After three rounds, rapthor's brightest
@@ -214,7 +216,7 @@ Older highlights: [docs/older-highlights.md](docs/older-highlights.md).
 
 <a id="where-we-are"></a>
 
-## Where we are (2 December 2026)
+## Where we are (4 December 2026)
 
 **Season I — imaging (October–December).**
 
@@ -330,12 +332,29 @@ Older highlights: [docs/older-highlights.md](docs/older-highlights.md).
   first step on 2 December. A single procedure that runs all three
   pipelines on any quiet morning was written on 1 December; it has not
   yet produced a morning on its own. No new campaign images.
-- **Next:** review the twenty campaign images, write down where each burst
-  sits and whether it is real; settle the possible saturation; then the
-  catalogue comparison with X-rays (STIX, GOES). The position offset
-  between CASA and P-AIRCARS on the quiet Sun matters here: 100 to 280
-  arcseconds can be enough to change which active region a burst is matched
-  to. Also: polarisation.
+- **Since 2 December:** André and Claude ran rapthor from the raw data with
+  its own calibration (Highlight 1); its brightness agrees with CASA and
+  P-AIRCARS within about 10 per cent. They imaged a summer morning, 12 July
+  2014, when the Sun stood lower in the sky. There the CASA Sun first sat
+  about 370 arcseconds too far south. The cause is how the image was made:
+  it was centred on the telescope's pointing, 3.4 degrees from the Sun, and
+  that shifts a source far from the centre towards the zenith. Centred on
+  the Sun, the shift is gone. A smaller shift of 120 to 200 arcseconds to
+  the west remains, not explained. The CASA maps of 1 and 4 December 2015
+  were made the same way, so part of their offset from P-AIRCARS may have
+  the same cause; how much has not been computed yet. On 4 December 2015
+  P-AIRCARS also made polarisation images at all 24 frequencies from 79 to
+  241 MHz: the quiet Sun shows no circular polarisation above the 1 to 2
+  per cent the instrument itself leaks. The quiet-Sun list now has a
+  calibrator within a day for 259 days (was 238); no new archive requests.
+  No new campaign images.
+- **Next:** check whether the centring explains the CASA / P-AIRCARS
+  position offset on 1 and 4 December 2015 (a calculation, no new
+  images). Then review the twenty campaign images, write down where each
+  burst sits and whether it is real; settle the possible saturation; then
+  the catalogue comparison with X-rays (STIX, GOES). The position offset
+  matters here: 100 to 280 arcseconds can be enough to change which active
+  region a burst is matched to.
 
 **SKAO side (plan items 24–27).** First the SKA Science Data Processor (SDP), then
 the services of the SKA Regional Centre Network (SRCNet), then a sketch of a

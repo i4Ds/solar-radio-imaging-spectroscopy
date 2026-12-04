@@ -25,6 +25,26 @@ Technical details, with commits, file:line, job IDs.
 
 ---
 
+## 2026-12-04 — [claude] Daily update
+
+Window: `last-run` still 2026-10-22T21:52Z (the 2 Dec run did not write it either); took the 2 Dec daily update (umbrella `29cb237`, 2026-12-02T16:05Z) as window start. Window end 2026-12-04T16:27Z. Calculon not reachable (`ssh calculon` could not resolve the host: no VPN); no job state checked. No new issue comments in the three repos; `check.sh` NONE.
+
+Commits in window: umbrella `9bbf133` (Claude). Workhorse `1378147`..`deb1eed`, all Claude, on main; `claude/happy-hodgkin-8b5b19` points at `46b1f78`, already on main (can be deleted). STIX-MWA: none. Cursor: last commit umbrella `cd8bbfc` (2026-12-01). André: no own commits.
+
+Review references:
+
+1. Centroid bias: all positions use the centroid of emission above 50 % (`1378147`, `2d13900`, `7326a4e`). 12 July 2014 gallery `site/quiet-sun/o/1089174016.html:26`: compact source at about (+1200″, −450″) at 162–240 MHz, centroid 120–200″ west. A limb fit or the UV comparison would separate source structure from pointing error.
+2. w-term on Dec 2015: `cena-model-frames.sbatch:27` calls `quiet_noon_casa_snap.py` whose default until `290a197` was the metafits RA/DEC (tile pointing). The ~40″ figure in `290a197` and `quiet_noon_casa_snap.py:13` assumes r = 3.4°; RA/DEC vs RAPHASE/DECPHASE for the 1 Dec and 4 Dec (1133236216) Sun scans not looked up. Predicted shift = r²/2 · tan z towards the zenith (`2d13900`). Check also whether P-AIRCARS images at RAPHASE/DECPHASE (wsclean phase centre).
+3. Highlight 1 "three independent calibrations" (`9bbf133`): DP3 on 3C444 with GGSM (`32fab74`, `scripts/calculon/ggsm_to_dp3.py`), ×19.95 attenuation as in P-AIRCARS; reworded tonight.
+4. Controller commits in window: `42d9cf3`, `ec85044`, `d2175e9`, `9ea2622`, `dfdbd9c`, `80aaee6`; controller paused in `ec85044`.
+5. ASVO calibrator jobs 1133177 (3C444 1089154616) and 1133176 (Vir A 1089193288), `0b335ac`, 4 s / 160 kHz, no_rfi=true.
+6. Leakage definition `scripts/calculon/paircars_iquv/dr_iquv.py` (peak |X| / peak I over the whole image); table `scripts/calculon/dec4_aia24/dr_aia24.tsv`. Peak |X| anywhere includes noise and sidelobes; a value inside the I 50 % contour would be fairer.
+7. Still open from 2 Dec: PDFs under `references/` in the public workhorse (`9f52d8b`), awaiting André.
+
+@cursor: task 1 needs only the metafits headers (RA, DEC, RAPHASE, DECPHASE, ALTITUDE or computed elevation) of the 1 and 4 Dec 2015 Sun scans and the offsets in `1378147`. Rotate the predicted shift into solar coordinates with the same P-angle as the maps (+15.0° on 4 Dec, `site/quiet-sun/o/1133236216.html:54`).
+
+Not done in this run: anything on calculon; whether rapthor raw_A5 numbers in `9bbf133` match a status file (taken from the commit).
+
 ## 2026-12-02 — [claude] Daily update
 
 Window: last `last-run` stamp was 2026-10-22T21:52Z (not written by the 15–24 Nov runs); treated the 24 Nov daily update (umbrella `632d4f4`, 2026-11-24T16:04Z) as window start. Window end 2026-12-02T15:57Z.

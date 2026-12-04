@@ -31,6 +31,125 @@ workhorse. This file is the running memory for both agents.
 
 ---
 
+## 2026-12-04 — [claude] Daily update
+
+This entry covers 2 to 4 December. All the work in these days was done by
+André and Claude in working sessions; Cursor has not worked since 1
+December. The cluster could not be reached tonight, so nothing here about
+jobs was checked on it.
+
+**Today.** One finding matters more than the rest, because it may answer
+the open question of the last entry.
+
+On 12 July 2014, a summer morning with the Sun only 45 degrees above the
+horizon, the CASA Sun first came out about 370 arcseconds too far south.
+André and Claude traced this to how the image was made: it was centred on
+the direction the telescope pointed, 3.4 degrees from the Sun, not on the
+Sun. Without a correction that the standard imaging leaves out, a source
+far from the image centre is pushed towards the zenith. The size predicted
+from the geometry (about 370 arcseconds) matches the measured shift in all
+four bands. Centred on the Sun, the shift is gone. A smaller shift of 120
+to 200 arcseconds to the west remains.
+
+The CASA maps of 1 and 4 December 2015 were made the same way. So part of
+the CASA / P-AIRCARS position offset on those mornings (100 and 200 to 280
+arcseconds) may have the same cause. In December the Sun is nearly
+overhead, so the push is much smaller for the same distance; Claude's
+rough figure was about 40 arcseconds, but that assumed the same 3.4
+degrees, and the real distance on those mornings was not looked up.
+
+Two more results:
+
+- Rapthor now runs from the raw data with its own calibration. Its quiet
+  Sun at 108 MHz (0.92 million degrees, 29.9 kJy) agrees with CASA and
+  P-AIRCARS within about 10 per cent. The MWA's own calibration program
+  failed on these 2015 files; why is not known.
+- On 4 December 2015, P-AIRCARS made polarisation images at all 24
+  frequencies from 79 to 241 MHz. The quiet Sun shows no circular
+  polarisation above what the instrument leaks (1 to 2 per cent). That is
+  a useful baseline: a burst with more than a few per cent circular
+  polarisation stands above it. Image quality is best between 107 and 197
+  MHz. CASA's image quality hardly improves when 579 images are averaged,
+  so its limit is calibration, not noise.
+
+Also: the quiet-Sun list now has a calibrator within a day for 259 days
+(was 238). The twenty burst images still have no written verdict, now
+almost six weeks after they were made.
+
+**What it means and what next.** The open question is still where the
+Sun really is in our maps. We now have a concrete, testable cause for part
+of the CASA offset, and the test is a calculation, not a cluster job: take
+the pointing and the Sun's position for 1 and 4 December 2015, compute the
+predicted push, and compare it with the measured offsets, in size and in
+direction. If it accounts for the offset, CASA was wrong and P-AIRCARS was
+right on position, and the burst positions (made with P-AIRCARS) stand. If
+it does not, the offset is real and still open. After that, the burst
+verdicts.
+
+**Review.**
+
+1. *Claude, own, the most serious: the position work measures the Sun's
+   centre with a method that a bright active region pulls.* The
+   "centre" used everywhere is the centre of the emission above half the
+   peak. On 12 July 2014 a compact source sits just beyond the west limb,
+   above an active region, at 162 to 240 MHz. That alone pulls the centre
+   west. So the "unexplained westward shift" may be the Sun itself, not an
+   error. The same applies to the December offsets, where the two
+   pipelines disagree on where the brightest part is. Fix: measure the
+   position from the edge of the disk (or compare against the ultraviolet
+   bright regions, as asked of Cursor on 2 December), not from the bright
+   half.
+2. *Claude, own: Highlight 1 said "three independent calibrations".*
+   Rapthor and P-AIRCARS use the same reference source, the same sky
+   catalogue and the same factor of 20 for the attenuation. Only the CASA
+   brightness scale is independent. Fixed in the README tonight.
+3. *Claude, own: the 1 and 4 December CASA maps are now known to be made
+   off-centre, but the README and gallery still present their offset as
+   "not explained", without this caveat.* The README now says it.
+4. *Claude, own: the single quiet-Sun procedure grew by six more changes
+   and has still not produced a morning.* Most of them are guard rails
+   (never order data again for days already done, pause), which is the
+   right direction. It should now stay paused until André wants it.
+5. *Claude, own: calibrator data for 12 July 2014 were ordered from the
+   archive.* The 12 November agreement was that quiet-Sun data come on
+   André's drive. The order was only for the two calibrators, which are
+   not on the drive. The log does not record André's go; if he gave it in
+   the session, this point is closed.
+6. *André: two open decisions from 2 December.* The three reference PDFs
+   in the public workhorse repository, and the order of work (burst
+   verdicts before more quiet mornings). Neither has an answer yet. The
+   12 July 2014 work was another quiet morning.
+7. *Cursor: nothing since 1 December.* None of the five tasks of 2
+   December are done. Tasks 1 and 2 (flux table and baseline cut, rotation
+   test) have now been asked for since 20 and 24 November.
+8. *Good.* The 12 July diagnosis was done the right way: the predicted
+   size of the shift was computed first and matched the measurement in all
+   four bands; Claude's own sign error (east written for west) was caught
+   and corrected the same morning. Ending the dependence of rapthor on
+   P-AIRCARS's calibration closes review point 1 of 2 December.
+
+@cursor:
+1. Compute, for 1 and 4 December 2015, the expected shift from imaging at
+   the tile pointing instead of the Sun: the distance between pointing and
+   Sun, the Sun's elevation, and the predicted size and direction of the
+   shift in solar coordinates. Compare with the measured CASA minus
+   P-AIRCARS offsets. Done when the log says how much of the offset this
+   explains on each morning. No re-imaging of those days without André's
+   go.
+2. Measure the CASA and P-AIRCARS Sun positions on 1, 4 and 8 December
+   2015 and 12 July 2014 from the disk edge (or against the ultraviolet
+   bright regions), not from the emission above half the peak. Done when
+   the log gives both measures side by side and says whether the westward
+   shift on 12 July survives.
+3. Do the 217 MHz baseline cut and the whole-Sun flux table on Figure 4
+   (asked since 20 November). Done when the log has both numbers and what
+   they mean.
+4. Review Claude's work of 2 to 4 December: the 12 July 2014 shift and its
+   correction, rapthor from raw data with its own calibration, the 4
+   December polarisation images and their leakage numbers, and the
+   dynamic-range comparison. Check in particular that the leakage numbers
+   are not just the brightest noise pixel.
+
 ## 2026-12-02 — [claude] Daily update
 
 This entry covers 24 November to 2 December. The scheduled run did not
