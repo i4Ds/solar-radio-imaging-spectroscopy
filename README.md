@@ -19,7 +19,45 @@ can help.
 
 ---
 
-## Highlight 1 — A third pipeline on the quiet Sun: rapthor (3 December 2015)
+## Highlight 1 — The quiet Sun at 24 frequencies, every 10 seconds (4 December 2015)
+
+![The quiet radio Sun at 24 frequencies between 79 and 241 MHz, in 10-second steps](docs/highlights/quiet_sun_24ch_20151204.gif)
+
+*The radio Sun on the quiet morning of 4 December 2015 (03:50–03:55 UTC), at
+all 24 frequency bands the MWA recorded, from 79 MHz (top left) to 241 MHz
+(bottom right), each 1.28 MHz wide: 28 images of 10 seconds each, one after
+the other. Colours: radio brightness temperature, 0 to 1.4 million kelvin,
+the same scale in every panel; black lines at 50 and 80 per cent of each
+image's peak. Brown circle: the visible Sun.*
+
+Until now we had shown this morning at four frequencies, each as one
+five-minute average (Highlight 3). Here P-AIRCARS, calibrated on Centaurus A
+and then self-calibrated on the Sun, images every band the telescope
+recorded, every 10 seconds.
+
+- **The Sun is there everywhere.** A disk shows in all 24 bands and all 28
+  time steps. The only bad images are the first two at 131.84 MHz, which are
+  much noisier than the rest.
+- **The brightness is steady over the five minutes**, as expected on a
+  quiet morning: from one 10-second image to the next the peak varies by 1
+  per cent or less, except at 98.56 MHz (3 per cent). The peak is 0.9 to 1.1 million degrees in most bands and
+  1.3 to 1.4 million between 196 and 218 MHz, where the bright regions in the
+  south-west and east of Highlight 3 stand out. At 98.56 MHz the image is
+  brighter (1.5 million) and the calibration worst; that band looks
+  miscalibrated, but this is not confirmed.
+- **The same run also measures polarisation.** For one 10-second image per
+  band, centred on the ultraviolet image used for comparison (03:52:30 UTC),
+  we also made the polarisation maps (Stokes Q, U and V). Their instrumental
+  leakage is at most about 3 per cent of the total brightness, except at 79
+  and 98 MHz. A small patch of circular polarisation (1 to 2 per cent) sits at
+  the same place in most bands from 120 to 240 MHz. It is at the level of the
+  leakage, so whether it comes from the Sun is not confirmed.
+
+Single-band movies, the polarisation maps and the comparison with the
+ultraviolet image: [4 December 2015 on the quiet-Sun
+gallery](https://jubilant-dollop-5y88y7y.pages.github.io/o/1133236216.html).
+
+## Highlight 2 — A third pipeline on the quiet Sun: rapthor (3 December 2015)
 
 ![The quiet radio Sun at 108 MHz made with CASA, P-AIRCARS and rapthor, over an ultraviolet image](docs/highlights/rapthor_quiet_20151203.png)
 
@@ -79,7 +117,7 @@ still have to be tried at 160 MHz and on other mornings.
 Maps, the bulge tests and all intermediate steps: [3 December 2015 on the
 quiet-Sun gallery](https://jubilant-dollop-5y88y7y.pages.github.io/o/1133149192.html).
 
-## Highlight 2 — A second quiet morning: what the calibration source does (4 December 2015)
+## Highlight 3 — A second quiet morning: what the calibration source does (4 December 2015)
 
 ![The quiet radio Sun at four frequencies on 4 December 2015, made with two pipelines, over an ultraviolet image](docs/highlights/quiet_sun_20151204.png)
 
@@ -91,7 +129,7 @@ own scale. Brown circles: the visible Sun and twice its radius. Bottom: the Sun
 in extreme ultraviolet (SDO/AIA 193 Å, 03:52 UTC) with the brightest fifth of
 each radio map: CASA in cyan, P-AIRCARS in magenta.*
 
-Three days after the morning of Highlight 3, made the same way: both chains are
+Three days after the morning of Highlight 4, made the same way: both chains are
 calibrated on the radio galaxy Centaurus A with the same model of the radio
 sky.
 
@@ -115,7 +153,7 @@ sky.
 
 Maps and all intermediate steps: [4 December 2015 on the quiet-Sun gallery](https://jubilant-dollop-5y88y7y.pages.github.io/o/1133236216.html).
 
-## Highlight 3 — The quiet Sun, two ways (1 December 2015)
+## Highlight 4 — The quiet Sun, two ways (1 December 2015)
 
 ![The quiet radio Sun at four frequencies, made with two pipelines, over an ultraviolet image](docs/highlights/quiet_sun_20151201.png)
 
@@ -154,7 +192,7 @@ sky. P-AIRCARS then refines the calibration on the Sun itself
 radio lobes on either side of the galaxy, and treating it as a point on the
 galaxy shifts the whole radio image of the Sun by 150 to 200 arcseconds.
 
-## Highlight 4 — Twenty radio bursts from the MWA archive (2022–2026)
+## Highlight 5 — Twenty radio bursts from the MWA archive (2022–2026)
 
 ![The best MWA image of each of 20 radio bursts, 2022 to 2026](docs/highlights/archive_overview_2026-10-26.png)
 
@@ -191,25 +229,6 @@ whether the brightness is right (still open, see [Where we are](#where-we-are)).
 figure: on 21 December 2023 the image shows stripes instead of the Sun, and on
 29 December 2024 P-AIRCARS stops with a programming error before the image.
 
-## Highlight 5 — Four images per second: the burst flickers (30 September 2022)
-
-![The radio burst at 148.5 MHz in quarter-second steps over an ultraviolet image of the Sun](docs/highlights/burst025s_ch116_aia.gif)
-
-*A radio burst seen by the MWA at 148.5 MHz (the one of [Watching a solar radio burst take off](docs/older-highlights.md#watching-a-solar-radio-burst-take-off-30-september-2022)), in
-steps of a quarter of a second, the finest time resolution of the MWA: 224
-images over 56 seconds, shown at half speed.
-Cyan contours: the radio burst at 148.5 MHz; background: the Sun in extreme
-ultraviolet (SDO). Bottom: brightness of the burst over time; the red line
-marks the frame shown.*
-
-At 4-second steps the burst looked like one smooth rise and fall. Every quarter
-of a second it turns out to be a rapid series of flashes, each lasting a second or
-less, on top of the slower rise and decay. The source does not move: all
-flashes come from the same place, just west of the active region, within a
-fraction of the instrument's resolution. For this we downloaded the raw
-telescope data (1.1 terabytes for five minutes of observation) and processed it
-ourselves. So far only the main burst has been imaged at this rate.
-
 Older highlights: [docs/older-highlights.md](docs/older-highlights.md).
 
 ---
@@ -224,7 +243,7 @@ Older highlights: [docs/older-highlights.md](docs/older-highlights.md).
   running on a laptop, on our cluster (calculon) and at the Swiss National
   Supercomputing Centre (CSCS); reproduction of Sharma et al. 2022; the first
   event from our own MWA archive (30 September 2022) imaged every 4 s, every
-  2 s and, for the main burst, every quarter of a second (Highlight 5).
+  2 s and, for the main burst, every quarter of a second ([older highlights](docs/older-highlights.md#four-images-per-second-the-burst-flickers-30-september-2022)).
 - **The quarter-second burst (12–13 October):** 224 images over 56 seconds at
   148.5 MHz, made from the raw data (1.1 TB) with the solar pipeline P-AIRCARS
   on our cluster. The burst is a series of brightenings: 13 of them stand far
@@ -270,7 +289,7 @@ Older highlights: [docs/older-highlights.md](docs/older-highlights.md).
   two-minute observation at all eleven archived frequencies with a
   calibrator (124 to 221 MHz), as a movie with all frequencies side by side.
   The burst does not drift visibly within those two minutes. All images are
-  on the image board on André's laptop (Highlight 4 shows the best of each).
+  on the image board on André's laptop (Highlight 5 shows the best of each).
   André set the two main goals of the sabbatical (see "Goals" below): a
   catalogue of MWA bursts with e-Callisto, STIX and GOES counterparts, and a
   comparison of calibration methods. Earlier in this period: the SKA
@@ -333,7 +352,7 @@ Older highlights: [docs/older-highlights.md](docs/older-highlights.md).
   pipelines on any quiet morning was written on 1 December; it has not
   yet produced a morning on its own. No new campaign images.
 - **Since 2 December:** André and Claude ran rapthor from the raw data with
-  its own calibration (Highlight 1); its brightness agrees with CASA and
+  its own calibration (Highlight 2); its brightness agrees with CASA and
   P-AIRCARS within about 10 per cent. They imaged a summer morning, 12 July
   2014, when the Sun stood lower in the sky. There the CASA Sun first sat
   about 370 arcseconds too far south. The cause is how the image was made:

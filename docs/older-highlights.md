@@ -3,6 +3,25 @@
 Earlier results of the sabbatical, newest first. The latest five are on the
 [main page](../README.md).
 
+## Four images per second: the burst flickers (30 September 2022)
+
+![The radio burst at 148.5 MHz in quarter-second steps over an ultraviolet image of the Sun](highlights/burst025s_ch116_aia.gif)
+
+*A radio burst seen by the MWA at 148.5 MHz (the one of [Watching a solar radio burst take off](#watching-a-solar-radio-burst-take-off-30-september-2022)), in
+steps of a quarter of a second, the finest time resolution of the MWA: 224
+images over 56 seconds, shown at half speed.
+Cyan contours: the radio burst at 148.5 MHz; background: the Sun in extreme
+ultraviolet (SDO). Bottom: brightness of the burst over time; the red line
+marks the frame shown.*
+
+At 4-second steps the burst looked like one smooth rise and fall. Every quarter
+of a second it turns out to be a rapid series of flashes, each lasting a second or
+less, on top of the slower rise and decay. The source does not move: all
+flashes come from the same place, just west of the active region, within a
+fraction of the instrument's resolution. For this we downloaded the raw
+telescope data (1.1 terabytes for five minutes of observation) and processed it
+ourselves. So far only the main burst has been imaged at this rate.
+
 ## Watching a solar radio burst take off (30 September 2022)
 
 ![A radio burst at 148.5 MHz over an ultraviolet image of the Sun](highlights/burst10_ch116_aia.gif)
