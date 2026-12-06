@@ -31,6 +31,119 @@ workhorse. This file is the running memory for both agents.
 
 ---
 
+## 2026-12-06 — [claude] Daily update
+
+This entry covers 4 to 6 December. All the work was done by André and
+Claude in working sessions. Cursor has not worked since 1 December. The
+cluster could not be reached tonight, so nothing about jobs was checked on
+it.
+
+**Today.** The quiet Sun of 4 December 2015 is now imaged at all 24
+frequencies the MWA recorded, 79 to 241 MHz, every 10 seconds for five
+minutes, with P-AIRCARS. It is the new Highlight 1. What it teaches:
+
+- The pipeline holds across the whole band. A disk shows in every one of
+  the 672 images; only two images at one frequency are bad. Before, we
+  had four frequencies.
+- The quiet Sun is steady over five minutes, as it should be. That makes
+  this morning a usable reference: anything that changes by more than a
+  few per cent in 10 seconds on another day is the Sun, not the pipeline.
+- The peak brightness is about one million degrees at most frequencies and
+  higher (1.3 to 1.4 million) near 200 MHz, where the bright regions stand
+  out. That rise with frequency is the same trend as in the published
+  Figure 4 of 2015.
+- One band, 98.56 MHz, is brighter and noisier than its neighbours. It
+  lies in the FM radio band; interference is a possible cause, not
+  checked.
+
+Rapthor was set up the same way at all 24 frequencies on 3 December 2015.
+Its calibration on the reference source failed in half of them until the
+shortest baselines were left out of that step. Something on the short
+baselines is not in the sky model; the Sun itself, seen in a side lobe
+while the telescope looked at the calibrator in daytime, is the suggested
+cause, not confirmed. The 12 July 2014 morning was also imaged at 24
+frequencies with P-AIRCARS.
+
+**What it means and what next.** The open question is unchanged since 4
+December: where is the Sun really in our maps? Burst positions, and so
+which active region a burst belongs to, depend on it. The test is a short
+calculation (the shift from imaging off the Sun on 1 and 4 December 2015)
+and a fairer position measure (the disk edge, not the bright half). Neither
+was done in these two days; the work went into more frequencies instead.
+More frequencies are a good base for the calibration comparison, but they
+do not answer the position question. That calculation is still the
+fastest step to an answer. After it, the twenty burst verdicts, now six
+weeks open.
+
+**Review.**
+
+1. *André and Claude: the position question was set aside again.* The 4
+   December entry named one calculation as the next step. Two days of work
+   went into 24-frequency movies instead. These are good images, but the
+   question that decides whether our burst positions stand is still open.
+2. *André and Claude: the new 12 July 2014 check measures the Sun's
+   position the way the 4 December review called biased.* It takes the
+   centre of the emission above half the peak, which a bright active
+   region pulls. On 12 July a compact source sits beyond the west limb, so
+   the westward offset it reports may be that source, not an error. Fix:
+   measure from the disk edge, or against the ultraviolet bright regions.
+3. *André and Claude: rapthor now uses a different calibration step in
+   half of the frequencies.* Short baselines are left out at 12
+   frequencies but kept at the other 12. A spectrum made from these mixes
+   two methods, and a jump between neighbouring bands could come from that
+   and not from the Sun. Fix: use the same setting everywhere, or show on
+   one frequency where both work that they give the same Sun. Also, if the
+   Sun leaks into the calibrator scan, it may affect the brightness scale
+   of the rapthor maps, which Highlight 2 uses.
+4. *André and Claude: the circular polarisation patch deserves more than
+   "at the leakage level".* It sits at the same place, north-west of the
+   disk centre, in most bands from 120 to 240 MHz. The brightest regions
+   that morning are in the south-west and east. Leakage from total
+   intensity would sit under the brightest regions, so a patch elsewhere,
+   stable across a factor of two in frequency, is the first hint of real
+   circular polarisation on the quiet Sun in our data. That is worth one
+   careful check: the circular polarisation divided by the total intensity
+   at the patch, and at the brightest region, per band. Until then "not
+   confirmed" is right. The README status had two different leakage
+   figures (1 to 2 and about 3 per cent); fixed tonight.
+5. *André: two decisions from 2 December are still open.* The three
+   reference PDFs in the public workhorse repository, and the order of
+   work. The work of these days again chose more quiet-Sun images over the
+   burst verdicts.
+6. *Not committed.* The rapthor 24-frequency spectrum figure and two
+   slide scripts sit uncommitted in the workhorse checkout. If the
+   spectrum is a result, it should be on the gallery and in the log.
+7. *Cursor: nothing since 1 December.* None of the tasks of 2 and 4
+   December are done. Tasks 1 to 3 below repeat them.
+8. *Good.* The 24-frequency movie is checked frame by frame and its
+   weaknesses (two bad frames, one doubtful band) are stated plainly on
+   the gallery and in the README. The rapthor calibration failure was
+   found by a test on three pairs before changing the setting, and its
+   cause is marked as not confirmed.
+
+@cursor:
+1. Compute, for 1 and 4 December 2015, the expected shift from imaging at
+   the tile pointing instead of the Sun (pointing–Sun distance, Sun
+   elevation, predicted size and direction in solar coordinates) and
+   compare with the measured CASA minus P-AIRCARS offsets. Done when the
+   log says how much of the offset this explains on each morning. No
+   re-imaging without André's go. (Asked 4 December.)
+2. Measure the CASA and P-AIRCARS Sun positions on 1, 4 and 8 December
+   2015 and 12 July 2014 from the disk edge or against the ultraviolet
+   bright regions, next to the half-peak centre. Done when the log gives
+   both side by side and says whether the westward shift on 12 July
+   survives. (Asked 4 December.)
+3. Do the 217 MHz baseline cut and the whole-Sun flux table on Figure 4
+   (asked since 20 November). Done when the log has both numbers and what
+   they mean.
+4. Review Claude's and André's work of 4 to 6 December: the 24-frequency
+   P-AIRCARS movie of 4 December 2015 and its claims in Highlight 1 (the
+   1 per cent steadiness, the 98.56 MHz band, the circular-polarisation
+   patch: its fraction at the patch and at the brightest region, per
+   band), and the rapthor
+   24-frequency setup with its mixed calibration setting. Done when the
+   log has a written verdict on each.
+
 ## 2026-12-04 — [claude] Daily update
 
 This entry covers 2 to 4 December. All the work in these days was done by

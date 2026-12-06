@@ -235,7 +235,7 @@ Older highlights: [docs/older-highlights.md](docs/older-highlights.md).
 
 <a id="where-we-are"></a>
 
-## Where we are (4 December 2026)
+## Where we are (6 December 2026)
 
 **Season I — imaging (October–December).**
 
@@ -363,10 +363,21 @@ Older highlights: [docs/older-highlights.md](docs/older-highlights.md).
   were made the same way, so part of their offset from P-AIRCARS may have
   the same cause; how much has not been computed yet. On 4 December 2015
   P-AIRCARS also made polarisation images at all 24 frequencies from 79 to
-  241 MHz: the quiet Sun shows no circular polarisation above the 1 to 2
-  per cent the instrument itself leaks. The quiet-Sun list now has a
-  calibrator within a day for 259 days (was 238); no new archive requests.
-  No new campaign images.
+  241 MHz: the quiet Sun shows no circular polarisation above what the
+  instrument itself leaks (up to about 3 per cent). The quiet-Sun list now
+  has a calibrator within a day for 259 days (was 238); no new archive
+  requests. No new campaign images.
+- **Since 4 December:** André and Claude imaged the quiet Sun of 4 December
+  2015 at all 24 frequencies the MWA recorded, every 10 seconds for five
+  minutes (Highlight 1). The disk is there in every image; the brightness
+  stays steady, as it should on a quiet morning; one band (98.56 MHz) looks
+  miscalibrated, not confirmed. Rapthor, from the raw data of 3 December
+  2015, was set up at all 24 frequencies too. Its calibration on the
+  reference source failed in half of them until the shortest baselines
+  were left out of that step; why is not confirmed. The 12 July 2014
+  morning was imaged with P-AIRCARS at 24 frequencies as well. The position
+  question (below) was not worked on, and Cursor has not worked since 1
+  December. No new campaign images.
 - **Next:** check whether the centring explains the CASA / P-AIRCARS
   position offset on 1 and 4 December 2015 (a calculation, no new
   images). Then review the twenty campaign images, write down where each

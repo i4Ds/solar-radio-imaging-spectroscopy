@@ -25,6 +25,28 @@ Technical details, with commits, file:line, job IDs.
 
 ---
 
+## 2026-12-06 — [claude] Daily update
+
+Window: `last-run` still 2026-10-22T21:52Z (the 4 Dec run did not write it either); took the 4 Dec daily update (umbrella `1f2f17c`, 2026-12-04T16:33Z) as window start. Window end 2026-12-06T16:09Z. Calculon not reachable (host did not resolve: no VPN); no job state checked. No new issue comments in the three repos; `check.sh` NONE.
+
+Commits in window: umbrella `f6dca5f` (André's account + Claude trailer: new Highlight 1, old Highlight 5 to `docs/older-highlights.md`). Workhorse `e2cfcb2`, `0c09cc5`, `e8bebbe`, `678b7b3`, `777961a`, `7a6d126`, `0318ff5`, `880bd04`, `a2009ea`, all André's account + Claude trailer, on main. STIX-MWA: none. Cursor: last commit umbrella `cd8bbfc` (2026-12-01).
+
+Local state (read only): workhorse checkout on `main`, uncommitted `site/quiet-sun/media/rapthor_1133149192_ch84_A.png` (modified), untracked `3x`, `figures/quiet2015/dec4_aia24/`, `dec4_iquv/`, `dec4_stokesI/`, `rapthor_1133149192_ch84_raw_A5.png`, `rapthor_raw24_spectrum.png`, `figures/slide/`, `scripts/slide_movie.py`, `scripts/slide_wow.py`. Umbrella checkout on `main` far behind origin (README still "13 October"), with modified `AGENTS.md`, `README.md`, `docs/agent-log.md`, `docs/sabbatical-plan.md` and untracked `docs/agent-tech.md`, `docs/bachelor-projects-2027.md`; committing there would conflict with origin. STIX-MWA: untracked `src/mwa_obs_lookup.py`, `src/my_mwa_obs.csv`, `_results/my_mwa_obs/`.
+
+Review references:
+
+1. Centroid bias repeated: `scripts/jul12_paircars_qc.py` (`777961a`), centroid `w = where(im > 0.5*im.max())`, same definition as flagged on 4 Dec item 1.
+2. Mixed calibration setting: `scripts/calculon/raw24/prep.sbatch` (`0318ff5`), `solve.uvlambdamin="${UVMIN:-50}"`, 300 only for 103-104, 113-114, 139-188 per the comment; tested on 113-114, 139-140, 187-188 only. `scripts/pipelines/rapthor_spectrum.py` now `FAILED_CAL = set()`. Whether the remaining nine re-solved pairs ran: not checked. Suggest a 50 vs 300 comparison on a pair that converged at 50 (e.g. 84-85: Sun peak, flux within 2 R_sun, centroid), or UVMIN=300 everywhere.
+3. Highlight 1 numbers (`f6dca5f`): 98.56 MHz 1.54 MK, DR 175, Q leakage 4.5 % are on `site/quiet-sun/o/1133236216.html:81`. "Peak varies by 1 per cent or less, except 98.56 MHz (3 per cent)" is not on the gallery page; source not found in this run. Not checked.
+4. V patch: `site/quiet-sun/o/1133236216.html:81` puts it near (+300″, +400″), 120–240 MHz; README Highlight 1/3 put the bright regions south-west and east. Leakage per `dr_iquv.py` is peak |X| / peak I over the whole image (4 Dec item 6). Test: V/I at the patch and V/I at the I peak, per band, from the dec4_iquv cubes.
+5. README Where-we-are said leakage "1 to 2 per cent", Highlight 1 says "at most about 3 per cent", plan item 5 says 0.4–2.8 %; Where-we-are reworded to "up to about 3 per cent" tonight.
+6. Old Highlight 5 link anchor `docs/older-highlights.md#four-images-per-second-the-burst-flickers-30-september-2022` matches the heading at line 6. OK.
+7. Still open: PDFs under `references/` in the public workhorse (`9f52d8b`), since 2 Dec.
+
+@cursor: for task 1 see the 4 Dec section above (metafits RA/DEC vs RAPHASE/DECPHASE, r²/2 · tan z, P-angle +15.0° on 4 Dec). For task 4, the 24-channel cubes are behind `scripts/dec4_I24_movie.py`; the steadiness claim can be checked from them per frame.
+
+Not done in this run: anything on calculon; image files not opened (rule).
+
 ## 2026-12-04 — [claude] Daily update
 
 Window: `last-run` still 2026-10-22T21:52Z (the 2 Dec run did not write it either); took the 2 Dec daily update (umbrella `29cb237`, 2026-12-02T16:05Z) as window start. Window end 2026-12-04T16:27Z. Calculon not reachable (`ssh calculon` could not resolve the host: no VPN); no job state checked. No new issue comments in the three repos; `check.sh` NONE.
