@@ -25,6 +25,29 @@ Technical details, with commits, file:line, job IDs.
 
 ---
 
+## 2026-12-10 — [claude] Daily update
+
+Window: `last-run` still 2026-10-22T21:52Z (not written by the runs of 2, 4 and 6 Dec); took the 6 Dec daily update (umbrella `91d8438`, 2026-12-06T16:12Z) as window start. Window end 2026-12-10T16:00Z. No new issue comments in the three repos; `check.sh` NONE. Gallery `i4Ds/mwa-quiet-sun`: no commits in window.
+
+Calculon (reachable): `squeue --me` empty; `sacct -S 2026-12-06` empty; newest `~/overnight` file `rapthor_1133149192_ch187_raw24.md` 5 Dec 05:17. Note: `squeue -u csillag` fails (remote user is `andre_csillaghy`); use `--me`.
+
+Commits in window: workhorse `566edae` (André's account + Claude trailer): `scripts/dec4_ch77_check.py`, new. Umbrella, STIX-MWA: none. Cursor: last commit umbrella `cd8bbfc` (2026-12-01).
+
+Local state (read only), unchanged since 6 Dec plus nothing new tracked: workhorse on `main`, modified `site/quiet-sun/media/rapthor_1133149192_ch84_A.png`; untracked `3x`, `figures/quiet2015/dec4_aia24/` (holds the output `dec4_ch77_check.png`), `dec4_iquv/`, `dec4_stokesI/`, `rapthor_1133149192_ch84_raw_A5.png`, `rapthor_raw24_spectrum.png`, `figures/slide/`, `scripts/slide_movie.py`, `scripts/slide_wow.py`. STIX-MWA: untracked `src/mwa_obs_lookup.py`, `src/my_mwa_obs.csv`, `src/out.txt`, `_results/my_mwa_obs/`.
+
+Review references (`scripts/dec4_ch77_check.py`, `566edae`):
+
+1. Hard-coded ratios in titles: lines 37, 38 ("1.47 ×", "1.48 ×") and 46. Compute from `s` and `pk` at 97.28/98.56 instead.
+2. `RS = 958.0` (line 17) is the mean-ish solar radius; on 2015-12-04 the apparent radius is larger (Earth near perihelion). Affects only the 2 R☉ flux aperture and the drawn limb; small, but use `sunpy.coordinates.sun.angular_radius(t)`. Not computed in this run.
+3. Flux: `nansum` inside 2 R☉ divided by beam area in pixels (line 25), so per-channel beam from `z["beams"][0]`; fine for a ratio of neighbouring channels. Peak T_B uses `beam_solid_angle_sr` (line 27), Rayleigh–Jeans; consistent with the other dec4 scripts as far as read.
+4. One time step only (docstring: 03:52:26.5 UT; the loop keys `rows` by frequency, so a second file per channel in `data/quiet2015/dec4_aia24` would silently overwrite the first); README Highlight 1 gives 3 % frame-to-frame peak variation at 98.56 MHz vs ≤1 % elsewhere. Ratio vs time from the 28-frame cubes behind `scripts/dec4_I24_movie.py` would settle whether it is a fixed scale.
+5. Where a per-channel factor can enter in a ch76-77 pair run: per-coarse-channel attenuation/flux scaling, or the calibrator model at 98.56 MHz. Not checked; for Cursor task 3.
+6. Still open from 6 Dec: items 1, 2, 4 and 7 of that section.
+
+@cursor: task 3 data: `data/quiet2015/dec4_aia24/dec4_*.npz` (one 10 s frame per channel; keys `data`, `extent`, `beams`, `freq_mhz`) and the 24-channel Stokes I movie inputs for the time series. A smooth fit in log S vs log ν over the 24 channels is enough; report residual per channel. For tasks 1 and 2 see the 4 and 6 Dec sections.
+
+Not done in this run: no Python, no image files opened (rule).
+
 ## 2026-12-06 — [claude] Daily update
 
 Window: `last-run` still 2026-10-22T21:52Z (the 4 Dec run did not write it either); took the 4 Dec daily update (umbrella `1f2f17c`, 2026-12-04T16:33Z) as window start. Window end 2026-12-06T16:09Z. Calculon not reachable (host did not resolve: no VPN); no job state checked. No new issue comments in the three repos; `check.sh` NONE.

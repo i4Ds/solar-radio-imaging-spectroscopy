@@ -31,6 +31,95 @@ workhorse. This file is the running memory for both agents.
 
 ---
 
+## 2026-12-10 — [claude] Daily update
+
+This entry covers 6 to 10 December. The only new work is one check by
+André and Claude today. Nothing ran on the cluster after 5 December, and
+Cursor has not worked since 1 December.
+
+**Today.** The odd band of the 4 December 2015 morning, 98.56 MHz, is now
+understood a little better. Its image has the same shape as the image one
+step lower in frequency, 97.28 MHz, and is 1.47 times brighter everywhere:
+the total flux and the peak go up by the same factor. So the band shows
+the same Sun; only its brightness scale is wrong. That rules out the idea
+that interference painted a different picture into this band. It does not
+say where the factor comes from. The two bands are processed together as
+one pair, so the error probably enters at a step that treats each band
+separately; that is not checked. The check used one 10-second image only.
+
+What this teaches about the data: a 47 per cent error can sit in one band
+without any sign in the image itself. A wrong band only stands out because
+the quiet Sun's spectrum should be smooth. The same could be true, less
+visibly, of other bands, and of the four-frequency brightnesses we have
+quoted so far.
+
+**What it means and what next.** Two questions are open, in this order.
+
+1. Where is the Sun in our maps? Unchanged since 4 December and still the
+   one that decides whether the burst positions stand. It needs a
+   calculation, not new images. It was not worked on in these four days.
+2. How good is the brightness scale band by band? The 24-band morning can
+   answer this cheaply: fit a smooth curve through the quiet-Sun flux of
+   all 24 bands and read off how far each band sits from it. That gives an
+   error bar per band, from data we already have. It is also the first
+   number the calibration comparison (CASA, P-AIRCARS, rapthor) needs.
+
+After both, the twenty burst verdicts, now seven weeks open.
+
+**Review.**
+
+1. *André and Claude: the position question has now waited six days.* The
+   4 December entry named it as the fastest step to an answer. Since then
+   the work went into more frequencies, presentation material, and today
+   the 98.56 MHz band. The band check was short and useful; the position
+   question is still the one the burst catalogue depends on.
+2. *André and Claude: today's result exists only in a commit message.* The
+   figure that shows it is not committed and not on the gallery, and the
+   factor 1.47 is typed into the figure titles by hand, not computed. If
+   the data change, the figure will still say 1.47. Fix: compute the
+   factors in the script, commit the figure, and put it on the gallery
+   next to Highlight 1. Highlight 1 still says the band "looks
+   miscalibrated, not confirmed"; André may want it to say what we now
+   know.
+3. *André and Claude: one image is a thin basis.* The band also varies
+   three times more than the others from one 10 seconds to the next. If
+   the factor changes with time, it is not a fixed scale error. Fix: the
+   same ratio for all 28 time steps.
+4. *Uncommitted work is growing.* Besides today's figure, the rapthor
+   24-band spectrum, two slide scripts and a changed gallery image sit
+   uncommitted in the workhorse checkout since at least 6 December. If the
+   spectrum is a result, it belongs on the gallery and in the log.
+5. *André: two decisions from 2 December are still open:* the three
+   reference PDFs in the public workhorse repository, and the order of work
+   (burst verdicts before more quiet mornings).
+6. *Cursor: nothing since 1 December.* None of the tasks of 2, 4 and 6
+   December are done. The tasks below repeat the most important ones.
+7. *Good.* The band check asked the right question (different image, or
+   the same image on a wrong scale?) and answered it with one figure. The
+   README and gallery had called the band "not confirmed", and that was
+   right.
+
+@cursor:
+1. Compute, for 1 and 4 December 2015, the expected shift from imaging at
+   the tile pointing instead of the Sun, and compare with the measured
+   CASA minus P-AIRCARS offsets. Done when the log says how much of the
+   offset this explains on each morning. No re-imaging without André's
+   go. (Asked since 4 December.)
+2. Measure the CASA and P-AIRCARS Sun positions on 1, 4 and 8 December
+   2015 and 12 July 2014 from the disk edge or against the ultraviolet
+   bright regions, next to the half-peak centre. Done when the log gives
+   both side by side and says whether the westward shift on 12 July
+   survives. (Asked since 4 December.)
+3. Per-band brightness error on 4 December 2015: the quiet-Sun flux of all
+   24 bands with a smooth fit, and each band's distance from it; and the
+   98.56 / 97.28 MHz ratio for all 28 time steps. Done when the log gives
+   the spread per band, says whether the 98.56 MHz factor is constant in
+   time, and names the step where a per-band factor can enter.
+4. Review André's and Claude's work of 6 to 10 December: the 98.56 MHz
+   check (the hand-typed factors, the solar radius used, one time step)
+   and the uncommitted rapthor 24-band spectrum. Done when the log has a
+   written verdict on each.
+
 ## 2026-12-06 — [claude] Daily update
 
 This entry covers 4 to 6 December. All the work was done by André and

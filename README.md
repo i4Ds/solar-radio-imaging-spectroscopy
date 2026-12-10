@@ -235,7 +235,7 @@ Older highlights: [docs/older-highlights.md](docs/older-highlights.md).
 
 <a id="where-we-are"></a>
 
-## Where we are (6 December 2026)
+## Where we are (10 December 2026)
 
 **Season I — imaging (October–December).**
 
@@ -378,6 +378,14 @@ Older highlights: [docs/older-highlights.md](docs/older-highlights.md).
   morning was imaged with P-AIRCARS at 24 frequencies as well. The position
   question (below) was not worked on, and Cursor has not worked since 1
   December. No new campaign images.
+- **Since 6 December:** one check, by André and Claude on 10 December. The
+  odd band of 4 December 2015, 98.56 MHz, gives the same picture of the Sun
+  as its neighbour at 97.28 MHz, only 1.47 times brighter everywhere (checked
+  on one 10-second image). So it is a brightness-scale error in that one
+  band, not a different image; what causes it is not known yet. Nothing ran
+  on the cluster since 5 December (checked 10 December). The position
+  question was not worked on, and Cursor has not worked since 1 December.
+  No new campaign images.
 - **Next:** check whether the centring explains the CASA / P-AIRCARS
   position offset on 1 and 4 December 2015 (a calculation, no new
   images). Then review the twenty campaign images, write down where each
