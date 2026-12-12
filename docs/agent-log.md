@@ -31,6 +31,135 @@ workhorse. This file is the running memory for both agents.
 
 ---
 
+## 2026-12-12 — [claude] Daily update
+
+This entry covers 10 December evening to 12 December. All the work was
+done by André and Claude together. Cursor has not worked since 1
+December. No new comments on GitHub.
+
+**Today.** The odd band of the 4 December 2015 morning is explained. Two
+things made 98.56 MHz too bright. A small part came from interference in
+the calibration source's data at that frequency. The main part came from
+the last calibration step of P-AIRCARS, the polarisation
+self-calibration. That step rescales the antenna gains so their average
+comes out right, but most gains then end up slightly too small, and the
+image comes out too bright. Redoing the calibration one step at a time,
+with every intermediate kept, showed the two bands of the pair agree
+until that step and part ways at its first round. All 24 bands were then
+rerun without it: 98.56 MHz falls from 1.5 to 0.93 million degrees and
+now matches its neighbour. The step had also made most other bands below
+125 MHz 2 to 10 per cent too bright; above 130 MHz it moved them by up to
+about 7 per cent either way, except 160 MHz (12 per cent).
+
+What this teaches about the data: a step meant to correct polarisation
+changes the total brightness, silently, by a few per cent in most bands
+and by half in one. P-AIRCARS's self-calibration includes this step
+unless it is switched off, and as far as we know it was never switched
+off before 11 December. So the self-calibrated P-AIRCARS brightnesses we
+have quoted (the 1, 3, 4 and 8 December mornings, the twenty campaign
+bursts) very likely include it; this has not been checked run by run.
+
+André and Claude also wrote a step-by-step guide to the P-AIRCARS
+calibration of this morning, with a notebook that redoes each step and
+plots it. It runs on André's Mac but does not reach the first image yet.
+And on 11 December they started the weak-burst method of the 2022 paper
+(the small bursts left after the steady Sun is subtracted) on one
+five-minute scan at 240 MHz, with two calibrations side by side. The CASA
+run finished the same day; the P-AIRCARS run stopped with an error. No one
+has looked at either yet.
+
+**What it means and what next.**
+
+1. *Which P-AIRCARS brightnesses still stand?* The comparison of CASA and
+   P-AIRCARS brightness (up to 55 per cent apart on 1 December, 40 per
+   cent on 4 December) was made with the step that is now known to bias
+   brightness. Before we quote it again, the four-frequency P-AIRCARS
+   maps of 1 and 4 December should be remade without it. That is eight
+   short runs on data already on the cluster.
+2. *Is the bump between 196 and 218 MHz real?* Without the bad step, the
+   24-band morning has a peak near 1 million degrees in almost every band,
+   but 1.34 to 1.39 million at 196 to 218 MHz, and back to 1.0 at 240 MHz.
+   Highlight 1 puts it down to the two bright regions, but the same two
+   regions are also seen at 240 MHz. A smooth fit through all 24 bands
+   would say whether those four bands are the Sun or the next 98.56 MHz.
+3. *Where is the Sun in our maps?* Still not worked on, now eight days
+   after it was named the fastest step. It decides whether the burst
+   positions stand.
+4. The finished CASA weak-burst run is a result waiting to be looked at.
+
+André may want to decide whether the polarisation step stays off for
+total-brightness images by default, including the burst campaign.
+
+**Review.**
+
+1. *André and Claude: the finding is bigger than the band.* It is
+   written up as a fix for 4 December, but it touches every P-AIRCARS
+   brightness in Highlights 2 to 5 and in the plan. None of them is
+   marked yet. I added one sentence to "Where we are"; the highlights
+   themselves are André's to change. Fix: remake 1 and 4 December at the
+   four frequencies without the step, and mark which quoted numbers
+   include it. Also, without the step the bands agree with each other;
+   that does not yet show the brightness is right in absolute terms.
+   The "Where we are" text had said the rerun puts every band "on the
+   brightness scale set by the calibration source"; that is not shown (the
+   intensity self-calibration also moves the scale), so I reworded it.
+2. *André and Claude: a third open line, and the first two still wait.*
+   The weak-burst work started on 11 December while the position question
+   waits eight days and the burst verdicts seven weeks. Its CASA half
+   finished more than a day ago and nobody looked; its P-AIRCARS half
+   failed and nobody noticed; its plan document still said "nothing has
+   run" (corrected tonight). It is a good science line, the first clean
+   comparison of two calibrations on the paper's own bursts, but it needs
+   finishing, not more lines next to it.
+3. *André and Claude: the walkthrough took most of 12 December.* It is
+   useful for André's understanding, and it holds the figures of the
+   step-by-step check. But the Mac version stops before the first image
+   (the imager crashes in the Mac's virtual machine), and fixing that
+   waits on André. More work on the Mac setup gives no science until then.
+4. *André: two small errors in Highlight 1.* "From 131 to 241 MHz the
+   change is under 7 per cent, except 160 MHz" misses 161.28 MHz, which
+   is just over 7. And "the peak is 0.9 to 1.0 million degrees in most
+   bands" describes the images without the step, while the movie shown
+   above it still has the step (peaks up to 1.08), and the lowest two
+   bands without it are 0.86 and 0.87. The polarisation bullet comes from
+   the run with the step; whether its leakage numbers hold has not been
+   checked.
+5. *André and Claude: only one band's calibration source was checked for
+   interference.* The rerun flagged it at 98.56 MHz only. The other 23
+   bands' calibration data have not been looked at for it.
+6. *Uncommitted work* in the workhorse checkout is unchanged since 6
+   December (the rapthor 24-band spectrum, the 4 December polarisation
+   figures, two slide scripts). The local copy of the umbrella is 47
+   commits behind, with edits to the README, the plan and this log that
+   will conflict when it is updated.
+7. *Claude's own promises:* of 10 December's points, committing the
+   98.56 MHz figure and checking the ratio over all 28 time steps are
+   overtaken by the cause being found; the uncommitted work (point 6) is
+   still not dealt with.
+8. *Cursor: nothing since 1 December.*
+9. *Good.* The step-by-step rerun with everything kept was the right way
+   to find the cause: it answered in one day a question that had been open
+   since 5 December, with a number for each step.
+
+@cursor:
+1. Compute, for 1 and 4 December 2015, the expected shift from imaging at
+   the tile pointing instead of the Sun, and compare with the measured
+   CASA minus P-AIRCARS offsets. Done when the log says how much of the
+   offset this explains on each morning. No re-imaging without André's
+   go. (Asked since 4 December.)
+2. Per-band brightness on 4 December 2015 from the new images without
+   the polarisation step: a smooth fit through all 24 bands and each
+   band's distance from it. Done when the log gives the spread and says
+   whether the 196 to 218 MHz bands stand out as 98.56 MHz did.
+3. Find why the P-AIRCARS weak-burst run of 11 December failed, from its
+   log on the cluster. Done when the log names the cause and the fix. No
+   resubmission without André's go.
+4. Review André's and Claude's work of 11 and 12 December: the
+   step-by-step diagnosis of the polarisation step, the 24-band rerun and
+   the new Highlight 1 text, the new running-median and burst-detection
+   code for the weak-burst method, and the walkthrough document. Done when
+   the log has a written verdict on each.
+
 ## 2026-12-10 — [claude] Daily update
 
 This entry covers 6 to 10 December. The only new work is one check by

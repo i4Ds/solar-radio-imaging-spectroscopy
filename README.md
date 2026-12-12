@@ -245,7 +245,7 @@ Older highlights: [docs/older-highlights.md](docs/older-highlights.md).
 
 <a id="where-we-are"></a>
 
-## Where we are (10 December 2026)
+## Where we are (12 December 2026)
 
 **Season I — imaging (October–December).**
 
@@ -398,13 +398,24 @@ Older highlights: [docs/older-highlights.md](docs/older-highlights.md).
   No new campaign images.
 - **Since 11 December:** André and Claude found what made 98.56 MHz too
   bright on 4 December 2015: the polarisation self-calibration step
-  (Highlight 1). Rerunning all 24 frequencies without that step puts every
-  band on the brightness scale set by the calibration source. A notebook
-  that redoes each calibration step one at a time, with a plot after each,
-  is being tested on the cluster. No new campaign images.
+  (Highlight 1). All 24 frequencies were rerun without that step: 98.56 MHz
+  now matches its neighbour, and most other bands below 125 MHz come out 2
+  to 10 per cent fainter than before. The self-calibrated P-AIRCARS
+  brightnesses quoted earlier (Highlights 2 to 5) very likely include that
+  step too; this and how much each one changes have not been checked. André and Claude also wrote a step-by-step
+  guide, with a notebook, that redoes each P-AIRCARS calibration step on
+  this morning; trying the notebook on the cluster did not succeed, and it
+  now runs on André's Mac, where it does not yet reach the imaging step.
+  On 11 December they started the weak-burst method of the 2022 paper
+  (small bursts found after subtracting the steady Sun) on one five-minute
+  scan at 240 MHz, once with the MWA team's CASA calibration and once with
+  P-AIRCARS: the CASA run finished on 11 December, the P-AIRCARS run
+  stopped with an error, and neither has been looked at yet. No new
+  campaign images. Cursor has not worked since 1 December.
 - **Next:** check whether the centring explains the CASA / P-AIRCARS
   position offset on 1 and 4 December 2015 (a calculation, no new
-  images). Then review the twenty campaign images, write down where each
+  images). Look at the finished CASA weak-burst run and find why the
+  P-AIRCARS one stopped. Then review the twenty campaign images, write down where each
   burst sits and whether it is real; settle the possible saturation; then
   the catalogue comparison with X-rays (STIX, GOES). The position offset
   matters here: 100 to 280 arcseconds can be enough to change which active

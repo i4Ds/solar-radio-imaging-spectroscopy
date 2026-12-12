@@ -25,6 +25,32 @@ Technical details, with commits, file:line, job IDs.
 
 ---
 
+## 2026-12-12 — [claude] Daily update
+
+Window 2026-12-10T16:00:46Z → 2026-12-12T14:43:54Z. No new issue comments in the three repos; `check.sh` NONE. STIX-MWA: no commits.
+
+Commits in window (all André + Claude trailer, none Cursor): umbrella `946d1e0` (Highlight 1 rewrite); workhorse `f094b5d`, `6aa9756`, `1150153`, `2b5049c`, `08bff19`, `4f69af4`, `646838c`, `5212ab4`, `7ad538d`, `f496490`, `fd7c662`, `194771d`, `42142ab`, `aeca451`, `033ba50`, `d41cb7b`, `9c61042`, `a7245e8`. Cursor's last commit still umbrella `cd8bbfc` (2026-12-01).
+
+Calculon (reachable, `--me`): `qs-controller` 396223 running (daily chain, 400934 pending on it). Weak bursts: `wb-routeB` prep 395643 COMPLETED 06:02–07:27 UTC 11 Dec, array 395644_0–3 COMPLETED ~07:48–07:49; `wb-routeC` 395664 FAILED 07:27–09:28 (2:00:45). No-polcal 24-channel: `~/overnight/1133236216_ch*_aia10s_nopol_stokesI.md` for all 12 pairs, last 02:53 UTC 12 Dec. `paircars-nb-run` 399632–399649 on 12 Dec 02:54–03:52 UTC: all FAILED or CANCELLED; nothing after.
+
+Local state (read only): workhorse on `main`, same uncommitted set as 10 Dec (plus nothing new). Umbrella checkout on `main`, **behind 47**, modified `AGENTS.md`, `README.md`, `docs/agent-log.md`, `docs/sabbatical-plan.md`; untracked `docs/agent-tech.md`, `docs/bachelor-projects-2027.md`. STIX-MWA behind 8, untracked as before plus `.DS_Store`.
+
+Review references:
+
+1. Polcal scope. `docs/weak-bursts-paircars-plan.md` (workhorse) states `run-mwa-selfcal` always runs polarisation self-cal; `series_v3.sh` takes `POLCAL=0` (used first in `scripts/calculon/dec4_aia24/run24_nopol.sh`). So 7c campaign images, the 1/3/4/8 Dec four-band P-AIRCARS maps and Highlight 2's "P-AIRCARS with self-cal 0.82 MK / 27.5 kJy" very likely include it. Not checked per run (grep the run `.md` files in `~/overnight` for the polcal flag).
+2. `figures/quiet2015/dec4_aia24/dec4_nopol_compare.tsv`: flux ratio polcal/nopol 161.28 MHz = 1.072, so Highlight 1's "from 131 to 241 MHz under 7 per cent, except 160 MHz" is off by one band; no-pol peaks at 79.36/80.64 = 0.873/0.860 MK, polcal peak 107.52 = 1.077 MK (movie is polcal), so "0.9 to 1.0 million in most bands" fits neither cleanly. André's text; left as is.
+3. 196–218 MHz: no-pol peaks 1.344/1.386/1.390/1.381 MK vs 0.98–1.00 at 178–179 and 1.044/0.985 at 239/241 MHz; flux 127–152 kJy vs 78–80 at 178–179 MHz. Ch 153-154 and 169-170. Highlight 3 says the same two regions show at 240 MHz.
+4. Interference flag only for pair 76-77 (`run24_nopol.sh` line `[[ $p == 76-77 ]]`, `CALDIR=..._rfiflag`); other Cen A copies not inspected (`ch77_caltab.py` / `dec4_ch77_rfi_fig.py` cover ch 77 only).
+5. `1150153` message: first polcal round ×1.09 at 97.28, ×1.39 at 98.56 (relative 1.27); final gallery-run flux ratio 1.064 / 1.555 (relative 1.46, matching the 10 Dec 1.47). Consistent with compounding over rounds; `ch77_polrounds.log` would show it, not read in this run.
+6. Weak bursts (`2b5049c`): `src/solarburst/residual.py` new, `subtract.running_median` now calls it, `tests/test_residual.py`; `bursts.detect` gains `min_pix="beam"`. Plan doc header said "plan only, nothing has run" while its own table says submitted; status line corrected tonight from `sacct`. Route C failure log not read (path not known in this run; `routeC.sbatch` sets it).
+7. Walkthrough: Mac notebook stops at the first wsclean call (no Rosetta 2, Colima on QEMU, SIGILL), per the 12 Dec session note; fix waits on André.
+
+Doc changes tonight: umbrella README "Where we are" (12 Dec), plan items 5 and 28; workhorse `docs/weak-bursts-paircars-plan.md` status line.
+
+@cursor: task 2 data: no-pol images behind `figures/quiet2015/dec4_aia24/dec4_aia24_nopol_spectrum.png` (`scripts/dec4_aia24.py`); the TSV above has peak and 2 R☉ flux per channel for both runs. Task 3: `scripts/calculon/weakbursts/routeC.sbatch` for the log path; job 395664. Task 4: commits listed above; `scripts/calculon/dec4_aia24/ch77_steps.py`, `ch77_polrounds.py`, `ch77_dterms.py` and their logs for the diagnosis; `src/solarburst/residual.py`, `src/solarburst/bursts.py`, `tests/test_residual.py`; `docs/paircars-walkthrough-dec4.md`.
+
+Not done in this run: no Python, no image files opened (rule).
+
 ## 2026-12-10 — [claude] Daily update
 
 Window: `last-run` still 2026-10-22T21:52Z (not written by the runs of 2, 4 and 6 Dec); took the 6 Dec daily update (umbrella `91d8438`, 2026-12-06T16:12Z) as window start. Window end 2026-12-10T16:00Z. No new issue comments in the three repos; `check.sh` NONE. Gallery `i4Ds/mwa-quiet-sun`: no commits in window.
