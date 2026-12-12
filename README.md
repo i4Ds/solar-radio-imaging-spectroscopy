@@ -40,11 +40,21 @@ recorded, every 10 seconds.
   much noisier than the rest.
 - **The brightness is steady over the five minutes**, as expected on a
   quiet morning: from one 10-second image to the next the peak varies by 1
-  per cent or less, except at 98.56 MHz (3 per cent). The peak is 0.9 to 1.1 million degrees in most bands and
+  per cent or less, except at 98.56 MHz (3 per cent). The peak is 0.9 to 1.0 million degrees in most bands and
   1.3 to 1.4 million between 196 and 218 MHz, where the bright regions in the
-  south-west and east of Highlight 3 stand out. At 98.56 MHz the image is
-  brighter (1.5 million) and the calibration worst; that band looks
-  miscalibrated, but this is not confirmed.
+  south-west and east of Highlight 3 stand out.
+- **One calibration step made some bands too bright.** The 98.56 MHz band
+  looked half again as bright as its neighbours (1.5 million degrees). The
+  cause is the last calibration step, which also corrects polarisation
+  (the polarisation self-calibration). It rescales the antenna gains so
+  that their average is right, and that leaves most of them slightly too
+  small, which makes the image brighter. Without that step, 98.56 MHz is
+  0.93 million degrees, next to 0.98 million at 97.28 MHz. Most other bands
+  below 125 MHz were 2 to 10 per cent too bright; from 131 to 241 MHz the
+  change is under 7 per cent, except 160 MHz (12 per cent). The movie above
+  still includes that step; the images without it, at the time of the
+  ultraviolet image, are on the gallery. Why 98.56 MHz was hit hardest is
+  not confirmed.
 - **The same run also measures polarisation.** For one 10-second image per
   band, centred on the ultraviolet image used for comparison (03:52:30 UTC),
   we also made the polarisation maps (Stokes Q, U and V). Their instrumental
@@ -386,6 +396,12 @@ Older highlights: [docs/older-highlights.md](docs/older-highlights.md).
   on the cluster since 5 December (checked 10 December). The position
   question was not worked on, and Cursor has not worked since 1 December.
   No new campaign images.
+- **Since 11 December:** André and Claude found what made 98.56 MHz too
+  bright on 4 December 2015: the polarisation self-calibration step
+  (Highlight 1). Rerunning all 24 frequencies without that step puts every
+  band on the brightness scale set by the calibration source. A notebook
+  that redoes each calibration step one at a time, with a plot after each,
+  is being tested on the cluster. No new campaign images.
 - **Next:** check whether the centring explains the CASA / P-AIRCARS
   position offset on 1 and 4 December 2015 (a calculation, no new
   images). Then review the twenty campaign images, write down where each
