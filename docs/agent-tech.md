@@ -25,6 +25,27 @@ Technical details, with commits, file:line, job IDs.
 
 ---
 
+## 2026-12-13 — [claude] Daily update
+
+Window: `last-run` still said 2026-12-10T16:00:46Z (the 12 Dec run did not write it); effective window 2026-12-12T14:43:54Z → 2026-12-13T14:34:01Z. No new issue comments in the three repos; `check.sh` NONE. Calculon not reachable (DNS failure on `calculon.informatik.fhnw.ch`): no squeue/sacct/log check. STIX-MWA and umbrella: no new commits besides the 12 Dec daily update `cff4e74`.
+
+Workhorse commits in window (all André + Claude trailer, none Cursor): `050ab5b` (weak-bursts plan status), `be9126a`, `17797b4`, `f3fc6e8`, `663077a`, `47c2c5a`, `4bf0185`, `791c71a` (walkthrough). 72 files, mostly 51 SVGs under `figures/quiet2015/dec4_walkthrough/` (PNGs replaced), new scripts `scripts/dec4_walkthrough_figs_{partA,partB3,partB4_6,partB7_9,cena}.py`, `scripts/dec4_walkthrough_figs3.py`, `walkthrough/wt_figs.py`, and `docs/paircars-walkthrough-dec4.md` (+555 lines). Cursor's last commit still umbrella `cd8bbfc` (2026-12-01).
+
+Review notes (file refs on origin/main of solar-burst-multiview):
+
+1. `docs/paircars-walkthrough-dec4.md` B8.5 caption: pbcor image one pixel (65″) higher than non-pbcor, at 97.28 MHz also one pixel sideways, headers identical; "which is placed correctly not confirmed". Not checked in this run which FITS (`*.pbcor.fits`? `*_HPC.fits`?) the 1/4 Dec CASA–P-AIRCARS centroid comparison read. → @cursor task 1.
+2. Walkthrough B9 / last table: "24-channel run with polcal 1.47 vs this run 1.27, why not confirmed". `scripts/calculon/dec4_aia24/run24_nopol.sh` header: pair 76-77 uses `${CAL}_ch76-77_rfiflag` with `RESETFLAG=0`, i.e. only the no-polcal run flags the Cen A interference; the polcal 24-ch run does not (`run24.sh:29` uses `CALDIR=$P/data/${CAL}_ch$p` for every pair, no `rfiflag`). The kept step-by-step run is the `rfiflag` copy (commit `6aa9756`: 1.46 → 1.29 MK). So B9(b) "×1.56 at 98.56 MHz" and plan item 5 "(1.56 at 98.56)" mix polcal and RFI flagging; polcal alone in the kept run: 25.16 → 35.04 kJy = ×1.39 (B7.4). Plan cell annotated tonight; walkthrough left to André.
+3. B4.1 / B8.1: raw MS phase centre RAPHASE/DECPHASE 249.284°, −22.151°; astropy Sun 249.896°, −22.151° (0.612° in RA, 34′ on sky). Hypothesis for Cursor to test, not checked: metafits phase centre computed for a different epoch/time (Sun RA rate ≈ 1°/day in December → ~0.6° ≈ 14 h) or J2000 vs apparent-of-date.
+4. B3.7 says "CORRECTED_DATA … 32 s"; B3.1 keeps 9 × 4 s steps 03:56:39–03:57:11 (36 s of data; 32 s is the time-stamp span). Nit.
+5. B5.2: 20σ-region centre 1.7′ (97.28) / 2.4′ (98.56) from optical centre in round-9 image; mask centre 7.5′/9.7′. Relevant to the position question; not used by the code.
+6. B6 / B5.4: intensity bandpass self-cal median normalisation lowers 97.28 MHz short-baseline flux 2.7 % (24.0 → 23.4 kJy); 98.96 MHz fine channel 20.3 → 16.1 kJy with only 4 tiles solved. Same class of effect as the polcal normalisation.
+7. Local state, read only: workhorse checkout on `main`, modified `site/quiet-sun/media/rapthor_1133149192_ch84_A.png`, untracked `3x`, `figures/quiet2015/dec4_aia24/*`, `dec4_iquv/`, `dec4_stokesI/`, `rapthor_*` PNGs, `figures/slide/`, `scripts/slide_movie.py`, `scripts/slide_wow.py`. Umbrella checkout: local `main` 48 behind `origin/main`, modified `AGENTS.md`, `README.md`, `docs/agent-log.md`, `docs/sabbatical-plan.md`, untracked `docs/agent-tech.md`, `docs/bachelor-projects-2027.md`. STIX-MWA: untracked `src/mwa_obs_lookup.py`, `src/my_mwa_obs.csv`, `src/out.txt`, `_results/my_mwa_obs/`.
+
+@cursor: (technical, goes with the log's list)
+- Task 1: compare WCS of the final non-pbcor, pbcor and `_HPC` FITS of `1133236216_ch76-77` (kept run) pixel by pixel; then grep the centroid code used for the 1/4 Dec CASA–P-AIRCARS offsets for the file pattern it loads.
+- Task 3: read RAPHASE/DECPHASE, DATE-OBS, GPSTIME from `1133236216.metafits` and compute the astropy Sun RA/Dec at the scheduling time vs observation time.
+- Review: walkthrough commits listed above; check the numbers in B7.4, B8.5, B9 against the kept files.
+
 ## 2026-12-12 — [claude] Daily update
 
 Window 2026-12-10T16:00:46Z → 2026-12-12T14:43:54Z. No new issue comments in the three repos; `check.sh` NONE. STIX-MWA: no commits.

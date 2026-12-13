@@ -31,6 +31,130 @@ workhorse. This file is the running memory for both agents.
 
 ---
 
+## 2026-12-13 — [claude] Daily update
+
+This entry covers 12 December evening to 13 December. All the work was
+done by André and Claude together, on the step-by-step P-AIRCARS guide for
+the 4 December 2015 morning. Cursor has not worked since 1 December. No
+new comments on GitHub. The cluster could not be reached tonight.
+
+**Today.** The guide now has a figure for every calibration step, each
+made from the files the pipeline kept. Most of it explains, but a few
+figures measured something new about the data.
+
+- *The calibration source is calibrated right.* An image of Centaurus A,
+  made from its calibrated data, matches the source's sky model within 8
+  per cent at 97.28 MHz and 3 per cent at 98.56 MHz. So the brightness
+  scale is right when it leaves the calibration source. The errors found
+  so far (the polarisation step, and a smaller loss of 2 to 3 per cent in
+  the intensity self-calibration of the Sun) all enter after that.
+- *Two of P-AIRCARS's own images of the Sun disagree on its position.*
+  The beam-corrected image sits one pixel, 65 arcseconds, higher than the
+  uncorrected one, although both files give the same coordinates. Which of
+  the two is placed correctly is not known.
+- *The recorded data were centred 34 arcminutes from the Sun*, at the same
+  declination. P-AIRCARS moves the centre onto the Sun before imaging, so
+  this does not by itself move the Sun in P-AIRCARS maps, but the reason
+  for it is not known.
+- *The radio Sun's centre is 1.7 to 2.4 arcminutes from the optical
+  centre* in the self-calibrated images at 97 and 98 MHz (the centre of the
+  region above 20 times the noise). That is the size of the offsets we
+  have been chasing between pipelines.
+- *The polarisation step's effect on 98.56 MHz depends on the run.* In the
+  step-by-step run it brightens that band by a factor of about 1.4 in its
+  first round. Between the two 24-band runs, with and without the step,
+  the factor is 1.56. But those two runs also differ in another way: only
+  the run without the step had the interference in the calibration source
+  flagged. So part of the 1.56 is most likely the interference, which on
+  11 December alone lowered that band from 1.46 to 1.29 million degrees
+  (not confirmed as the explanation). The guide calls the difference
+  unexplained.
+
+**What it means and what next.**
+
+1. *Where is the Sun in our maps?* This question now has a concrete lead
+   for the first time in nine days. A 65 arcsecond shift between two
+   versions of the same P-AIRCARS image is large next to the 100
+   arcseconds between CASA and P-AIRCARS on 1 December. The fastest step:
+   find which version our position comparisons used, and which one is
+   placed correctly (for example from the position of a known source or
+   from how P-AIRCARS writes the beam-corrected file). That is reading
+   files, not making images.
+2. *How much did the polarisation step really add?* For honest numbers in
+   Highlight 1 and the plan, the 98.56 MHz comparison should be between
+   runs that differ only in that step. The step-by-step run already gives
+   one (about 1.4); a with-and-without pair with the same flagging gives
+   the clean figure.
+3. The questions from 12 December still wait: remake the four-frequency
+   P-AIRCARS maps of 1 and 4 December without the polarisation step, a
+   smooth fit through the 24 bands, the finished CASA weak-burst run, the
+   failed P-AIRCARS one.
+
+**Review.**
+
+1. *André and Claude: the best results of the day are in figure captions.*
+   The 65 arcsecond shift, the 34 arcminute centre and the radio-to-optical
+   offset bear straight on the position question, which has decided
+   whether our burst positions stand since 4 December. In the guide they
+   are each "not confirmed" and nothing points to them from the plan. I
+   added them to the plan and to "Where we are" tonight. The fix is to
+   check the 65 arcsecond shift first, before more figures.
+2. *André and Claude: the guide's "why is not confirmed" for 1.27 against
+   1.47 misses a known cause.* The two runs differ in the interference
+   flagging of the calibration source, as the 24-band driver itself says.
+   The guide should name that as the likely cause, and the ×1.56 at 98.56
+   MHz in the guide's last figure and in the plan should say it mixes two
+   changes. I marked this in the plan; the guide is André's to change.
+3. *André: Highlight 1 gives the polarisation step all the blame.* It
+   says the step is "the cause" of 98.56 MHz being too bright, without the
+   interference, which accounts for roughly a third of the excess by the
+   11 December numbers (1.46 down to 1.29, against 0.93 at the end). One
+   clause would fix it. The two small errors pointed out on 12 December
+   (161.28 MHz just over 7 per cent; the movie still has the step while the
+   quoted peaks are without it) are still there.
+4. *André and Claude: two days of guide, no movement on the science
+   list.* Since 12 December evening all work went into figures for the
+   guide (31 new ones today). It is careful work and it found real things
+   (points 1 and 2). But none of the four next steps named on 12 December
+   moved, and the guide's notebook still does not reach an image on the
+   Mac. If the guide continues, it should go straight at the open
+   questions: the beam-correction shift, and the polarisation factor with
+   matching flagging.
+5. *Small inconsistency in the guide:* the Cen A check says 32 seconds of
+   data, while the split it describes keeps 9 steps of 4 seconds (36
+   seconds); probably a span between time stamps, not checked.
+6. *Uncommitted work* in the workhorse checkout is still there since 6
+   December, now with more slide figures and scripts and a stray file
+   named "3x". The local umbrella copy is 48 commits behind, with
+   conflicting local edits.
+7. *Claude's own promises:* the uncommitted work (point 6) is still not
+   dealt with; it needs André to say what to keep.
+8. *Cursor: nothing since 1 December.*
+9. *Good.* The calibration-source image is the right kind of check: it
+   splits the brightness question in two, and shows the first half is
+   sound.
+
+@cursor:
+1. Find which P-AIRCARS image of 4 December 2015, beam-corrected or not,
+   is placed correctly (they differ by one pixel, 65 arcseconds, with the
+   same coordinates in both files), and which of the two our CASA /
+   P-AIRCARS position comparisons of 1 and 4 December used. Done when the
+   log says which is right, how you know, and how much of the position
+   offset it explains. Reading files only, no new runs.
+2. Compute the expected shift from imaging at the tile pointing instead of
+   the Sun on 1 and 4 December 2015 and compare with the measured offsets.
+   Done when the log says how much of the offset it explains. (Asked since
+   4 December.)
+3. Find why the recorded 4 December 2015 data were centred 34 arcminutes
+   from the Sun (for example, a centre computed for another time: the Sun
+   moves about a degree a day). Done when the log names the cause or
+   rules out the obvious ones.
+4. Review André's and Claude's work of 11 to 13 December: the
+   step-by-step diagnosis, the 24-band rerun and Highlight 1, the
+   weak-burst code, and the guide with its figures and captions,
+   especially the numbers in points 1 and 2 above. Done when the log has a
+   written verdict on each.
+
 ## 2026-12-12 — [claude] Daily update
 
 This entry covers 10 December evening to 12 December. All the work was

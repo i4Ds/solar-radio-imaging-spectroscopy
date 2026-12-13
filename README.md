@@ -245,7 +245,7 @@ Older highlights: [docs/older-highlights.md](docs/older-highlights.md).
 
 <a id="where-we-are"></a>
 
-## Where we are (12 December 2026)
+## Where we are (13 December 2026)
 
 **Season I — imaging (October–December).**
 
@@ -412,7 +412,28 @@ Older highlights: [docs/older-highlights.md](docs/older-highlights.md).
   P-AIRCARS: the CASA run finished on 11 December, the P-AIRCARS run
   stopped with an error, and neither has been looked at yet. No new
   campaign images. Cursor has not worked since 1 December.
-- **Next:** check whether the centring explains the CASA / P-AIRCARS
+- **Since 12 December:** André and Claude gave every step of the
+  step-by-step P-AIRCARS guide (4 December 2015) a figure made from the
+  pipeline's own files. Three things in it reach beyond the guide. An
+  image of the calibration source, Centaurus A, made from its calibrated
+  data, matches the source's sky model within 3 to 8 per cent: the
+  brightness scale is right at that step, so the errors found so far enter
+  later. Two findings bear on where the Sun is in our maps: P-AIRCARS's
+  beam-corrected images sit one pixel (65 arcseconds) higher than its
+  uncorrected images although both files give the same coordinates, and
+  which of the two is placed correctly is not known; and the recorded data
+  were centred 34 arcminutes from the Sun, for a reason not known. Finally,
+  the factor by which the polarisation step brightened 98.56 MHz depends on
+  the run: about 1.4 in the step-by-step run, where the interference in the
+  calibration source was flagged, against 1.56 between the two 24-band
+  runs, which also differ in that flagging. So part of the 1.56 is the
+  interference, not the polarisation step (not confirmed). The cluster
+  could not be checked (not reachable). No new campaign images. Cursor
+  has not worked since 1 December.
+- **Next:** find which P-AIRCARS image, beam-corrected or not, sits in
+  the right place, and which one our position comparisons used (a 65
+  arcsecond shift is a large part of the 100 arcsecond CASA / P-AIRCARS
+  offset on 1 December). Check whether the centring explains the CASA / P-AIRCARS
   position offset on 1 and 4 December 2015 (a calculation, no new
   images). Look at the finished CASA weak-burst run and find why the
   P-AIRCARS one stopped. Then review the twenty campaign images, write down where each
