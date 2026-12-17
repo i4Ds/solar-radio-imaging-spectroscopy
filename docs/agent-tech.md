@@ -25,6 +25,26 @@ Technical details, with commits, file:line, job IDs.
 
 ---
 
+## 2026-12-17 — [claude] Daily update
+
+Window: `last-run` still said 2026-12-10T16:00:46Z (neither the 12 nor the 13 Dec run wrote it); effective window 2026-12-13T14:34:01Z → 2026-12-17T17:02:47Z. No new issue comments in the three repos; `check.sh` NONE. Calculon not reachable (DNS failure on `calculon.informatik.fhnw.ch`): no squeue/sacct/log check, so the state of `run24_kf.sh` (started 17 Dec) is unknown. STIX-MWA: no commits. Umbrella: `bd2f0d5` (13 Dec daily), `d8c082d` (17 Dec, new Highlight 1, André + Claude).
+
+Workhorse commits in window, all André + Claude trailer except one: walkthrough plain-language rewrite `1c14832`, `5748ddb`, `a7d2f77`, `ba2a89e`; diagnosis `1b4fc39` (98.80/98.96 MHz), `e0b8cba`, `0b69069`, `b2f8981` (B3.4, 29 Jul upstream change); `e349c3b` (Rosetta workaround); `01a368a` (test 1, ratio 1.03), `7f2015c` (test 2, ratio 0.99); `d963e6a` (default `new` = ddd88cb + patches, cb89ca6 not taken); `378c2f6`; `fa532a2` (4th patch `bb30cde`, `run24_kf.sh`); `0e43c16` (deep-dive template, run24_kf whole scan); `3796191` (walkthrough rewritten from run `1133236216_ch76-77_cenaflag`); `13d7796` (highlight figure). Cursor: `2a5bf56` (André author, `Co-authored-by: Cursor`) on `origin/cursor/paircars-nopolcal-notebook`, not on main; that branch also carries `4c5c94c`, a duplicate of `0e43c16`.
+
+Review notes (solar-burst-multiview origin/main unless stated):
+
+1. `scripts/calculon/dec4_aia24/run24_kf.sh` header: "Pair 76-77 uses the plain Cen A copy, without our hand flags, as run24.sh did." Each pair's Cen A is copied from `$P/data/${CAL}_ch$p`; no hand flags in any pair. `bb30cde` only passes `restore_flag=False` in `run_postcal_flag` (`basic_cal.py:289` per walkthrough table), so nothing new gets flagged. Expect 98.56/97.28 to stay well above 1 unless P-AIRCARS's own flagging catches 98.80/98.96 MHz. Contrast: README Highlight 1 "Still open" and Highlight 2 ("all 24 bands are being rerun with it"), `docs/paircars-walkthrough-dec4.md:913` ("These runs are being redone with the fix"). Not checked by computation. Either rerun pair 76-77 from the hand-flagged Cen A used in `1133236216_ch76-77_cenaflag`, or label run24_kf as "fix without hand flags".
+2. `docs/paircars-walkthrough-dec4.md:912`: "the polarisation self-calibration raised the flux ... by 2–10 % at the other channels below 125 MHz" — both 24-channel runs were as released (bug present in both: broken-tile flags lost, line 924/933). Attribution to polcal not confirmed; needs run24_kf (polcal on, fixed) vs the 11 Dec no-polcal run.
+3. Umbrella README Highlight 1 "Still open" limits impact to "bands where the calibration source has interference"; walkthrough :524 and :933 say broken-tile flags are lost too. Left to André (his highlight). Fixed tonight in umbrella "Where we are": the "Since 11 December" bullet (polcal named as cause) rewritten; "Since 13 December" bullet: run24_kf started, not checked, no hand flags; bug date 29 Jul; report not sent.
+4. Whether `calculon-old` (`fa4aa91`, 1 Oct) has the post-29-Jul `run_postcal_flag` behaviour: not checked in this run (would need `git -C ~/paircars/P-AIRCARS show fa4aa91:paircars/pipeline/basic_cal.py` on calculon). The README says "very likely in most".
+5. Cursor `2a5bf56` `notebooks/07_paircars_nopolcal_bugs.ipynb`: demonstrates the `selfcal_leakage` UnboundLocalError and the crossphase check in `basic_cal_subflow` — both already patched on calculon (`6877129`, `395cdff`; `docs/calculon-paircars.md:202-212`, since 7 Oct). Runs against the Mac checkout `~/Projects/P-AIRCARS` via `docker --context colima-paircars exec`; outputs show both reproduced there, so the Mac checkout mounted in the guest lacks those patches (or is upstream). Fine for an upstream report; no science. Not on main (agreement: own repos, push to main); no `[cursor]` log entry.
+6. Local `~/Projects/solar-burst-multiview` is on `cursor/paircars-nopolcal-notebook` with ~50 modified walkthrough SVGs/scripts/notebook (likely the content of `3796191`, which that branch lacks) and untracked `3x`, `figures/slide/`, `scripts/slide_*.py`, `scripts/dec4_highlight_*.py`, `figures/quiet2015/dec4_{iquv,stokesI,highlight}/`. Not touched. Local umbrella checkout on `main` with modified AGENTS.md, README, agent-log, plan and untracked `docs/agent-tech.md`, `docs/bachelor-projects-2027.md` — not touched.
+
+@cursor: (technical)
+- Task 1: merge `2a5bf56` onto main (cherry-pick; drop `4c5c94c`, it duplicates `0e43c16`), then delete the branch; add a `[cursor]` log entry.
+- Task 2 review: start from note 1 above. The hand-flagged Cen A for 76-77 is the one used by run `1133236216_ch76-77_cenaflag` (walkthrough :259-260); compare with `run24_kf.sh` `CALDIR`.
+- Task 3: pbcor vs non-pbcor 65″ shift: walkthrough B8.5/B8.6, figures `B8_5_pbcor.svg`, `B8_6_hpc.svg`.
+
 ## 2026-12-13 — [claude] Daily update
 
 Window: `last-run` still said 2026-12-10T16:00:46Z (the 12 Dec run did not write it); effective window 2026-12-12T14:43:54Z → 2026-12-13T14:34:01Z. No new issue comments in the three repos; `check.sh` NONE. Calculon not reachable (DNS failure on `calculon.informatik.fhnw.ch`): no squeue/sacct/log check. STIX-MWA and umbrella: no new commits besides the 12 Dec daily update `cff4e74`.

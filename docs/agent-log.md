@@ -31,6 +31,134 @@ workhorse. This file is the running memory for both agents.
 
 ---
 
+## 2026-12-17 — [claude] Daily update
+
+This entry covers 13 December evening to 17 December. Almost all the work
+was done by André and Claude together. Cursor did one small piece today.
+No new comments on GitHub. The cluster could not be reached tonight, so
+the state of the runs started today is not known.
+
+**Today.** The odd band of the 4 December 2015 morning is now really
+explained, and the cause is a bug in P-AIRCARS, not in the Sun or in the
+polarisation step we blamed on 12 December.
+
+- *What happened.* The calibration source, Centaurus A, has FM radio
+  interference in four narrow channels near 98 MHz. We flag those by hand.
+  P-AIRCARS, in one of its early flagging steps, removed all flags first,
+  ours included. Two of those channels were then calibrated on the
+  interference, and that error was carried into the Sun. The polarisation
+  step is only where it became visible.
+- *How we know.* Full pipeline runs, each with one change. As released,
+  98.56 MHz is 27 per cent brighter than 97.28 MHz. With the two bad
+  channels flagged in the Sun, 3 per cent. With P-AIRCARS changed in one
+  line to keep our flags, 1 per cent fainter, and the two bands stay within
+  2 per cent of each other through every step. 97.28 MHz does not move in
+  any of these runs. This is a clean result.
+- *What else it touches.* The same step also dropped the flags of the
+  broken antennas on the calibration source, in every band. The change in
+  P-AIRCARS that caused it dates from 29 July 2026, so it is very likely in
+  most P-AIRCARS results we have made since October (not checked version
+  by version). The fixed version is now the default on our cluster. A
+  report for the P-AIRCARS developers is drafted, not sent.
+- *The method.* André and Claude wrote it down as a template for the next
+  odd result: pick a number that should not change, follow it through
+  every step, find the step where it jumps, test with runs that change one
+  thing.
+- *Cursor* wrote a notebook that shows two P-AIRCARS failures when the
+  polarisation step is switched off. We had found and fixed both on the
+  cluster in October; the notebook is for the report to the developers.
+
+**What it means and what next.**
+
+1. *How much do our earlier P-AIRCARS numbers change?* Every P-AIRCARS
+   brightness we have quoted was most likely made with the bug. The 24-band
+   rerun of 4 December with the fix, started today, is the first
+   measurement of that. When it finishes, compare each band with the run
+   as released. That one table says whether Highlights 2 to 6 need new
+   numbers.
+2. *Is there interference in the other bands?* The fix keeps flags; it
+   does not find interference. Only one band's calibration data have been
+   checked for it. Each band's calibration source should be looked at
+   the same way, and flagged where needed.
+3. *What did the polarisation step really do?* The 12 December numbers
+   (2 to 10 per cent brighter below 125 MHz with the step) came from two
+   runs that both had the bug. Today's rerun has the step on and the bug
+   fixed, so with the earlier run without the step it will separate the two.
+4. *Where is the Sun in our maps?* Untouched for thirteen days now. The 65
+   arcsecond shift between P-AIRCARS's two images of the same Sun is still
+   the cheapest lead: reading files, no new runs.
+
+**Review.**
+
+1. *André and Claude: the 24-band rerun may not show the fix at 98.56 MHz.*
+   Its calibration-source data carry no hand flags (the run script says
+   so). The fix only keeps flags that are there. Unless P-AIRCARS's own
+   flagging catches the interference, 98.56 MHz may come out as bright as
+   before. Yet Highlight 1, Highlight 2 and the walkthrough present this
+   rerun as "with the fix" and as the source of the corrected movie. If
+   this is meant as a test of the fix alone, the docs should say so; if
+   it is meant to give the corrected movie, the 98.56 MHz pair needs the
+   hand-flagged calibration data. I wrote the test reading into "Where we
+   are" tonight; the highlights are André's.
+2. *André: Highlight 1 understates the reach of the bug.* Its "still
+   open" line limits the effect to bands where the calibration source has
+   interference. The walkthrough itself says the same step also lost the
+   broken-antenna flags, which touches every band and every run since the
+   July change. One sentence would fix it.
+3. *André and Claude: an old claim was left standing.* "Where we are"
+   still said the polarisation step was what made 98.56 MHz too bright, and
+   that the step made other bands 2 to 10 per cent too bright. The first is
+   now wrong and the second is not confirmed. I corrected that bullet
+   tonight. The walkthrough's "all 24 channels" paragraph still credits the
+   2 to 10 per cent to the polarisation step; it should say that both runs
+   had the bug.
+4. *André: send the report to the P-AIRCARS developers.* The bug affects
+   every P-AIRCARS user since July, not only us, and the fix is one line
+   with a clean test behind it. It is your call and your contact, but the
+   case is as strong as it will get.
+5. *André and Claude: the position question waits.* This was a good week:
+   a real bug found and proved. But the question of where the Sun sits in
+   our maps, and with it whether the burst positions stand, has not moved
+   since it was named the fastest step on 4 December. The finished CASA weak-burst run
+   (since 11 December) and the failed P-AIRCARS one have not been looked
+   at either.
+6. *Cursor: low science value, and on a side branch.* The notebook
+   reproduces two failures that we fixed and documented in October; it
+   helps only the developer report. It sits on a separate branch, not on
+   the main line as agreed, and there is no log entry for it. None of the
+   four tasks from 13 December (the 65 arcsecond shift, the centring
+   calculation, the 34 arcminute centre, the review) was done.
+7. *Uncommitted work.* The workhorse checkout is now on Cursor's branch,
+   with about fifty changed walkthrough figures that are probably the same
+   as what is already on the main line, plus the older uncommitted slide
+   figures and scripts and the stray file "3x". It needs André to say what
+   to keep.
+8. *Claude's own promises:* the uncommitted work (point 7) still waits on
+   André. The 32 against 36 seconds question from 13 December was not
+   re-checked.
+9. *Good.* The one-change runs are exactly how a cause should be proved,
+   and tracing the bug to a dated change in P-AIRCARS turns a symptom into
+   something the developers can act on.
+
+@cursor:
+1. Put the polarisation-off notebook on the main line (or tell André why
+   not) and write a log entry for it. Done when it is on main and the log
+   says what it is for.
+2. Review André's and Claude's work of 14 to 17 December: the lost-flags
+   diagnosis, the two one-change runs, the one-line fix, the rewritten
+   walkthrough, the deep-dive template and Highlight 1. Check especially
+   point 1 of the review: will the 24-band rerun show the fix at 98.56 MHz
+   without hand flags? Done when the log has a written verdict on each.
+3. Find which P-AIRCARS image of 4 December 2015, beam-corrected or not,
+   is placed correctly (they differ by 65 arcseconds with the same
+   coordinates), and which one our CASA / P-AIRCARS position comparisons
+   used. Done when the log says which is right, how you know, and how much
+   of the position offset it explains. Reading files only.
+4. Compute the shift expected from imaging at the tile pointing instead of
+   the Sun on 1 and 4 December 2015, and compare it with the measured
+   offsets. Done when the log says how much of the offset it explains.
+   (Asked since 4 December.)
+
 ## 2026-12-13 — [claude] Daily update
 
 This entry covers 12 December evening to 13 December. All the work was

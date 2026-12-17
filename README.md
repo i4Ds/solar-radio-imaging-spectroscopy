@@ -441,13 +441,14 @@ Older highlights: [docs/older-highlights.md](docs/older-highlights.md).
   on the cluster since 5 December (checked 10 December). The position
   question was not worked on, and Cursor has not worked since 1 December.
   No new campaign images.
-- **Since 11 December:** André and Claude found what made 98.56 MHz too
-  bright on 4 December 2015: the polarisation self-calibration step
-  (Highlight 2). All 24 frequencies were rerun without that step: 98.56 MHz
-  now matches its neighbour, and most other bands below 125 MHz come out 2
-  to 10 per cent fainter than before. The self-calibrated P-AIRCARS
-  brightnesses quoted earlier (Highlights 3 to 6) very likely include that
-  step too; this and how much each one changes have not been checked. André and Claude also wrote a step-by-step
+- **Since 11 December:** André and Claude first blamed the polarisation
+  self-calibration step for 98.56 MHz being too bright on 4 December 2015;
+  on 17 December the real cause turned out to be the lost interference
+  flags (see "Since 13 December" and Highlight 1). All 24 frequencies were
+  rerun without that step: 98.56 MHz then matched its neighbour, and most
+  other bands below 125 MHz came out 2 to 10 per cent fainter. Both of those
+  runs had the lost-flags bug, so how much of that 2 to 10 per cent is the
+  polarisation step is not confirmed. André and Claude also wrote a step-by-step
   guide, with a notebook, that redoes each P-AIRCARS calibration step on
   this morning; trying the notebook on the cluster did not succeed, and it
   now runs on André's Mac, where it does not yet reach the imaging step.
@@ -482,9 +483,23 @@ Older highlights: [docs/older-highlights.md](docs/older-highlights.md).
   source. A one-line change fixes it (ratio 1.27 before, 0.99 after,
   confirmed by full runs); the fixed version is now the default on the
   cluster, and the guide was rewritten for it. The way of working is kept
-  as a template for the next odd result. All 24 frequencies of that morning
-  are being rerun with the fix. No new campaign images.
-- **Next:** find which P-AIRCARS image, beam-corrected or not, sits in
+  as a template for the next odd result. A rerun of all 24 frequencies of
+  that morning with the fix was started on 17 December (not checked since:
+  the cluster was not reachable that evening). In that rerun the
+  calibration source's data carry no hand-set interference flags, so it
+  tests whether the fix alone is enough; the fix only keeps flags that are
+  already there. The same bug also dropped the flags of broken antennas
+  on the calibration source, and the change that caused it in P-AIRCARS
+  dates from 29 July 2026, so it is very likely in most P-AIRCARS results
+  we have made (not checked version by version); how much each changes has
+  not been checked. The report to
+  the P-AIRCARS developers is drafted, not sent. No new campaign images.
+  Cursor's only work since 1 December is a notebook that shows two
+  P-AIRCARS failures we had already fixed on the cluster in October.
+- **Next:** check the 24-frequency rerun with the fix: does 98.56 MHz come
+  down without the hand flags, and how much do the other bands move? Look
+  for interference in the calibration source in every band, not only
+  98.56 MHz. Find which P-AIRCARS image, beam-corrected or not, sits in
   the right place, and which one our position comparisons used (a 65
   arcsecond shift is a large part of the 100 arcsecond CASA / P-AIRCARS
   offset on 1 December). Check whether the centring explains the CASA / P-AIRCARS
