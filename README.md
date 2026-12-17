@@ -19,7 +19,58 @@ can help.
 
 ---
 
-## Highlight 1 — The quiet Sun at 24 frequencies, every 10 seconds (4 December 2015)
+## Highlight 1 — Following one number through every calibration step (4 December 2015)
+
+![One brightness ratio followed through each step of the P-AIRCARS calibration, and what tracing it back found](docs/highlights/deep_dive_20151204.png)
+
+*Top: two frequencies only 1.3 per cent apart, 97.28 and 98.56 MHz, should
+show the same quiet Sun, so the ratio of their brightness should stay near 1.
+It is followed through each step of the P-AIRCARS calibration of 4 December
+2015 (B3 to B8 are sections of the walkthrough). Orange: P-AIRCARS as
+released. Green: after our fix. Bottom: where tracing the jump back led.
+(a) The calibration source, Centaurus A, has FM radio interference in four
+fine channels, which we flag by hand. (b) P-AIRCARS as released removed those
+flags, so two of the channels were calibrated on the interference; with the
+fix they are left out. (c) The Sun's final image at the two frequencies,
+before and after the fix.*
+
+P-AIRCARS is the pipeline that calibrates our MWA images of the Sun. We
+wrote a [step-by-step walkthrough](https://github.com/i4Ds/solar-burst-multiview/blob/main/docs/paircars-walkthrough-dec4.md)
+of it: a document that explains every step in plain words, following the
+paper that describes the pipeline (Kansabanik et al. 2023), and a
+[notebook](https://github.com/i4Ds/solar-burst-multiview/blob/main/walkthrough/paircars_walkthrough.ipynb)
+that redoes each step on one quiet morning and plots what it changes, from
+the pipeline's own files. It has about 50 figures, from the telescope and the
+raw data to the final image.
+
+- **The method.** Pick one number that should not change, here the
+  brightness ratio of two neighbouring frequencies, and follow it through
+  every step. Where it jumps, look inside that step.
+- **What it found.** With P-AIRCARS as released, 98.56 MHz came out 27 per
+  cent brighter than 97.28 MHz. The ratio jumped in one step, the first
+  round of the polarisation calibration, and within that step in two fine
+  channels, 98.80 and 98.96 MHz. Their calibration on Centaurus A had been
+  computed from FM radio interference: we flag these channels by hand, but
+  P-AIRCARS removed all flags before its own flagging of the calibration
+  source.
+- **The check.** Full pipeline runs, each with one change: as released, the
+  ratio is 1.27; with the two channels flagged in the Sun data, 1.03; with
+  P-AIRCARS changed to keep our flags (a one-line change), 0.99. With the
+  fix the ratio stays between 0.99 and 1.02 through every step. The fixed
+  version is now the default on our cluster; it still has to go to the
+  P-AIRCARS developers.
+- **A template for the next oddity.** The same steps (reference run,
+  walkthrough, find the step, one-change runs, fix, update everything) are
+  written down as a [deep-dive
+  template](https://github.com/i4Ds/solar-burst-multiview/blob/main/docs/deep-dive-template.md),
+  to use whenever a result looks odd.
+- **Still open.** All 24 frequencies of this morning are being rerun with
+  the fix (for the movie of Highlight 2). Earlier P-AIRCARS results
+  (Highlights 2 to 6) used the version as released; how much they change,
+  in bands where the calibration source has interference, has not been
+  checked.
+
+## Highlight 2 — The quiet Sun at 24 frequencies, every 10 seconds (4 December 2015)
 
 ![The quiet radio Sun at 24 frequencies between 79 and 241 MHz, in 10-second steps](docs/highlights/quiet_sun_24ch_20151204.gif)
 
@@ -31,7 +82,7 @@ the same scale in every panel; black lines at 50 and 80 per cent of each
 image's peak. Brown circle: the visible Sun.*
 
 Until now we had shown this morning at four frequencies, each as one
-five-minute average (Highlight 3). Here P-AIRCARS, calibrated on Centaurus A
+five-minute average (Highlight 4). Here P-AIRCARS, calibrated on Centaurus A
 and then self-calibrated on the Sun, images every band the telescope
 recorded, every 10 seconds.
 
@@ -42,19 +93,13 @@ recorded, every 10 seconds.
   quiet morning: from one 10-second image to the next the peak varies by 1
   per cent or less, except at 98.56 MHz (3 per cent). The peak is 0.9 to 1.0 million degrees in most bands and
   1.3 to 1.4 million between 196 and 218 MHz, where the bright regions in the
-  south-west and east of Highlight 3 stand out.
-- **One calibration step made some bands too bright.** The 98.56 MHz band
+  south-west and east of Highlight 4 stand out.
+- **One band was too bright because of a pipeline bug.** The 98.56 MHz band
   looked half again as bright as its neighbours (1.5 million degrees). The
-  cause is the last calibration step, which also corrects polarisation
-  (the polarisation self-calibration). It rescales the antenna gains so
-  that their average is right, and that leaves most of them slightly too
-  small, which makes the image brighter. Without that step, 98.56 MHz is
-  0.93 million degrees, next to 0.98 million at 97.28 MHz. Most other bands
-  below 125 MHz were 2 to 10 per cent too bright; from 131 to 241 MHz the
-  change is under 7 per cent, except 160 MHz (12 per cent). The movie above
-  still includes that step; the images without it, at the time of the
-  ultraviolet image, are on the gallery. Why 98.56 MHz was hit hardest is
-  not confirmed.
+  cause is that P-AIRCARS removed the flags we set on FM radio interference
+  in the calibration source (Highlight 1). We first blamed the polarisation
+  calibration step, which is where the error shows. The movie above was
+  made before the fix; all 24 bands are being rerun with it.
 - **The same run also measures polarisation.** For one 10-second image per
   band, centred on the ultraviolet image used for comparison (03:52:30 UTC),
   we also made the polarisation maps (Stokes Q, U and V). Their instrumental
@@ -67,7 +112,7 @@ Single-band movies, the polarisation maps and the comparison with the
 ultraviolet image: [4 December 2015 on the quiet-Sun
 gallery](https://jubilant-dollop-5y88y7y.pages.github.io/o/1133236216.html).
 
-## Highlight 2 — A third pipeline on the quiet Sun: rapthor (3 December 2015)
+## Highlight 3 — A third pipeline on the quiet Sun: rapthor (3 December 2015)
 
 ![The quiet radio Sun at 108 MHz made with CASA, P-AIRCARS and rapthor, over an ultraviolet image](docs/highlights/rapthor_quiet_20151203.png)
 
@@ -127,7 +172,7 @@ still have to be tried at 160 MHz and on other mornings.
 Maps, the bulge tests and all intermediate steps: [3 December 2015 on the
 quiet-Sun gallery](https://jubilant-dollop-5y88y7y.pages.github.io/o/1133149192.html).
 
-## Highlight 3 — A second quiet morning: what the calibration source does (4 December 2015)
+## Highlight 4 — A second quiet morning: what the calibration source does (4 December 2015)
 
 ![The quiet radio Sun at four frequencies on 4 December 2015, made with two pipelines, over an ultraviolet image](docs/highlights/quiet_sun_20151204.png)
 
@@ -139,7 +184,7 @@ own scale. Brown circles: the visible Sun and twice its radius. Bottom: the Sun
 in extreme ultraviolet (SDO/AIA 193 Å, 03:52 UTC) with the brightest fifth of
 each radio map: CASA in cyan, P-AIRCARS in magenta.*
 
-Three days after the morning of Highlight 4, made the same way: both chains are
+Three days after the morning of Highlight 5, made the same way: both chains are
 calibrated on the radio galaxy Centaurus A with the same model of the radio
 sky.
 
@@ -163,7 +208,7 @@ sky.
 
 Maps and all intermediate steps: [4 December 2015 on the quiet-Sun gallery](https://jubilant-dollop-5y88y7y.pages.github.io/o/1133236216.html).
 
-## Highlight 4 — The quiet Sun, two ways (1 December 2015)
+## Highlight 5 — The quiet Sun, two ways (1 December 2015)
 
 ![The quiet radio Sun at four frequencies, made with two pipelines, over an ultraviolet image](docs/highlights/quiet_sun_20151201.png)
 
@@ -202,7 +247,7 @@ sky. P-AIRCARS then refines the calibration on the Sun itself
 radio lobes on either side of the galaxy, and treating it as a point on the
 galaxy shifts the whole radio image of the Sun by 150 to 200 arcseconds.
 
-## Highlight 5 — Twenty radio bursts from the MWA archive (2022–2026)
+## Highlight 6 — Twenty radio bursts from the MWA archive (2022–2026)
 
 ![The best MWA image of each of 20 radio bursts, 2022 to 2026](docs/highlights/archive_overview_2026-10-26.png)
 
@@ -245,7 +290,7 @@ Older highlights: [docs/older-highlights.md](docs/older-highlights.md).
 
 <a id="where-we-are"></a>
 
-## Where we are (13 December 2026)
+## Where we are (17 December 2026)
 
 **Season I — imaging (October–December).**
 
@@ -299,7 +344,7 @@ Older highlights: [docs/older-highlights.md](docs/older-highlights.md).
   two-minute observation at all eleven archived frequencies with a
   calibrator (124 to 221 MHz), as a movie with all frequencies side by side.
   The burst does not drift visibly within those two minutes. All images are
-  on the image board on André's laptop (Highlight 5 shows the best of each).
+  on the image board on André's laptop (Highlight 6 shows the best of each).
   André set the two main goals of the sabbatical (see "Goals" below): a
   catalogue of MWA bursts with e-Callisto, STIX and GOES counterparts, and a
   comparison of calibration methods. Earlier in this period: the SKA
@@ -348,7 +393,7 @@ Older highlights: [docs/older-highlights.md](docs/older-highlights.md).
   line on 1 December. No new campaign images.
 - **Since 24 November:** three quiet mornings now have maps from both CASA
   and P-AIRCARS at all four frequencies: 1, 4 and 8 December 2015
-  (Highlights 2 and 3). On 8 December both show a quiet disk at 108 and
+  (Highlights 3 and 4). On 8 December both show a quiet disk at 108 and
   162 MHz near 0.7 million degrees; at 217 MHz that morning is not a quiet
   disk. On 1 December, calibrating CASA on Centaurus A kept almost all
   half-second images in every band (before, most were thrown out above
@@ -357,12 +402,12 @@ Older highlights: [docs/older-highlights.md](docs/older-highlights.md).
   arcseconds on 1 December and 200 to 280 on 4 December, after the better
   model of Centaurus A took out part of the offset. On 1 December the
   third pipeline, rapthor, ran on the Sun for the first time (Highlight
-  1); a run from the raw data with its own calibration stopped at its
+  3); a run from the raw data with its own calibration stopped at its
   first step on 2 December. A single procedure that runs all three
   pipelines on any quiet morning was written on 1 December; it has not
   yet produced a morning on its own. No new campaign images.
 - **Since 2 December:** André and Claude ran rapthor from the raw data with
-  its own calibration (Highlight 2); its brightness agrees with CASA and
+  its own calibration (Highlight 3); its brightness agrees with CASA and
   P-AIRCARS within about 10 per cent. They imaged a summer morning, 12 July
   2014, when the Sun stood lower in the sky. There the CASA Sun first sat
   about 370 arcseconds too far south. The cause is how the image was made:
@@ -379,7 +424,7 @@ Older highlights: [docs/older-highlights.md](docs/older-highlights.md).
   requests. No new campaign images.
 - **Since 4 December:** André and Claude imaged the quiet Sun of 4 December
   2015 at all 24 frequencies the MWA recorded, every 10 seconds for five
-  minutes (Highlight 1). The disk is there in every image; the brightness
+  minutes (Highlight 2). The disk is there in every image; the brightness
   stays steady, as it should on a quiet morning; one band (98.56 MHz) looks
   miscalibrated, not confirmed. Rapthor, from the raw data of 3 December
   2015, was set up at all 24 frequencies too. Its calibration on the
@@ -398,10 +443,10 @@ Older highlights: [docs/older-highlights.md](docs/older-highlights.md).
   No new campaign images.
 - **Since 11 December:** André and Claude found what made 98.56 MHz too
   bright on 4 December 2015: the polarisation self-calibration step
-  (Highlight 1). All 24 frequencies were rerun without that step: 98.56 MHz
+  (Highlight 2). All 24 frequencies were rerun without that step: 98.56 MHz
   now matches its neighbour, and most other bands below 125 MHz come out 2
   to 10 per cent fainter than before. The self-calibrated P-AIRCARS
-  brightnesses quoted earlier (Highlights 2 to 5) very likely include that
+  brightnesses quoted earlier (Highlights 3 to 6) very likely include that
   step too; this and how much each one changes have not been checked. André and Claude also wrote a step-by-step
   guide, with a notebook, that redoes each P-AIRCARS calibration step on
   this morning; trying the notebook on the cluster did not succeed, and it
@@ -430,6 +475,15 @@ Older highlights: [docs/older-highlights.md](docs/older-highlights.md).
   interference, not the polarisation step (not confirmed). The cluster
   could not be checked (not reachable). No new campaign images. Cursor
   has not worked since 1 December.
+- **Since 13 December:** André and Claude found why 98.56 MHz came out too
+  bright on 4 December 2015, by following its brightness ratio to 97.28 MHz
+  through every step of the step-by-step guide (Highlight 1): P-AIRCARS
+  removed the flags we set on FM radio interference in the calibration
+  source. A one-line change fixes it (ratio 1.27 before, 0.99 after,
+  confirmed by full runs); the fixed version is now the default on the
+  cluster, and the guide was rewritten for it. The way of working is kept
+  as a template for the next odd result. All 24 frequencies of that morning
+  are being rerun with the fix. No new campaign images.
 - **Next:** find which P-AIRCARS image, beam-corrected or not, sits in
   the right place, and which one our position comparisons used (a 65
   arcsecond shift is a large part of the 100 arcsecond CASA / P-AIRCARS
