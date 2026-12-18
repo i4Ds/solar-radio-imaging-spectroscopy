@@ -31,6 +31,115 @@ workhorse. This file is the running memory for both agents.
 
 ---
 
+## 2026-12-18 — [claude] Daily update
+
+This entry covers the evening of 17 December to tonight. The work was
+done by André and Claude this morning. Cursor did not work. No new
+comments on GitHub. The cluster could not be reached tonight, for the
+second evening running, so the 24-band rerun of 17 December is still not
+checked.
+
+**Today.**
+
+- *The checks of the step-by-step guide are now automatic tests.* André
+  and Claude wrote 26 tests that read a finished P-AIRCARS run and say
+  which step went wrong. Nothing in them names a day, a source or a
+  frequency; the limits sit in one settings file. On the 4 December 2015
+  morning they behave as they should: the run as released fails six tests
+  that all point at the lost flags, and the fixed run passes them. The
+  best of them finds the bug from the calibration tables alone, before
+  any image of the Sun is made.
+- *Two new things about the data, with or without the fix.* First, the
+  antennas the telescope marks as broken are only partly removed from the
+  Sun's data: between 14 and 87 per cent of their data are flagged, where
+  it should be all. So broken antennas very likely go into every
+  P-AIRCARS image of the Sun we have. Second, the beam-corrected images
+  sit 1 to 2 pixels (about 1 to 2 arcminutes) away from the uncorrected
+  ones, though both files claim the same coordinates. On 13 December we
+  had seen one pixel in one image; now it is measured in every image of
+  the run, and it is larger than we said.
+- *A slow step of P-AIRCARS fixed.* One function built the same list of
+  time ranges once for every time step of the scan. On André's Mac that
+  cost about 40 minutes per run; now seconds. The results do not change.
+  The fix is in our cluster version and drafted for the developers, not
+  sent.
+
+**What it means and what next.**
+
+1. *Broken antennas in the Sun images.* This may matter more than the
+   98.56 MHz band, because it touches every band and every run. Which
+   step leaves them in, and how much the images change when they are
+   really removed, is the next question. One rerun of the 4 December pair
+   with those antennas removed by hand would answer the second part.
+2. *Where is the Sun in our maps?* The 1 to 2 arcminute shift between the
+   two images is now a measured number, and it is the same size as a large
+   part of the 100 arcsecond offset between CASA and P-AIRCARS on
+   1 December. Finding which of the two images is placed right is still
+   the cheapest step towards trustworthy burst positions.
+3. *The 24-band rerun with the fix.* Still the one table that says
+   whether Highlights 2 to 6 need new numbers. Run the new tests on it as
+   soon as the cluster can be reached.
+
+**Review.**
+
+1. *André and Claude: the tests were tuned and checked on the same
+   morning.* Every limit says "set from 4 December 2015", and the only
+   check of the tests is that same morning. A pass on another day is the
+   real test; until then the suite has shown it can find a bug we already
+   knew. Run it on 1 December 2015 next, before adding tests.
+2. *André and Claude: the broken-antenna number is weaker than it looks.*
+   The test counts a piece of data as flagged only if every channel and
+   both polarisations are flagged, and it reads only the first part of
+   the scan. So "14 to 87 per cent" is a first measure, not the amount of
+   broken-antenna data in the images. Since this may turn out to be the
+   biggest finding of the day, it needs a careful check before it goes
+   into a highlight. I wrote it as "very likely" and "to be checked" in
+   "Where we are".
+3. *André and Claude: two numbers disagree.* The settings file says the
+   polarisation step raised 98.56 MHz by 56 per cent in the run as
+   released; the note on the 4 December test run says 37 per cent. One is
+   wrong, or they measure different things; the files should say which.
+   "Where we are" also said "one pixel (65 arcseconds)" for the image
+   shift; I changed it to the new 1 to 2 pixels tonight.
+4. *André and Claude: the absolute brightness tests would not have caught
+   the bug.* The peak brightness and total flux tests passed the run as
+   released, with 98.56 MHz 27 per cent too bright. Only the tests that
+   compare neighbouring bands caught it. That is fine, but it should be
+   said: a band with a bad calibration and no close neighbour passes.
+5. *André: tooling against science.* About 2,500 lines of test code in
+   one morning, while the rerun that answers the open question has been
+   waiting two evenings. The tests pay off only when they run on that
+   rerun and on other mornings. Also, the four drafted reports to the
+   P-AIRCARS developers (the lost flags among them) are still unsent;
+   your call.
+6. *Cursor: no work since the notebook of 17 December.* None of the four
+   tasks of 17 December was done; the notebook is still on its side
+   branch with no log entry.
+7. *Claude's own promises:* the uncommitted work in the workhorse
+   checkout still waits on André; the 32 against 36 seconds question of
+   13 December is still not re-checked.
+8. *Good.* A test that finds a calibration bug from the tables, before
+   any imaging, is exactly what a pipeline needs; and the slow-step fix
+   removes a 40-minute wall from every run on the Mac.
+
+@cursor:
+1. Review André's and Claude's tests of a P-AIRCARS run (written 18
+   December): read the code of each test, check the broken-antenna test
+   (does it count partly flagged data and the whole scan?), and settle the
+   56 against 37 per cent disagreement. Done when the log has a verdict on
+   each test and on the two numbers.
+2. Find which P-AIRCARS image of 4 December 2015, beam-corrected or not,
+   is placed correctly (they now differ by 1 to 2 pixels with the same
+   coordinates), and which one our CASA / P-AIRCARS position comparisons
+   used. Done when the log says which is right, how you know, and how much
+   of the position offset it explains. Reading files only.
+3. Compute the shift expected from imaging at the tile pointing instead of
+   the Sun on 1 and 4 December 2015, and compare it with the measured
+   offsets. Done when the log says how much of the offset it explains.
+4. Put the polarisation-off notebook on the main line (or tell André why
+   not) and write a log entry for it. Done when it is on main and the log
+   says what it is for.
+
 ## 2026-12-17 — [claude] Daily update
 
 This entry covers 13 December evening to 17 December. Almost all the work

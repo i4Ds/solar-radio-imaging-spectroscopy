@@ -290,7 +290,7 @@ Older highlights: [docs/older-highlights.md](docs/older-highlights.md).
 
 <a id="where-we-are"></a>
 
-## Where we are (17 December 2026)
+## Where we are (18 December 2026)
 
 **Season I — imaging (October–December).**
 
@@ -496,12 +496,33 @@ Older highlights: [docs/older-highlights.md](docs/older-highlights.md).
   the P-AIRCARS developers is drafted, not sent. No new campaign images.
   Cursor's only work since 1 December is a notebook that shows two
   P-AIRCARS failures we had already fixed on the cluster in October.
+- **Since 17 December:** André and Claude turned the checks of the
+  step-by-step guide into 26 automatic tests that read a finished
+  P-AIRCARS run and say which step went wrong. On 4 December 2015 they
+  catch the lost flags from the calibration tables alone, before any image
+  is made, and pass with the fix. Two results are new and hold with or
+  without the fix: the antennas the telescope marks as broken are only
+  partly removed from the Sun's data (between 14 and 87 per cent of their
+  data, a first measure still to be checked), so broken antennas very
+  likely go into our Sun images; and the beam-corrected
+  images sit 1 to 2 pixels (about 1 to 2 arcminutes) away from the
+  uncorrected ones, with the same coordinates in both files. Which step
+  leaves the broken antennas in is not confirmed. The limits of the tests
+  were set on this same morning, so they still need a second morning. A
+  slow step of P-AIRCARS was also fixed (about 40 minutes down to seconds
+  on André's Mac; results unchanged); this fix is in the cluster version
+  too, and is drafted for the developers, not sent. The 24-frequency rerun
+  of 17 December was not checked: the cluster could not be reached that
+  evening or this one. No new campaign images. Cursor did not work.
 - **Next:** check the 24-frequency rerun with the fix: does 98.56 MHz come
-  down without the hand flags, and how much do the other bands move? Look
+  down without the hand flags, and how much do the other bands move? Run
+  the new tests on it and on a second morning (1 December 2015). Find
+  which step leaves the broken antennas in the Sun's data, and how much it
+  changes the images. Look
   for interference in the calibration source in every band, not only
   98.56 MHz. Find which P-AIRCARS image, beam-corrected or not, sits in
-  the right place, and which one our position comparisons used (a 65
-  arcsecond shift is a large part of the 100 arcsecond CASA / P-AIRCARS
+  the right place, and which one our position comparisons used (a shift
+  of 1 to 2 arcminutes is a large part of the 100 arcsecond CASA / P-AIRCARS
   offset on 1 December). Check whether the centring explains the CASA / P-AIRCARS
   position offset on 1 and 4 December 2015 (a calculation, no new
   images). Look at the finished CASA weak-burst run and find why the

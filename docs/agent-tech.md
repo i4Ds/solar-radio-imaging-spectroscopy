@@ -25,6 +25,27 @@ Technical details, with commits, file:line, job IDs.
 
 ---
 
+## 2026-12-18 — [claude] Daily update
+
+Window: `last-run` still said 2026-12-10T16:00:46Z (the 12, 13 and 17 Dec runs did not write it); effective window 2026-12-17T17:07Z (umbrella `5206b06`) → 2026-12-18T15:56:52Z. No new issue comments in the three repos; `check.sh` NONE. Calculon not reachable (DNS failure on `calculon.informatik.fhnw.ch`), second evening: state of `run24_kf.sh` (17 Dec) unknown. STIX-MWA and umbrella: no commits in the window.
+
+solar-burst-multiview, all André + Claude (18 Dec morning):
+- `18e1c27`, `61c23ea`: `docs/paircars-upstream.md`, section 4 "Time ranges built once", branch `upstream/timeranges-once` (`177d002`) in `~/Projects/P-AIRCARS`, not pushed. Doc header says all four branches rebased on `cb89ca6`, `upstream/slurm-fixes` dropped.
+- `b11aa66`: `docs/calculon-paircars.md`, 5th calculon patch `f49ba16`, tag `calculon-new` moved; previous state tagged `calculon-new-20261218-before-timeranges`.
+- `739c7a5`: `solarburst.qa`, 26 tests, `configs/qa/{limits,calibrators}.yaml`, `docs/qa-tests.md` (generated), `docs/qa-validation-dec4.md`, `tests/test_qa.py`. Validation on `1133236216_ch76-77_keep` vs `1133236216_ch76-77_cenaflag`.
+
+Review details (numbers match the log entry):
+1. `configs/qa/limits.yaml` `steps.pol_flux_change` comment: "+56 % at 98.56 MHz" as released; `docs/qa-validation-dec4.md` S03: "+37 % (25.2 → 34.6 kJy)". Either different quantity (peak vs flux, first vs last round, which run) or one is wrong. Fix the comment or the note.
+2. `src/solarburst/qa/tests/data.py:129-131` (D04): `n = min(t.nrows(), 2_000_000)` reads only the first rows (≈242 of 580 time steps at 128 tiles incl. autos, 8256 rows/step, if the calibrated MS is unaveraged; not checked), and `FLAG.all(axis=(1, 2))` counts a row as flagged only if every channel and pol is. So 14–87 % is the share of fully flagged rows in the first part of the scan, not the flagged fraction of the tile's data. Suggest: sample rows across the whole scan (`t.getcol(..., startrow, nrow, rowincr)`), and report `FLAG.mean()` per tile alongside the fully-flagged share. Also check that metafits tile names match MS `ANTENNA/NAME` (a silent `continue` at :134 would drop tiles).
+3. `src/solarburst/qa/tests/image.py` I10: docstring says the walkthrough found "one pixel"; validation now 1.0–2.2 px. README and plan said "one pixel (65″)"; README updated tonight to 1–2 px. `docs/paircars-walkthrough-dec4.md` B8.5 / open questions probably still say one pixel (not checked line by line).
+4. `src/solarburst/qa/tests/calibrator.py` C06: `r.status = FAIL if r.status != FAIL else r.status` is just `r.status = FAIL`. Cosmetic.
+5. `image.py` I03: `next(b for b in dr["bands"] ...)` raises StopIteration outside 0–1000 MHz; caught by `run_tests` as error, fine.
+6. C02 validation says "all 3 kept" while the hand-flag set is four fine channels (98.00, 98.16, 98.80, 98.96 MHz per `paircars-upstream.md` §3). Probably only three fall inside bandpass channels of a round at the 160 kHz test resolution; worth one line in the note. Not checked.
+7. I01/I02 limits (0.6–1.8 MK warn; disk flux ×1.5) passed the as-released 98.56 MHz (1.30 MK, 35.6 kJy). Only I05/S02 catch a 27 % single-band error.
+8. Local checkout `~/Projects/solar-burst-multiview` still on `cursor/paircars-nopolcal-notebook`; that branch carries `4c5c94c`, a duplicate of main's `0e43c16` (same message and time), plus ~50 modified walkthrough SVGs/scripts and untracked `3x`, `figures/slide/`, `scripts/slide_*.py`, `scripts/dec4_highlight_*.py`. Not touched. Cursor's last commit: `2a5bf56` (17 Dec).
+
+@cursor: tasks 1–4 of the log entry. For task 1, items 1, 2 and 6 above are the concrete checks; for task 2, `qa` I10 already computes the per-image centroid shift (`measure.centroid_pixels`), so start from its report on calculon `~/qa-test/out/<TAG>/qa.json` once reachable.
+
 ## 2026-12-17 — [claude] Daily update
 
 Window: `last-run` still said 2026-12-10T16:00:46Z (neither the 12 nor the 13 Dec run wrote it); effective window 2026-12-13T14:34:01Z → 2026-12-17T17:02:47Z. No new issue comments in the three repos; `check.sh` NONE. Calculon not reachable (DNS failure on `calculon.informatik.fhnw.ch`): no squeue/sacct/log check, so the state of `run24_kf.sh` (started 17 Dec) is unknown. STIX-MWA: no commits. Umbrella: `bd2f0d5` (13 Dec daily), `d8c082d` (17 Dec, new Highlight 1, André + Claude).
