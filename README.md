@@ -26,80 +26,77 @@ can help.
 *Top: two frequencies only 1.3 per cent apart, 97.28 and 98.56 MHz, should
 show the same quiet Sun, so the ratio of their brightness should stay near 1.
 It is followed through each step of the P-AIRCARS calibration of 4 December
-2015 (B3 to B8 are sections of the walkthrough). Orange: P-AIRCARS as
-released. Green: after our fix. Bottom: where tracing the jump back led.
+2015 (B3 to B8 are sections of the walkthrough). Orange: the flags we set by
+hand on the calibration source are cleared before P-AIRCARS flags it itself.
+Green: those flags are kept. Bottom: where tracing the jump back led.
 (a) The calibration source, Centaurus A, has FM radio interference in four
-fine channels, which we flag by hand. (b) P-AIRCARS as released removed those
-flags, so two of the channels were calibrated on the interference; with the
-fix they are left out. (c) The Sun's final image at the two frequencies,
-before and after the fix.*
+fine channels, which we flag by hand. (b) With those flags cleared, two of
+the channels are calibrated on the interference; with them kept, they are
+left out. (c) The Sun's final image at the two frequencies, in both cases.*
 
 P-AIRCARS is the pipeline that calibrates our MWA images of the Sun. We
 wrote a [step-by-step walkthrough](https://github.com/i4Ds/solar-burst-multiview/blob/main/docs/paircars-walkthrough-dec4.md)
 of it: a document that explains every step in plain words, following the
 paper that describes the pipeline (Kansabanik et al. 2023), and a
 [notebook](https://github.com/i4Ds/solar-burst-multiview/blob/main/walkthrough/paircars_walkthrough.ipynb)
-that redoes each step on one quiet morning and plots what it changes, from
-the pipeline's own files. It has about 50 figures, from the telescope and the
-raw data to the final image.
+that redoes each step on one five-minute quiet-Sun observation and plots what
+it changes, from the pipeline's own files. It has about 50 figures, from the
+telescope and the raw data to the final image.
 
 - **The method.** Pick one number that should not change, here the
   brightness ratio of two neighbouring frequencies, and follow it through
   every step. Where it jumps, look inside that step.
-- **What it found.** With P-AIRCARS as released, 98.56 MHz came out 27 per
-  cent brighter than 97.28 MHz. The ratio jumped in one step, the first
-  round of the polarisation calibration, and within that step in two fine
-  channels, 98.80 and 98.96 MHz. Their calibration on Centaurus A had been
-  computed from FM radio interference: we flag these channels by hand, but
-  P-AIRCARS removed all flags before its own flagging of the calibration
-  source.
-- **The check.** Full pipeline runs, each with one change: as released, the
-  ratio is 1.27; with the two channels flagged in the Sun data, 1.03; with
-  P-AIRCARS changed to keep our flags (a one-line change), 0.99. With the
-  fix the ratio stays between 0.99 and 1.02 through every step. The fixed
-  version is now the default on our cluster; it still has to go to the
-  P-AIRCARS developers.
+- **What it found.** With the hand flags on the calibration source cleared,
+  98.56 MHz comes out 27 per cent brighter than 97.28 MHz. The ratio jumps
+  in one step, the first round of the polarisation calibration, and within
+  that step in two fine channels, 98.80 and 98.96 MHz. Their calibration on
+  Centaurus A is computed from FM radio interference: P-AIRCARS clears
+  earlier flags on the calibration source before its own flagging, and its
+  own flagging does not catch these two channels.
+- **The check.** Full pipeline runs, each with one change: with the flags
+  cleared, the ratio is 1.27; with the two channels flagged in the Sun data,
+  1.03; with the hand flags kept (a one-line setting in P-AIRCARS), 0.99.
+  With the flags kept the ratio stays between 0.99 and 1.02 through every
+  step. Our cluster runs P-AIRCARS with the flags kept, and the change is
+  written up for the P-AIRCARS developers.
 - **A template for the next oddity.** The same steps (reference run,
-  walkthrough, find the step, one-change runs, fix, update everything) are
+  walkthrough, find the step, one-change runs, update everything) are
   written down as a [deep-dive
   template](https://github.com/i4Ds/solar-burst-multiview/blob/main/docs/deep-dive-template.md),
   to use whenever a result looks odd.
-- **Still open.** All 24 frequencies of this morning are being rerun with
-  the fix (for the movie of Highlight 2). Earlier P-AIRCARS results
-  (Highlights 2 to 6) used the version as released; how much they change,
-  in bands where the calibration source has interference, has not been
-  checked.
+- **Still open.** The other P-AIRCARS results (Highlights 2 to 6) were made
+  with the flags cleared. How much they change, in bands where the
+  calibration source has interference, has not been checked.
 
 ## Highlight 2 — The quiet Sun at 24 frequencies, every 10 seconds (4 December 2015)
 
 ![The quiet radio Sun at 24 frequencies between 79 and 241 MHz, in 10-second steps](docs/highlights/quiet_sun_24ch_20151204.gif)
 
-*The radio Sun on the quiet morning of 4 December 2015 (03:50–03:55 UTC), at
-all 24 frequency bands the MWA recorded, from 79 MHz (top left) to 241 MHz
-(bottom right), each 1.28 MHz wide: 28 images of 10 seconds each, one after
-the other. Colours: radio brightness temperature, 0 to 1.4 million kelvin,
-the same scale in every panel; black lines at 50 and 80 per cent of each
-image's peak. Brown circle: the visible Sun.*
+*The radio Sun on 4 December 2015 (03:50–03:55 UTC), a quiet day, at all 24
+frequency bands the MWA recorded, from 79 MHz (top left) to 241 MHz (bottom
+right), each 1.28 MHz wide: 28 images of 10 seconds each, one after the
+other. Colours: radio brightness temperature, 0 to 1.4 million kelvin, the
+same scale in every panel; black lines at 50 and 80 per cent of each image's
+peak. Brown circle: the visible Sun.*
 
-Until now we had shown this morning at four frequencies, each as one
-five-minute average (Highlight 4). Here P-AIRCARS, calibrated on Centaurus A
-and then self-calibrated on the Sun, images every band the telescope
-recorded, every 10 seconds.
+Highlight 4 shows this observation at four frequencies, each as one
+five-minute average. Here P-AIRCARS, calibrated on Centaurus A and then
+self-calibrated on the Sun, images every band the telescope recorded, every
+10 seconds.
 
 - **The Sun is there everywhere.** A disk shows in all 24 bands and all 28
   time steps. The only bad images are the first two at 131.84 MHz, which are
   much noisier than the rest.
-- **The brightness is steady over the five minutes**, as expected on a
-  quiet morning: from one 10-second image to the next the peak varies by 1
-  per cent or less, except at 98.56 MHz (3 per cent). The peak is 0.9 to 1.0 million degrees in most bands and
-  1.3 to 1.4 million between 196 and 218 MHz, where the bright regions in the
-  south-west and east of Highlight 4 stand out.
-- **One band was too bright because of a pipeline bug.** The 98.56 MHz band
-  looked half again as bright as its neighbours (1.5 million degrees). The
-  cause is that P-AIRCARS removed the flags we set on FM radio interference
-  in the calibration source (Highlight 1). We first blamed the polarisation
-  calibration step, which is where the error shows. The movie above was
-  made before the fix; all 24 bands are being rerun with it.
+- **The brightness is steady over the five minutes**, as expected for the
+  quiet Sun: from one 10-second image to the next the peak varies by 1 per
+  cent or less, except at 98.56 MHz (3 per cent). The peak is 0.9 to 1.0
+  million degrees in most bands and 1.3 to 1.4 million between 196 and
+  218 MHz, where the bright regions in the south-west and east of
+  Highlight 4 stand out.
+- **98.56 MHz is too bright in this movie.** It looks half again as bright
+  as its neighbours (1.5 million degrees). This run cleared the hand flags on
+  FM radio interference in the calibration source. With them kept, 98.56 MHz
+  matches 97.28 MHz (ratio 0.99, Highlight 1).
 - **The same run also measures polarisation.** For one 10-second image per
   band, centred on the ultraviolet image used for comparison (03:52:30 UTC),
   we also made the polarisation maps (Stokes Q, U and V). Their instrumental
