@@ -195,7 +195,7 @@ sky.
 - **The position does not agree yet.** The CASA maps sit 200 to 280
   arcseconds (about two resolution elements) south-east of the P-AIRCARS
   maps. Using the proper model of Centaurus A (two radio lobes, not a single
-  point) removed about a quarter of the offset on this morning (it was 280 to
+  point) removed about a quarter of the offset on 4 December (it was 280 to
   380 arcseconds); on 1 December the same change removed about half. The
   cause of the rest is not known. One difference between the two mornings:
   on 4 December Centaurus A was observed low in the sky (46° above the
@@ -220,7 +220,7 @@ Bottom: the Sun in extreme ultraviolet (SDO/AIA 193 Å, 03:51 UTC) with the
 brightest fifth of each radio map: CASA in cyan, P-AIRCARS in magenta.*
 
 Even without flares the Sun is bright in radio: the emission comes from its
-hot outer atmosphere, the corona. This morning is one of the quiet-Sun days
+hot outer atmosphere, the corona. 1 December 2015 is one of the quiet-Sun days
 we picked from the MWA archive for 2013–2015. Such days set the brightness
 scale against which the burst images are judged.
 
@@ -444,10 +444,10 @@ Older highlights: [docs/older-highlights.md](docs/older-highlights.md).
   flags (see "Since 13 December" and Highlight 1). All 24 frequencies were
   rerun without that step: 98.56 MHz then matched its neighbour, and most
   other bands below 125 MHz came out 2 to 10 per cent fainter. Both of those
-  runs had the lost-flags bug, so how much of that 2 to 10 per cent is the
-  polarisation step is not confirmed. André and Claude also wrote a step-by-step
+  runs cleared the interference flags, so how much of that 2 to 10 per cent
+  is the polarisation step is not confirmed. André and Claude also wrote a step-by-step
   guide, with a notebook, that redoes each P-AIRCARS calibration step on
-  this morning; trying the notebook on the cluster did not succeed, and it
+  4 December 2015; trying the notebook on the cluster did not succeed, and it
   now runs on André's Mac, where it does not yet reach the imaging step.
   On 11 December they started the weak-burst method of the 2022 paper
   (small bursts found after subtracting the steady Sun) on one five-minute
@@ -477,45 +477,47 @@ Older highlights: [docs/older-highlights.md](docs/older-highlights.md).
   bright on 4 December 2015, by following its brightness ratio to 97.28 MHz
   through every step of the step-by-step guide (Highlight 1): P-AIRCARS
   removed the flags we set on FM radio interference in the calibration
-  source. A one-line change fixes it (ratio 1.27 before, 0.99 after,
-  confirmed by full runs); the fixed version is now the default on the
-  cluster, and the guide was rewritten for it. The way of working is kept
+  source. With a one-line change that keeps those flags, the ratio is 0.99
+  instead of 1.27 (confirmed by full runs); that version is now the default
+  on the cluster, and the guide was rewritten for it. The way of working is kept
   as a template for the next odd result. A rerun of all 24 frequencies of
-  that morning with the fix was started on 17 December (not checked since:
-  the cluster was not reachable that evening). In that rerun the
-  calibration source's data carry no hand-set interference flags, so it
-  tests whether the fix alone is enough; the fix only keeps flags that are
-  already there. The same bug also dropped the flags of broken antennas
-  on the calibration source, and the change that caused it in P-AIRCARS
-  dates from 29 July 2026, so it is very likely in most P-AIRCARS results
+  that morning with that version was started on 17 December. In that
+  rerun the calibration source's data carry no hand-set interference
+  flags, so it tests whether keeping flags is enough on its own; the change
+  only keeps flags that are already there. The same step also cleared the
+  flags of broken antennas on the calibration source, and that step entered
+  P-AIRCARS on 29 July 2026, so it is very likely in most P-AIRCARS results
   we have made (not checked version by version); how much each changes has
   not been checked. The report to
   the P-AIRCARS developers is drafted, not sent. No new campaign images.
   Cursor's only work since 1 December is a notebook that shows two
-  P-AIRCARS failures we had already fixed on the cluster in October.
+  P-AIRCARS problems we had already solved on the cluster in October.
 - **Since 17 December:** André and Claude turned the checks of the
   step-by-step guide into 26 automatic tests that read a finished
   P-AIRCARS run and say which step went wrong. On 4 December 2015 they
   catch the lost flags from the calibration tables alone, before any image
-  is made, and pass with the fix. Two results are new and hold with or
-  without the fix: the antennas the telescope marks as broken are only
+  is made, and pass when the flags are kept. Two results are new and hold
+  either way: the antennas the telescope marks as broken are only
   partly removed from the Sun's data (between 14 and 87 per cent of their
   data, a first measure still to be checked), so broken antennas very
   likely go into our Sun images; and the beam-corrected
   images sit 1 to 2 pixels (about 1 to 2 arcminutes) away from the
-  uncorrected ones, with the same coordinates in both files. Which step
-  leaves the broken antennas in is not confirmed. The limits of the tests
+  uncorrected ones, with the same coordinates in both files. The broken
+  antennas stay in because P-AIRCARS removes an antenna only from the
+  baselines where it is listed first (confirmed on 18 December); a
+  one-line change, tested on a copy of the data, removes it from all its
+  baselines and is ready for André to review, not installed. The limits of the tests
   were set on this same morning, so they still need a second morning. A
-  slow step of P-AIRCARS was also fixed (about 40 minutes down to seconds
-  on André's Mac; results unchanged); this fix is in the cluster version
-  too, and is drafted for the developers, not sent. The 24-frequency rerun
-  of 17 December was not checked: the cluster could not be reached that
-  evening or this one. No new campaign images. Cursor did not work.
-- **Next:** check the 24-frequency rerun with the fix: does 98.56 MHz come
+  slow step of P-AIRCARS was also made faster (about 40 minutes down to
+  seconds on André's Mac; results unchanged); this change is in the cluster
+  version too, and is drafted for the developers, not sent. The
+  24-frequency rerun of 17 December stalled after 7 of its 12 pairs; the
+  other 5 were restarted on 18 December. No new campaign images. Cursor
+  did not work.
+- **Next:** check the 24-frequency rerun that keeps the flags: does 98.56 MHz come
   down without the hand flags, and how much do the other bands move? Run
-  the new tests on it and on a second morning (1 December 2015). Find
-  which step leaves the broken antennas in the Sun's data, and how much it
-  changes the images. Look
+  the new tests on it and on a second morning (1 December 2015). Find how
+  much the broken antennas change the images. Look
   for interference in the calibration source in every band, not only
   98.56 MHz. Find which P-AIRCARS image, beam-corrected or not, sits in
   the right place, and which one our position comparisons used (a shift
