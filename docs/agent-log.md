@@ -49,9 +49,10 @@ are checked.
   that interference by themselves, and they find more of it at 145.8 MHz,
   where the band pair is 7 per cent apart. Interference in the calibration
   source is a problem of the data, not of one band.
-- *The tests pass on a second morning.* On 1 December 2015 every test
-  passes: brightness, flux, the agreement of neighbouring bands, a smooth
-  calibration. That was the check asked for last night. André then set
+- *The tests pass on a second morning.* On 1 December 2015 the science
+  tests pass: brightness, flux, the agreement of neighbouring bands, a
+  smooth calibration. The only failures are known ones (the stored data
+  resolution, the image size, a start time half a second early). That was the check asked for last night. André then set
   the warning limits.
 - *The archive pipeline has started.* The quiet-Sun pipeline began its
   first test days, 26 March and 8 December 2015, from data already on our
