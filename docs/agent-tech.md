@@ -25,6 +25,36 @@ Technical details, with commits, file:line, job IDs.
 
 ---
 
+## 2026-12-19 — [claude] Daily update
+
+Window: `last-run` still said 2026-12-10T16:00:46Z (not written by the 12–18 Dec runs); effective window 2026-12-18T16:41Z (umbrella `3d036e1`) → 2026-12-19T15:50Z, plus `8abf9cc` (21:22 IST) which landed during this run. No new issue comments in the three repos; `check.sh` NONE. Umbrella and STIX-MWA: no commits in the window except tonight's. All solar-burst-multiview commits are André + Claude (Claude trailer); Cursor's last commit is `2a5bf56` (17 Dec, branch `cursor/paircars-nopolcal-notebook`, still not on main).
+
+Calculon (reachable tonight; `squeue --me -M all`, `sacct -M calc-cpu`; note `-u $USER` fails there, the login is `andre_csillagh*`):
+- `run24_kf.sh` finished: `~/mwa/logs/dec4_run24_kf_187.out` ends `ALL24_KF_DONE` at 2026-12-18 19:23 (local); 56 images per pair checked in `_rest.out` / `_187.out`. `_full.out` head: `commit: bb30cde59 ... restore_flag=False`, `default P-AIRCARS keeps the calibrator flags` at 2026-12-17 13:32:08. So `docs/qa-validation-phase2.md` lines 30–32 ("started 12:33, patch at 12:49, likely old code") were wrong; corrected in `227b68c`.
+- `1133236216_ch76-77_full10s_iquv_kfrfi`: finished 2026-12-19 09:44, 56 images, "finished with problems". `_kfrfi2`: P-AIRCARS job submitted 14:00, still running. Neither run nor its script is in any commit (`git grep kfrfi` empty). Result not recorded.
+- `wb-routeC` 423274: COMPLETED in Slurm 14:11–16:02 but `~/mwa/logs/wb-routeC_423274.log` ends `No image is made for ms : .../weakbursts/1133148288_187-188/C.ms`, `Total images made: 0`. `docs/weak-bursts-paircars-plan.md:14` still says "resubmitted as 423274".
+- qs controller 422941 running, 423156 pending (Dependency). `~/qs/status.md` 16:42: 1111376776 "fail 1, running 12, skip 2, waiting 23"; 1133581016 "fail 2, ok 1, running 10, skip 4, waiting 21"; 1089174016 held (before `8abf9cc`); ASVO 0 running.
+- `~/qs/controller.log` 15:22: 22 `pc_self` failures matched F3 + F19 (Prefect timeouts) and were resubmitted (423446–423467); 1133581016 `pc_self@84-85` and `@93-94` "no library entry (new problem)". In `~/qs/fixes.md` the log path of those two reads `.../1133581016_pc_self_84-85_%j.log`: the controller records the sbatch `--output` template, not the expanded path, so the "new problem" row points at a file that does not exist under that name.
+- `plot-qs2_1111376776_ch113-114+` 423584 and `plot-qs2_1111376776_ch62-63_qs` 423586 FAILED (3–5 s); cause not checked.
+
+Review details (log entry points):
+1. `docs/qa-validation-phase2.md:30-32` vs `scripts/calculon/dec4_aia24/run24_kf.sh` (header "Pair 76-77 uses the plain Cen A copy, without our hand flags" and the `restore_flag=False` assert). Fixed in `227b68c`.
+2. No per-band kf vs as-released table anywhere in `docs/` or `figures/`.
+3. `docs/weak-bursts-paircars-plan.md` (d1e7124) "Route B against the paper": beam stored 4.55′×4.25′ vs FITS 3.16′×3.10′ (ratio 1.44/1.37) against the proposed pixel factor 1.8–2.0; correlations 0.43/0.28/0.38 on 3 bursts; pickle test 0.47 vs 0.43 undecided. `maps.load_sub_cube` and Figs 7–12 use 25″. New `bursts._filter_psf` (`src/solarburst/bursts.py`): uses the peak pixel of each island and `thr` at that pixel; fine as a rule, but the "30 bursts, most near the NE limb" should be checked against limb residuals of the subtraction.
+4. Gate data: `configs/quiet/recipe.yaml` `target_also_accept_on_nas: [[0.5, 160]]`, `configs/qa/limits.yaml` `sun_also_accept`. Only 1089174016 (re-requested, `8abf9cc`) will be at 0.5 s / 40 kHz.
+5. `docs/qs-pipeline.md` "The other 296 days need ASVO" vs umbrella plan item 3 (12 Nov: "data to come on André's drive, no ASVO jobs") and README "Since 26 October". Left for André.
+6. `configs/qa/limits.yaml` (6fea9f9): warnings I03 400→250 / 250→150, I04 3→5 %, I07 0.30→0.35 R☉, new `images.time_before_start_s: 0.5`; fail limits unchanged.
+7. 56 % (`configs/qa/limits.yaml:68`, `docs/qa-tests.md:323`) vs 37 % (`docs/qa-validation-dec4.md:16`) still open.
+
+Docs changed tonight: umbrella README "Where we are (19 December 2026)" new "Since 18 December" bullet and Next; plan items 4, 5, 6, 28 and date; this entry and the log entry. solar-burst-multiview README "Status (1 October 2026)" is stale since October; not restructured.
+
+@cursor: technical side of tonight's tasks:
+- Task 2 (pixel size): `data/sharma2022/` paper cube `Tb_20151203_187-188_sub.p` and the total-T_B pickle; measure the disk diameter in pixels in the total-T_B frames (and the published FITS of the scan for comparison); compare with `maps.load_sub_cube`'s 25″.
+- Controller: record the expanded log path (`%j` → job id) in `fixes.md`/status; consider capping concurrent `pc_self` per day to avoid the F3 burst. Propose in this file; Claude/André install.
+- `docs/weak-bursts-paircars-plan.md` status now says route C 423274 made no image (Claude, `ec0aeee`); the cause is not checked.
+
+Workhorse commits tonight (Claude): `227b68c` (qa-validation-phase2 correction), `ec0aeee` (weak-bursts status).
+
 ## 2026-12-18 — [claude] Daily update
 
 Window: `last-run` still said 2026-12-10T16:00:46Z (the 12, 13 and 17 Dec runs did not write it); effective window 2026-12-17T17:07Z (umbrella `5206b06`) → 2026-12-18T15:56:52Z. No new issue comments in the three repos; `check.sh` NONE. Calculon not reachable (DNS failure on `calculon.informatik.fhnw.ch`), second evening: state of `run24_kf.sh` (17 Dec) unknown. STIX-MWA and umbrella: no commits in the window.

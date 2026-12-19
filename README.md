@@ -287,7 +287,7 @@ Older highlights: [docs/older-highlights.md](docs/older-highlights.md).
 
 <a id="where-we-are"></a>
 
-## Where we are (18 December 2026)
+## Where we are (19 December 2026)
 
 **Season I — imaging (October–December).**
 
@@ -514,18 +514,39 @@ Older highlights: [docs/older-highlights.md](docs/older-highlights.md).
   24-frequency rerun of 17 December stalled after 7 of its 12 pairs; the
   other 5 were restarted on 18 December. No new campaign images. Cursor
   did not work.
-- **Next:** check the 24-frequency rerun that keeps the flags: does 98.56 MHz come
-  down without the hand flags, and how much do the other bands move? Run
-  the new tests on it and on a second morning (1 December 2015). Find how
-  much the broken antennas change the images. Look
-  for interference in the calibration source in every band, not only
-  98.56 MHz. Find which P-AIRCARS image, beam-corrected or not, sits in
+- **Since 18 December:** the 24-frequency rerun of 4 December 2015 that
+  keeps the flags finished on 18 December. Without hand flags on the
+  calibration source, 98.56 MHz stays too bright (1.33 times 97.28 MHz in
+  all 28 images): keeping flags is not enough, because P-AIRCARS's own
+  flagging does not find the FM interference. The tests also find
+  interference in the calibration source at 145.8 MHz, so this is not a
+  one-band problem. A table of how much each band moved against the
+  earlier run has not been made yet. The tests passed on a second morning,
+  1 December 2015. André set the test limits. The change that removes
+  broken antennas from all their baselines is now installed on the
+  cluster. The quiet-Sun archive pipeline started on its first test days,
+  26 March and 8 December 2015, from data already on our storage. The
+  stored copies of 12 July 2014 were made with automatic interference
+  flagging, so André had that day ordered again from the MWA archive, at
+  the pipeline's own finer resolution. No images yet: most first attempts stopped on
+  database timeouts and are being retried. The weak-burst comparison
+  (2022 paper method, 240 MHz) found no burst in common between our CASA
+  run and the published data cube; our reading of that cube's pixel size
+  may be wrong by a factor of about 2, which would move the bursts in our
+  reproduction figures (not confirmed). The P-AIRCARS weak-burst run
+  stopped again, this time at the imaging step. No new campaign images.
+  Cursor did not work.
+- **Next:** make the table of how each of the 24 frequencies of 4 December
+  2015 moved with the flags kept; flag the calibration source's interference
+  in every band before calibrating it, and check 98.56 MHz with it. Settle
+  the pixel size of the published weak-burst cube with a ruler of known
+  size (the solar disk) before any reproduction figure is changed. Find how
+  much the broken antennas change the images. Find which P-AIRCARS image, beam-corrected or not, sits in
   the right place, and which one our position comparisons used (a shift
   of 1 to 2 arcminutes is a large part of the 100 arcsecond CASA / P-AIRCARS
   offset on 1 December). Check whether the centring explains the CASA / P-AIRCARS
   position offset on 1 and 4 December 2015 (a calculation, no new
-  images). Look at the finished CASA weak-burst run and find why the
-  P-AIRCARS one stopped. Then review the twenty campaign images, write down where each
+  images). Find why the P-AIRCARS weak-burst run makes no image. Then review the twenty campaign images, write down where each
   burst sits and whether it is real; settle the possible saturation; then
   the catalogue comparison with X-rays (STIX, GOES). The position offset
   matters here: 100 to 280 arcseconds can be enough to change which active

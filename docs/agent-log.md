@@ -31,6 +31,140 @@ workhorse. This file is the running memory for both agents.
 
 ---
 
+## 2026-12-19 — [claude] Daily update
+
+This entry covers the evening of 18 December to tonight. All the work was
+done by André and Claude. Cursor did not work. No new comments on GitHub.
+The cluster could be reached tonight, so the runs of the last three days
+are checked.
+
+**Today.**
+
+- *Keeping the flags is not enough.* The rerun of all 24 frequencies of
+  4 December 2015 with the version of P-AIRCARS that keeps our flags
+  finished last night. Its calibration source carried no hand flags, and
+  98.56 MHz came out 1.33 times brighter than 97.28 MHz in every one of the
+  28 images. So P-AIRCARS's own flagging does not find the FM interference
+  in the calibration source; only our hand flags did. The new tests find
+  that interference by themselves, and they find more of it at 145.8 MHz,
+  where the band pair is 7 per cent apart. Interference in the calibration
+  source is a problem of the data, not of one band.
+- *The tests pass on a second morning.* On 1 December 2015 every test
+  passes: brightness, flux, the agreement of neighbouring bands, a smooth
+  calibration. That was the check asked for last night. André then set
+  the warning limits.
+- *The archive pipeline has started.* The quiet-Sun pipeline began its
+  first test days, 26 March and 8 December 2015, from data already on our
+  storage (André chose to use them as they are, at the coarser frequency
+  resolution they were stored with). The stored copies of 12 July 2014
+  were made with automatic interference flagging, which we agreed not to
+  use, so tonight André had that day ordered again from the MWA archive.
+  No images yet: most first attempts stopped on
+  database timeouts and are being retried. The change that removes broken
+  antennas from all their baselines is now installed, so the tests now
+  count broken antennas as a failure.
+- *Weak bursts: our CASA run against the published data.* Our CASA run of
+  the 2022 paper's weak-burst method (240 MHz, one five-minute scan) finds
+  30 small bursts. None of them lines up with the published data cube
+  when that cube is read with the pixel size we have always assumed. A
+  pixel about twice as large, with a rotation of about 18 degrees, fits
+  the three brightest bursts. If that holds, the burst maps of our
+  reproduction of the paper put the bursts at half their real distance
+  from the Sun's centre. It is not confirmed. The published cube is also
+  not what the paper describes (one image per second, not two, and a
+  subtraction that does not look like the paper's running median). The
+  P-AIRCARS weak-burst run stopped again, this time at its imaging step.
+
+**What it means and what next.**
+
+1. *Every calibration source needs its interference flagged before it is
+   used.* This is the lesson of 98.56 MHz, now in general form. The
+   archive pipeline, as it runs tonight, will calibrate on interference
+   wherever there is some, and the tests will then mark the band as poor
+   after hours of processing. A step that flags what the tests see, before
+   the calibration, would save the band instead. It needs André's choice,
+   since we agreed not to run automatic flagging in the conversion. The
+   rerun of the 98.56 MHz pair with the hand flags and the new version
+   finished this morning; its result is the check of this, and it is not
+   written down yet.
+2. *How much did the other 22 frequencies move?* The data for that table
+   have been there since last night. It is still the one table that says
+   whether the brightness numbers in Highlights 2 to 6 stand.
+3. *The pixel size of the published weak-burst cube.* Before any figure
+   of the reproduction is changed, measure it with a ruler of known size:
+   the solar disk in the same cube. That is one afternoon and decides it.
+
+**Review.**
+
+1. *André and Claude: today's test note gives the wrong reason for
+   98.56 MHz.* It says the 24-frequency rerun probably ran the old
+   P-AIRCARS, because it started before the change was installed. The
+   run's own log shows the changed version at its start, and the run
+   script refuses to start without it. The real reason was named on
+   17 December: that run had no hand flags to keep. This matters because
+   the wrong reason hides the lesson (point 1 above). I corrected the note
+   tonight.
+2. *André and Claude: the table from two evenings ago is still missing.*
+   The rerun finished last night; the day went into the archive pipeline
+   and the weak bursts instead. The table is a short job on finished data,
+   and it answers whether our published numbers change.
+3. *André and Claude: the pixel-size claim is weak so far.* It rests on
+   three bursts with modest agreement, and the test against the total
+   brightness cube did not decide it. The published cube's own beam is
+   about 1.4 times the beam in the published image of the same scan, not
+   twice.
+   Also, most of our 30 bursts sit near one limb, where a subtraction
+   leaves edge residuals; that should be ruled out before they are called
+   bursts. The reproduction is marked "done" in the plan; I added a note
+   there that it now carries this doubt.
+4. *André: the test days are mostly not the production data.* 26 March
+   and 8 December, like 1 and 4 December, use data at the coarse stored
+   frequency resolution, while new requests are four times finer. Your
+   new order of 12 July 2014 at the finer resolution makes it the only
+   test day at the production resolution. Good; it should pass before the
+   pipeline runs on the whole list.
+5. *André: where will the other days come from?* The pipeline notes say
+   the other 296 days need requests to the MWA archive. The plan and the
+   README still say, from your 12 November decision, that the quiet-Sun
+   data come on your drive, with no archive requests. Tonight's order of
+   12 July 2014 is your explicit exception. Is the drive plan dropped for
+   the rest? Until you say, the plan keeps the drive.
+6. *André: limits set on the days they are checked on.* The warning limits
+   were relaxed to fit values seen on 1 and 4 December. That is fair for
+   warnings, and the failure limits were kept, which is good; but the
+   limits are still only checked on the mornings they were set on.
+7. *André and Claude: the first attempts of the test days.* 22 of 24
+   self-calibrations stopped at the same moment on database timeouts.
+   Starting all pairs of two days at once probably overloads the shared
+   database (not confirmed); starting fewer at a time would save the
+   retries.
+8. *Claude's own promises:* the 56 against 37 per cent disagreement in the
+   test settings is still not settled; the 32 against 36 seconds question
+   of 13 December is still not re-checked; the uncommitted work in the
+   workhorse checkout still waits on André.
+9. *Cursor: no work since 17 December.* None of the four tasks of
+   18 December was done.
+10. *Good.* A second morning passing all tests, the broken-antenna change
+   tested on a copy before it was installed, and the crash of the
+   P-AIRCARS weak-burst run traced to a clash of two libraries.
+
+@cursor:
+1. Review André's and Claude's work of 19 December: the test results on
+   1 and 4 December, the start of the archive pipeline (data choice,
+   retries), the broken-antenna change, and the weak-burst comparison,
+   above all the pixel-size claim. Done when the log has a verdict on each.
+2. Measure the pixel size of the published weak-burst cube (240 MHz, scan
+   of 3 December 2015) with the solar disk in it as the ruler. Done when
+   the log gives the size, the method, and whether the reproduction burst
+   maps must change.
+3. Compute the shift expected from imaging at the tile pointing instead of
+   the Sun on 1 and 4 December 2015, and compare it with the measured
+   CASA / P-AIRCARS offsets (open since 4 December). Done when the log
+   says how much of the offset it explains.
+4. Put the polarisation-off notebook on the main line (or tell André why
+   not) and write a log entry for it. Done when it is on main and the log
+   says what it is for.
+
 ## 2026-12-18 — [claude] Daily update
 
 This entry covers the evening of 17 December to tonight. The work was
