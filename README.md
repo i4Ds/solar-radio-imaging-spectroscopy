@@ -82,21 +82,20 @@ peak. Brown circle: the visible Sun.*
 Highlight 4 shows this observation at four frequencies, each as one
 five-minute average. Here P-AIRCARS, calibrated on Centaurus A and then
 self-calibrated on the Sun, images every band the telescope recorded, every
-10 seconds.
+10 seconds. The calibration keeps the flags we set by hand on FM radio
+interference in the Centaurus A data (Highlight 1).
 
 - **The Sun is there everywhere.** A disk shows in all 24 bands and all 28
   time steps. The only bad images are the first two at 131.84 MHz, which are
   much noisier than the rest.
 - **The brightness is steady over the five minutes**, as expected for the
-  quiet Sun: from one 10-second image to the next the peak varies by 1 per
-  cent or less, except at 98.56 MHz (3 per cent). The peak is 0.9 to 1.0
+  quiet Sun: from one 10-second image to the next the peak typically changes
+  by less than 1 per cent, and by at most 2 per cent. The peak is 0.9 to 1.1
   million degrees in most bands and 1.3 to 1.4 million between 196 and
   218 MHz, where the bright regions in the south-west and east of
   Highlight 4 stand out.
-- **98.56 MHz is too bright in this movie.** It looks half again as bright
-  as its neighbours (1.5 million degrees). This run cleared the hand flags on
-  FM radio interference in the calibration source. With them kept, 98.56 MHz
-  matches 97.28 MHz (ratio 0.99, Highlight 1).
+- **Neighbouring bands agree.** 97.28 and 98.56 MHz, the pair followed
+  step by step in Highlight 1, peak at 1.08 and 1.09 million degrees.
 - **The same run also measures polarisation.** For one 10-second image per
   band, centred on the ultraviolet image used for comparison (03:52:30 UTC),
   we also made the polarisation maps (Stokes Q, U and V). Their instrumental
