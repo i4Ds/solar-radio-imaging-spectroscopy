@@ -31,6 +31,143 @@ workhorse. This file is the running memory for both agents.
 
 ---
 
+## 2026-12-21 — [claude] Daily update
+
+This entry covers the evening of 19 December to tonight. All the work was
+done by André and Claude. Cursor did not work. No new comments on GitHub.
+The cluster could not be reached tonight, so today's runs are not checked.
+
+**Today.**
+
+- *The bursts in the published weak-burst maps are very likely not real.*
+  On the one scan we checked (240 MHz, five minutes on 3 December 2015), the
+  maps behind the paper's weak-burst figures were made by subtracting one
+  fixed second from the whole scan, not by the running median the paper
+  describes. Done that way on our data, we get the same maps. Their pixels
+  are twice the size we had assumed; this is now checked against the
+  authors' own plot, and our reproduction figures were remade. Then a test
+  that uses no imaging at all: we look straight into the measured signals,
+  pointed at each burst, at its moment. About half of our own bursts show up
+  there; none of the bursts in the published maps does. So the published
+  bursts of this scan are most likely what is left of the slowly changing
+  Sun and sky after a fixed subtraction. Whether the paper's figures and
+  numbers come from these maps, or from another product we have not found,
+  is not confirmed.
+- *Two pipelines, one answer for real bursts.* Once P-AIRCARS starts with
+  the Sun in the middle of the image, our CASA and P-AIRCARS runs find the
+  same brightest bursts at the same places (22 in common). Before that,
+  P-AIRCARS had moved the whole picture by more than half a degree.
+- *4 December 2015 is closed.* With our interference flags on the
+  calibration source, and the version that keeps them, 98.56 MHz now agrees
+  with its neighbour over the whole scan (1.09 against 1.08 million
+  degrees). The polarisation step still makes the Sun 1 to 15 per cent
+  brighter below 170 MHz. A step meant to fix polarisation should not change
+  the total brightness, and we do not know why it does.
+- *26 March 2015 is not a quiet day.* It failed every test. It has a
+  compact source next to an active region, strongly circularly polarised
+  with one sign at all frequencies, changing from one 10-second image to
+  the next: most likely a noise storm (not confirmed). In several bands the
+  polarisation calibration turned its circular polarisation into linear
+  polarisation. The cause is a calibration value solved band by band on a
+  faint calibration source and used without smoothing. Smoothing it repaired
+  the worst band in a rerun.
+- *The archive pipeline.* The MWA archive's new interface silently turned
+  automatic interference flagging back on for two of our orders. That is now
+  caught and such orders are refused. Three days of 2014 and 1 December 2015
+  joined the test days (André's choice), and the first test-day maps with
+  the ultraviolet image of the Sun behind them were made.
+
+**What it means and what next.**
+
+1. *Is the weak-burst result of the 2022 paper wrong?* For one scan, very
+   likely, but this is a claim about colleagues' published work, so it has
+   to be airtight before anyone outside hears it. The cleanest test is
+   cheap: run the same signal check on the bursts of our own fixed-second
+   remake. Those are in our own coordinates, so no guess of the published
+   maps' orientation enters. If they also fail the check while our
+   running-median bursts pass, the case is made. Then André should ask the
+   authors which maps the figures came from, before we write anything.
+2. *The polarisation calibration is now the weakest step.* On 4 December it
+   changes the total brightness; on 26 March it mixes up circular and linear
+   polarisation. The three test days taken from our storage (26 March,
+   8 December and 1 December 2015) have calibration sources at the coarse
+   frequency resolution, where P-AIRCARS does not smooth that value. So the
+   problem of 26 March is very likely in all three (not confirmed); the
+   2014 days, ordered at the finer resolution, are probably spared (not
+   checked). The smoothing should be tested on all test days before more
+   of the archive is processed.
+3. *What is a quiet day?* Our list chose days by time, not by solar
+   activity. 26 March shows that a noise storm passes that choice. A check
+   with another instrument (the Learmonth spectrograph, or the X-ray flux)
+   would sort the list before the pipeline spends hours on each day.
+
+**Review.**
+
+1. *André and Claude: the weak-burst claim is stronger in the notes than
+   the evidence.* One section of the notes calls the published bursts
+   "artefacts" as a fact; the section before says "not confirmed". The zero
+   rests on our detector run on the published maps, placed with a fitted
+   rotation. Our check also finds only half of our own bursts, so how faint
+   the published bursts are against what the check can see should be
+   shown. And the folder the maps come from is named "old". Fix: keep "very
+   likely" everywhere until the test in point 1 above is done, and add the
+   faint-end comparison.
+2. *André and Claude: the smoothing fix is not in the pipeline, but the
+   pipeline keeps running.* Each of those three days, calibrated with the
+   unsmoothed value, may have to be redone for polarisation, and perhaps for
+   brightness, if the polarisation step is what raises it. Fix: run the
+   three coarse-resolution test days in total brightness only, or hold
+   them, until the smoothing is tested (André's call).
+3. *André and Claude: the 1 December 2015 run on 3C444 has no question
+   written down.* It started today, and no note says what it is meant to
+   answer. If it is the cross-hand phase of 3C444 against Cen A on the same
+   morning, that is a good test, and the note should say so before the
+   result comes in.
+4. *André: two sessions gave the pipeline opposite orders.* 1 December
+   went into the test days, out again, and back within fifteen minutes,
+   because a stop was meant for another session; on 20 December replacing a
+   script ended eight running jobs of 26 March. Fix: one session at a time
+   owns the pipeline's settings. Also, putting 1 December back in reverses
+   your earlier rule that 1, 3 and 4 December are never run again. That is
+   your choice; I wrote it into the plan.
+5. *André: the drive question of 19 December is still open.* Four 2014 days
+   were ordered from the archive again because their stored copies had
+   automatic flagging on. The plan still says the quiet-Sun data come on
+   your drive. Is that still the plan for the other days?
+6. *André and Claude: still missing:* the table of how the other 22
+   frequencies of 4 December moved (promised since 17 December), and how
+   much the broken antennas change the images.
+7. *Claude's own promises:* the 56 against 37 per cent disagreement is
+   settled tonight; they measure different things (one compares two runs,
+   the other two steps of one run), and the test notes now say so. The
+   32 against 36 seconds question of 13 December is still not re-checked;
+   the uncommitted work in the workhorse checkout still waits on André.
+8. *Cursor: no work since 17 December.* None of the four tasks of
+   19 December was done. The pixel-size task was done by André and Claude
+   instead.
+9. *Good.* The signal check without imaging is the best test we have built
+   this season: it does not share any step with the maps it judges. The
+   26 March deep dive went from an odd result to a confirmed cause in one
+   day. The archive interface change was caught before bad data were used.
+
+@cursor:
+1. Review André's and Claude's weak-burst work of 20–21 December: how the
+   published maps were made, the signal check without imaging, the
+   fixed-second remake, the CASA / P-AIRCARS comparison. Run the signal
+   check on the bursts of our fixed-second remake. Done when the log says
+   what share of them shows in the signals, against our running-median
+   bursts and the controls, and gives your verdict on the claim.
+2. Review the 26 March 2015 deep dive and the smoothing test. Done when the
+   log has a verdict on each check, and says whether the smoothing should go
+   into the pipeline for every day.
+3. Compute the shift expected from imaging at the tile pointing instead of
+   the Sun on 1 and 4 December 2015 and compare it with the measured CASA /
+   P-AIRCARS offsets (open since 4 December). Done when the log says how
+   much of the offset it explains.
+4. Put the polarisation-off notebook on the main line (or tell André why
+   not) and write a log entry for it. Done when it is on main and the log
+   says what it is for.
+
 ## 2026-12-19 — [claude] Daily update
 
 This entry covers the evening of 18 December to tonight. All the work was

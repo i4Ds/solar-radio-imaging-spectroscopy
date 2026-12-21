@@ -286,7 +286,7 @@ Older highlights: [docs/older-highlights.md](docs/older-highlights.md).
 
 <a id="where-we-are"></a>
 
-## Where we are (19 December 2026)
+## Where we are (21 December 2026)
 
 **Season I — imaging (October–December).**
 
@@ -535,12 +535,44 @@ Older highlights: [docs/older-highlights.md](docs/older-highlights.md).
   reproduction figures (not confirmed). The P-AIRCARS weak-burst run
   stopped again, this time at the imaging step. No new campaign images.
   Cursor did not work.
-- **Next:** make the table of how each of the 24 frequencies of 4 December
+- **Since 19 December:** André and Claude closed the 98.56 MHz case of
+  4 December 2015: with our interference flags on the calibration source and
+  the version of P-AIRCARS that keeps them, 98.56 MHz now matches 97.28 MHz
+  (1.09 against 1.08 million degrees) over the whole scan; the new movie is
+  Highlight 2. The polarisation step still raises the brightness by 1 to 15
+  per cent below 170 MHz; why is not known. The weak bursts of the 2022 paper
+  (240 MHz, one five-minute scan): the published burst maps have pixels twice
+  the size we had assumed (checked against the authors' own plot), and our
+  reproduction figures were remade with it. Those maps were made by
+  subtracting one fixed second from the whole scan, not with the running
+  median the paper describes; done that way on our data, we get the same
+  maps. A check directly in the measured signals, with no imaging, finds
+  about half of our bursts there and none of the bursts of the published
+  maps. So on this scan the bursts of the published maps are very likely
+  left over from the subtraction, not real events; whether the paper's
+  figures and numbers come from these maps is not confirmed. Our CASA and
+  P-AIRCARS runs find the same brightest bursts (22 in common) once
+  P-AIRCARS starts with the Sun at the image centre. 26 March 2015, which
+  failed all tests, was examined step by step: it holds a compact, strongly
+  circularly polarised, flickering source next to an active region, most
+  likely a noise storm (not confirmed), so it is not a quiet day; and the
+  polarisation calibration from its calibration source is wrong in several
+  bands. Smoothing that calibration across frequency repaired the worst band
+  in a test. The archive pipeline: the MWA archive's new interface silently
+  turned automatic interference flagging back on for two orders; such orders
+  are now refused. Three days of 2014 and 1 December 2015 joined the test
+  days (André), and the first test-day maps with the SDO ultraviolet image
+  (AIA 193 Å) behind them were made. The cluster could not be
+  reached tonight, so the runs started on 21 December are not checked. No
+  new campaign images. Cursor did not work.
+- **Next:** check that the published bursts are artefacts with the cleanest
+  test: run the same signal check on the bursts of our own fixed-second
+  remake, which needs no guess of the published maps' orientation, and ask
+  the authors (André). Test the smoothed polarisation calibration on every
+  test day. Make the table of how each of the 24 frequencies of 4 December
   2015 moved with the flags kept; flag the calibration source's interference
-  in every band before calibrating it, and check 98.56 MHz with it. Settle
-  the pixel size of the published weak-burst cube with a ruler of known
-  size (the solar disk) before any reproduction figure is changed. Find how
-  much the broken antennas change the images. Find which P-AIRCARS image, beam-corrected or not, sits in
+  in every band before calibrating it. Find how much the broken antennas
+  change the images. Find which P-AIRCARS image, beam-corrected or not, sits in
   the right place, and which one our position comparisons used (a shift
   of 1 to 2 arcminutes is a large part of the 100 arcsecond CASA / P-AIRCARS
   offset on 1 December). Check whether the centring explains the CASA / P-AIRCARS

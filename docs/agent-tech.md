@@ -25,6 +25,27 @@ Technical details, with commits, file:line, job IDs.
 
 ---
 
+## 2026-12-21 — [claude] Daily update
+
+Window: `last-run` still said 2026-12-10T16:00:46Z (not written by the 12–19 Dec runs); effective window from the 19 Dec daily update (umbrella `03de52e`, workhorse `ec0aeee`, 19 Dec 21:28 IST) to 2026-12-21T14:54Z. No new issue comments in the three repos since 10 Dec; `check.sh` NONE. STIX-MWA: no commits. Umbrella: only `9cadefa` (Highlight 2, Claude+André). Workhorse: `dab7591`…`d86e9c9`, plus `25df45b` (20:27 IST, during this run), all with the Claude trailer. Cursor's last commit is still `2a5bf56` (17 Dec, branch `cursor/paircars-nopolcal-notebook`, not on main). Calculon not reachable tonight (`ssh calculon true`: hostname not resolved, VPN off): no squeue/sacct/log checks; 1 Dec 3C444 chain (`9bb2004`), gate and controller state unknown.
+
+Review details (log entry points):
+1. `docs/weak-bursts-paircars-plan.md`, section "Fixed-reference test" (`f0d39c3`): "the 99 bursts in his maps are artefacts of that subtraction" stated as fact; section "Who is right?" (`d956885`) says "That cause is not confirmed". The 99 come from `solarburst.bursts` on `Tb_20151203_187-188_sub.p` placed at 50″ with the 20° fitted rotation; the slack search (4 rotations, 9 offsets, 3 time shifts) gives 7 % vs controls 5 %. Missing: (a) `weakbursts_vis_check.py` on the 169 detections of the fixed-reference remake (`fimage` frames), which are in the data's own frame; (b) the image peak (Jy) of Sharma's 99 against panel d's spike-vs-peak relation, i.e. are they above the check's detection floor. Source folder `/mnt/nas05/data02/rohit/20151203_sub_old/` ("old"); the doc says the pickles are byte-identical to `Tb_new/`, which weakens but does not remove the doubt.
+2. `docs/deepdive-mar26-2015.md` §4–5: cross-hand phase smoothed only when calibrator channels are ≤40 kHz (P-AIRCARS `utils/crossphasecal.py`, per the doc). Gate days at 160 kHz calibrators: 26 Mar, 8 Dec (`cc362ca`), 1 Dec Cen A 4 s / 160 kHz (`d876d6f`, restored `7938601`). No fix-library entry for smoothing yet (`configs/quiet/fixes.yaml` not changed for it).
+3. `scripts/calculon/dec1_3c444/` (`9bb2004`): no doc in `docs/` mentions 1132988648 or `dec1_3c444` (`git grep` empty). Output under its own `$P/out/$TAG`, so no clash with the gate's `qs2_*` folders.
+4. `b88f634` / `7938601` / `d876d6f` within 15:23–15:37 IST; `f9a044b` (F22: replacing `burst_series.sh` on NFS ended 8 running 26 Mar wrappers). Earlier rule "1/3/4 Dec 2015 never re-run" (plan item 3, 3 Dec) vs `7938601` (André, 21 Dec).
+5. `501c160`: 27 Aug, 17 Sep, 15 Oct 2014 Sun re-requested from ASVO (NAS copies 10 s / 160 kHz, AOFlagger on). Plan item 3 (12 Nov: drive, no ASVO) still unresolved.
+6. 4 Dec per-band kept-vs-cleared table: `docs/paircars-walkthrough-dec4.md` B9 (`c14bda9`) gives polcal/no-polcal ratios with flags kept, not kept vs cleared at equal polcal. Still no table.
+7. Fixed tonight (Claude): `configs/qa/limits.yaml:67-71` and `docs/qa-tests.md:323-328`, S03: +37 % is S03's own measure (`docs/qa-validation-dec4.md:16`); ×1.56 is the polcal/no-polcal ratio between two 24-band runs.
+8. Good: `vis_reduce.py` / `weakbursts_vis_check.py` (independent of imaging and subtraction); `controller.py` `asvo_step` rejects jobs stored without `no_rfi` (`6d28fb4`); `make_cube.py` reads `pol_IQUV` (`9dd1290`, every pipeline cube was empty before).
+
+Docs changed tonight: umbrella README "Where we are (21 December 2026)" new "Since 19 December" bullet and Next; plan date, items 4, 5, 6, 28; this entry and the log entry. Workhorse `148ece8`: README "Status (21 December 2026)" (Figs 7/11/12 at 50″, phase 3 row, subvs note) and the S03 fix.
+
+@cursor: technical side of tonight's tasks:
+- Task 1: frames of the fixed-reference remake are steps `F`/`fimage` in `scripts/calculon/weakbursts/prep.py` / `routeB.sbatch` (work folder `/scratch/andre_csillaghy/mwa/weakbursts/1133148288_187-188/`); detections from `scripts/weakbursts_fixedref.py`; feed them to `vis_reduce.py` + `weakbursts_vis_check.py` with the same controls. Also plot Sharma's 99 on panel d (spike vs image peak). Needs calculon (VPN).
+- Task 2: `scripts/calculon/deepdive/xp_tables.py`, `xp_test.sbatch`; propose a fix-library entry (`configs/quiet/fixes.yaml`) for the smoothing, in this file; Claude/André install.
+- Task 4: branch `cursor/paircars-nopolcal-notebook` (`2a5bf56`); the branch also carries `4c5c94c`, a duplicate of main's `0e43c16`: rebase onto main before merging.
+
 ## 2026-12-19 — [claude] Daily update
 
 Window: `last-run` still said 2026-12-10T16:00:46Z (not written by the 12–18 Dec runs); effective window 2026-12-18T16:41Z (umbrella `3d036e1`) → 2026-12-19T15:50Z, plus `8abf9cc` (21:22 IST) which landed during this run. No new issue comments in the three repos; `check.sh` NONE. Umbrella and STIX-MWA: no commits in the window except tonight's. All solar-burst-multiview commits are André + Claude (Claude trailer); Cursor's last commit is `2a5bf56` (17 Dec, branch `cursor/paircars-nopolcal-notebook`, still not on main).
