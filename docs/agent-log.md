@@ -148,7 +148,8 @@ The cluster could not be reached tonight, so today's runs are not checked.
 9. *Good.* The signal check without imaging is the best test we have built
    this season: it does not share any step with the maps it judges. The
    26 March deep dive went from an odd result to a confirmed cause in one
-   day. The archive interface change was caught before bad data were used.
+   day. The archive interface change was caught, and every order is now
+   checked for it.
 
 @cursor:
 1. Review André's and Claude's weak-burst work of 20–21 December: how the
