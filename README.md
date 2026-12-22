@@ -100,7 +100,7 @@ interference in the Centaurus A data (Highlight 1).
   band, centred on the ultraviolet image used for comparison (03:52:30 UTC),
   we also made the polarisation maps (Stokes Q, U and V). Their instrumental
   leakage is at most about 3 per cent of the total brightness, except at 79
-  and 98 MHz. A small patch of circular polarisation (1 to 2 per cent) sits at
+  and 98 MHz. A small patch of circular polarisation (1 to 2 per cent) lies at
   the same place in most bands from 120 to 240 MHz. It is at the level of the
   leakage, so whether it comes from the Sun is not confirmed.
 
@@ -191,7 +191,7 @@ sky.
 - **Brightness agrees to within about 40 per cent.** CASA is higher at 108
   and 162 MHz (1.26 against 0.91 million degrees at 162 MHz), P-AIRCARS at
   217 MHz; at 240 MHz the two agree (0.94 and 0.99).
-- **The position does not agree yet.** The CASA maps sit 200 to 280
+- **The position does not agree yet.** The CASA maps lie 200 to 280
   arcseconds (about two resolution elements) south-east of the P-AIRCARS
   maps. Using the proper model of Centaurus A (two radio lobes, not a single
   point) removed about a quarter of the offset on 4 December (it was 280 to
@@ -264,13 +264,13 @@ the 20 events) and 4-second images, so the events can be compared.
 
 What the 20 images show:
 
-- **Most bursts are one compact source.** The bursts sit all over the disk,
+- **Most bursts are one compact source.** The bursts lie all over the disk,
   from the centre to the edge. The strongest stand more than 1000 times above
   the noise (16 September 2022: 2664).
 - **Some do not.** 10 August 2024 and the third burst of 11 November 2025 show
   a second, weaker source. The type IV burst during the X1.4 flare of 30 March
   2026 breaks up into several patches, and it is also the weakest image (53).
-- **One burst sits above the edge of the Sun.** On 12 December 2025, at 213.7
+- **One burst lies above the edge of the Sun.** On 12 December 2025, at 213.7
   MHz, the source is outside the west limb, 1.27 solar radii from the centre.
   For this event we made 2-second images over the whole observation at all
   eleven archived frequencies.
@@ -299,7 +299,7 @@ Older highlights: [docs/older-highlights.md](docs/older-highlights.md).
   148.5 MHz, made from the raw data (1.1 TB) with the solar pipeline P-AIRCARS
   on our cluster. The burst is a series of brightenings: 13 of them stand far
   above the noise, and all come from the same place within 10 arcseconds. A
-  brightening just before the burst sits about 120 arcseconds further north.
+  brightening just before the burst lies about 120 arcseconds further north.
 - **In progress:** the brightness scale. Our pipeline
   reproduces the MWA team's published quiet Sun of 3 December 2015 (0.58
   against 0.63 million degrees). Our 2022 quiet Sun is fainter (about 0.35):
@@ -329,7 +329,7 @@ Older highlights: [docs/older-highlights.md](docs/older-highlights.md).
   was saturated). Ten of the eleven newest events that are open to us
   (observed with the full 256-tile array) were imaged on 21–22 October; the
   last one was still being processed on 22 October (not checked since: the
-  cluster was not reachable on 23 October). Three of them sit at a slightly
+  cluster was not reachable on 23 October). Three of them lie at a slightly
   higher frequency because the observation lacks 162.6 MHz, and in three the
   MWA shows no clear burst at that frequency. None of these images has a
   written verdict yet. Five more events are under embargo until 2027–2028.
@@ -364,7 +364,7 @@ Older highlights: [docs/older-highlights.md](docs/older-highlights.md).
   So P-AIRCARS was dropped for this remake (André's decision); instead the
   team's own calibration tables were applied to the uncalibrated archive
   data. From those data all 570 half-second images per band were made
-  (19 November). The bright regions sit in the same places as in the
+  (19 November). The bright regions lie in the same places as in the
   published Figure 4, and the average brightness comes out 6–8 per cent
   above the published images at 108 and 162 MHz and about a fifth above at
   217 and 240 MHz. Our images are again sharper than the published ones at
@@ -461,7 +461,7 @@ Older highlights: [docs/older-highlights.md](docs/older-highlights.md).
   data, matches the source's sky model within 3 to 8 per cent: the
   brightness scale is right at that step, so the errors found so far enter
   later. Two findings bear on where the Sun is in our maps: P-AIRCARS's
-  beam-corrected images sit one pixel (65 arcseconds) higher than its
+  beam-corrected images lie one pixel (65 arcseconds) higher than its
   uncorrected images although both files give the same coordinates, and
   which of the two is placed correctly is not known; and the recorded data
   were centred 34 arcminutes from the Sun, for a reason not known. Finally,
@@ -500,7 +500,7 @@ Older highlights: [docs/older-highlights.md](docs/older-highlights.md).
   partly removed from the Sun's data (between 14 and 87 per cent of their
   data, a first measure still to be checked), so broken antennas very
   likely go into our Sun images; and the beam-corrected
-  images sit 1 to 2 pixels (about 1 to 2 arcminutes) away from the
+  images lie 1 to 2 pixels (about 1 to 2 arcminutes) away from the
   uncorrected ones, with the same coordinates in both files. The broken
   antennas stay in because P-AIRCARS removes an antenna only from the
   baselines where it is listed first (confirmed on 18 December); a
@@ -572,13 +572,13 @@ Older highlights: [docs/older-highlights.md](docs/older-highlights.md).
   test day. Make the table of how each of the 24 frequencies of 4 December
   2015 moved with the flags kept; flag the calibration source's interference
   in every band before calibrating it. Find how much the broken antennas
-  change the images. Find which P-AIRCARS image, beam-corrected or not, sits in
+  change the images. Find which P-AIRCARS image, beam-corrected or not, lies in
   the right place, and which one our position comparisons used (a shift
   of 1 to 2 arcminutes is a large part of the 100 arcsecond CASA / P-AIRCARS
   offset on 1 December). Check whether the centring explains the CASA / P-AIRCARS
   position offset on 1 and 4 December 2015 (a calculation, no new
   images). Find why the P-AIRCARS weak-burst run makes no image. Then review the twenty campaign images, write down where each
-  burst sits and whether it is real; settle the possible saturation; then
+  burst lies and whether it is real; settle the possible saturation; then
   the catalogue comparison with X-rays (STIX, GOES). The position offset
   matters here: 100 to 280 arcseconds can be enough to change which active
   region a burst is matched to.

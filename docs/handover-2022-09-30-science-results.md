@@ -16,7 +16,7 @@ and plots are in i4Ds/STIX-MWA (PR #4).
    a persistent source at 144 MHz (03:57) and a strong type III group at
    04:25–04:29, at the time of a C5.3 flare in AR 13110 (HEK 04:26–04:30).
 3. **The 04:28 type III** was imaged in 24 channels (129–239 MHz) and as ten
-   4 s frames at 148.5 MHz. It sits ≈ 90–125″ SW of AR 13110, at the edge of the
+   4 s frames at 148.5 MHz. It lies ≈ 90–125″ SW of AR 13110, at the edge of the
    coronal hole, on open PFSS field lines leaving the west edge of the AR.
 4. **Height ≈ 1.2 R☉** (≈ 140,000 km above the photosphere), from two
    independent estimates that agree: plasma frequency + density model, and the

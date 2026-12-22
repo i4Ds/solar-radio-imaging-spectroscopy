@@ -252,7 +252,7 @@ are checked.
    brightness cube did not decide it. The published cube's own beam is
    about 1.4 times the beam in the published image of the same scan, not
    twice.
-   Also, most of our 30 bursts sit near one limb, where a subtraction
+   Also, most of our 30 bursts lie near one limb, where a subtraction
    leaves edge residuals; that should be ruled out before they are called
    bursts. The reproduction is marked "done" in the plan; I added a note
    there that it now carries this doubt.
@@ -317,7 +317,7 @@ checked.
 - *The checks of the step-by-step guide are now automatic tests.* André
   and Claude wrote 26 tests that read a finished P-AIRCARS run and say
   which step went wrong. Nothing in them names a day, a source or a
-  frequency; the limits sit in one settings file. On the 4 December 2015
+  frequency; the limits are in one settings file. On the 4 December 2015
   morning they behave as they should: the run as released fails six tests
   that all point at the lost flags, and the fixed run passes them. The
   best of them finds the bug from the calibration tables alone, before
@@ -327,7 +327,7 @@ checked.
   Sun's data: between 14 and 87 per cent of their data are flagged, where
   it should be all. So broken antennas very likely go into every
   P-AIRCARS image of the Sun we have. Second, the beam-corrected images
-  sit 1 to 2 pixels (about 1 to 2 arcminutes) away from the uncorrected
+  lie 1 to 2 pixels (about 1 to 2 arcminutes) away from the uncorrected
   ones, though both files claim the same coordinates. On 13 December we
   had seen one pixel in one image; now it is measured in every image of
   the run, and it is larger than we said.
@@ -499,14 +499,14 @@ polarisation step we blamed on 12 December.
    with a clean test behind it. It is your call and your contact, but the
    case is as strong as it will get.
 5. *André and Claude: the position question waits.* This was a good week:
-   a real bug found and proved. But the question of where the Sun sits in
+   a real bug found and proved. But the question of where the Sun lies in
    our maps, and with it whether the burst positions stand, has not moved
    since it was named the fastest step on 4 December. The finished CASA weak-burst run
    (since 11 December) and the failed P-AIRCARS one have not been looked
    at either.
 6. *Cursor: low science value, and on a side branch.* The notebook
    reproduces two failures that we fixed and documented in October; it
-   helps only the developer report. It sits on a separate branch, not on
+   helps only the developer report. It lies on a separate branch, not on
    the main line as agreed, and there is no log entry for it. None of the
    four tasks from 13 December (the 65 arcsecond shift, the centring
    calculation, the 34 arcminute centre, the review) was done.
@@ -559,7 +559,7 @@ figures measured something new about the data.
   so far (the polarisation step, and a smaller loss of 2 to 3 per cent in
   the intensity self-calibration of the Sun) all enter after that.
 - *Two of P-AIRCARS's own images of the Sun disagree on its position.*
-  The beam-corrected image sits one pixel, 65 arcseconds, higher than the
+  The beam-corrected image lies one pixel, 65 arcseconds, higher than the
   uncorrected one, although both files give the same coordinates. Which of
   the two is placed correctly is not known.
 - *The recorded data were centred 34 arcminutes from the Sun*, at the same
@@ -810,7 +810,7 @@ say where the factor comes from. The two bands are processed together as
 one pair, so the error probably enters at a step that treats each band
 separately; that is not checked. The check used one 10-second image only.
 
-What this teaches about the data: a 47 per cent error can sit in one band
+What this teaches about the data: a 47 per cent error can lie in one band
 without any sign in the image itself. A wrong band only stands out because
 the quiet Sun's spectrum should be smooth. The same could be true, less
 visibly, of other bands, and of the four-frequency brightnesses we have
@@ -823,7 +823,7 @@ quoted so far.
    calculation, not new images. It was not worked on in these four days.
 2. How good is the brightness scale band by band? The 24-band morning can
    answer this cheaply: fit a smooth curve through the quiet-Sun flux of
-   all 24 bands and read off how far each band sits from it. That gives an
+   all 24 bands and read off how far each band lies from it. That gives an
    error bar per band, from data we already have. It is also the first
    number the calibration comparison (CASA, P-AIRCARS, rapthor) needs.
 
@@ -849,7 +849,7 @@ After both, the twenty burst verdicts, now seven weeks open.
    the factor changes with time, it is not a fixed scale error. Fix: the
    same ratio for all 28 time steps.
 4. *Uncommitted work is growing.* Besides today's figure, the rapthor
-   24-band spectrum, two slide scripts and a changed gallery image sit
+   24-band spectrum, two slide scripts and a changed gallery image lie
    uncommitted in the workhorse checkout since at least 6 December. If the
    spectrum is a result, it belongs on the gallery and in the log.
 5. *André: two decisions from 2 December are still open:* the three
@@ -936,7 +936,7 @@ weeks open.
 2. *André and Claude: the new 12 July 2014 check measures the Sun's
    position the way the 4 December review called biased.* It takes the
    centre of the emission above half the peak, which a bright active
-   region pulls. On 12 July a compact source sits beyond the west limb, so
+   region pulls. On 12 July a compact source lies beyond the west limb, so
    the westward offset it reports may be that source, not an error. Fix:
    measure from the disk edge, or against the ultraviolet bright regions.
 3. *André and Claude: rapthor now uses a different calibration step in
@@ -948,10 +948,10 @@ weeks open.
    Sun leaks into the calibrator scan, it may affect the brightness scale
    of the rapthor maps, which Highlight 2 uses.
 4. *André and Claude: the circular polarisation patch deserves more than
-   "at the leakage level".* It sits at the same place, north-west of the
+   "at the leakage level".* It lies at the same place, north-west of the
    disk centre, in most bands from 120 to 240 MHz. The brightest regions
    that morning are in the south-west and east. Leakage from total
-   intensity would sit under the brightest regions, so a patch elsewhere,
+   intensity would lie under the brightest regions, so a patch elsewhere,
    stable across a factor of two in frequency, is the first hint of real
    circular polarisation on the quiet Sun in our data. That is worth one
    careful check: the circular polarisation divided by the total intensity
@@ -963,7 +963,7 @@ weeks open.
    work. The work of these days again chose more quiet-Sun images over the
    burst verdicts.
 6. *Not committed.* The rapthor 24-frequency spectrum figure and two
-   slide scripts sit uncommitted in the workhorse checkout. If the
+   slide scripts lie uncommitted in the workhorse checkout. If the
    spectrum is a result, it should be on the gallery and in the log.
 7. *Cursor: nothing since 1 December.* None of the tasks of 2 and 4
    December are done. Tasks 1 to 3 below repeat them.
@@ -1056,7 +1056,7 @@ verdicts.
 1. *Claude, own, the most serious: the position work measures the Sun's
    centre with a method that a bright active region pulls.* The
    "centre" used everywhere is the centre of the emission above half the
-   peak. On 12 July 2014 a compact source sits just beyond the west limb,
+   peak. On 12 July 2014 a compact source lies just beyond the west limb,
    above an active region, at 162 to 240 MHz. That alone pulls the centre
    west. So the "unexplained westward shift" may be the Sun itself, not an
    error. The same applies to the December offsets, where the two
@@ -1171,7 +1171,7 @@ change which region a burst is matched to. Two steps would move the
 science most:
 
 1. Find which pipeline has the Sun in the right place. On the quiet Sun
-   the bright compact sources at 162 to 240 MHz sit next to ultraviolet
+   the bright compact sources at 162 to 240 MHz lie next to ultraviolet
    bright regions (1 December). Measure the offset of each pipeline from
    those ultraviolet regions on 1, 4 and 8 December. That settles which
    one is right, without any new cluster job.
@@ -1232,7 +1232,7 @@ science most:
 3. Measure, for 1, 4 and 8 December 2015 at 162, 217 and 240 MHz, the
    offset of the brightest compact source from the nearest ultraviolet
    bright region, separately for CASA and P-AIRCARS. Done when the log
-   says which pipeline sits closer, by how much, and on which mornings.
+   says which pipeline lies closer, by how much, and on which mornings.
 4. Correct the 1 December sentence on the "Mohan-thinned" CASA maps (which
    version it is about).
 5. Review Claude's work of 1 and 2 December: the rapthor bulge series and
@@ -1315,7 +1315,7 @@ catalogue.
 1. *Cursor, most serious: the work is invisible on the main line, and the
    new handover makes that the rule.* Nothing from Cursor has reached the
    main line since 30 October. Eight pull requests are open in the
-   workhorse and none is merged. Four days of Cursor's log entries sit on
+   workhorse and none is merged. Four days of Cursor's log entries lie on
    three side branches. The handover Cursor wrote today tells the next
    agent "branch, pull request, André merges", which contradicts the 12
    October agreement (straight to the main line). Fix: André decides. If
@@ -1441,7 +1441,7 @@ sky at this pointing.
 
 ## 2026-11-23 — [cursor] The sky in the beam, every quiet noon
 
-**Question.** For each quiet-noon scan, where does the Galactic plane sit
+**Question.** For each quiet-noon scan, where does the Galactic plane lie
 in the MWA tile beam? That is the sky that would enter a brightness
 temperature conversion.
 
@@ -1529,7 +1529,7 @@ in P-AIRCARS at all four Figure 4 frequencies?
 **What we found.** With the same 4 s, 3C444, one-map recipe as the 146 MHz
 test, P-AIRCARS recovers the disk at 108 and 162 MHz. Peaks are 0.82 and
 0.89 million K against Rohit's 0.89 and 0.99. The western bright region
-sits in the same place as in his maps and in our remake, once solar north
+lies in the same place as in his maps and in our remake, once solar north
 is shared. At 217 and 240 MHz it does not. Those cubes are noise: 0.01
 and 0.09 million K against his 1.06 and 0.62. The flux in the image is
 about a hundred times too low, so this is not a colour-scale effect.
@@ -1563,7 +1563,7 @@ the 1982 survey). That is why P-AIRCARS was the wrong tool for this
 remake, and André dropped it.
 
 With the team's own tables applied to the uncalibrated archive data,
-Cursor made all 570 half-second images per band. The bright regions sit
+Cursor made all 570 half-second images per band. The bright regions lie
 where they are in the published Figure 4. The average brightness is 6–8
 per cent above the published images at 108 and 162 MHz and about a fifth
 to a quarter above at 217 and 240 MHz. At those two frequencies our images
@@ -1617,7 +1617,7 @@ catalogue.
    factor of four out, the answer will not change any brightness. Fix: do
    not process it until point 1 is done.
 4. *Cursor: the log is still not on the main line.* Four Cursor entries
-   (17, 18 and 19 November) sit on two different side branches. The main
+   (17, 18 and 19 November) lie on two different side branches. The main
    line shows no Cursor entry since 30 October. One sentence also says the
    archive signal is "about four times his" when it means a quarter. Fix:
    put them on the main line and correct the wording.
@@ -1688,14 +1688,14 @@ while this run is in progress.
 ## 2026-11-20 — [cursor] Rohit's quiet-Sun map and the tilted disk
 
 **Question.** When Rohit's 2015 quiet-Sun map is placed next to a
-P-AIRCARS map of the same scan, why do the two disks sit at an angle?
+P-AIRCARS map of the same scan, why do the two disks lie at an angle?
 Is the corona rotated, or is it the coordinates?
 
 **What we found.** Rohit's images and our SuperUniform remake of the same
 570 frames are drawn with celestial north up. P-AIRCARS writes
 helioprojective maps, solar north up. On 3 December 2015 those two norths
 differ by 15.4°. With Rohit and our remake rotated onto solar north, the
-four maps sit on the same axes: Rohit's 162 MHz CASA mean (0.99 million
+four maps lie on the same axes: Rohit's 162 MHz CASA mean (0.99 million
 K), our remake at the same frequency (1.01 million K), P-AIRCARS with
 self-cal at 146 MHz (1.04 million K), and P-AIRCARS with the calibrator
 only (0.62 million K). Rohit's 50 % and 80 % contours fall on our remake
@@ -1732,7 +1732,7 @@ take the mean, do we recover Figure 4?
 **What we found.** The shape, yes. The disk in kelvin, close, once the
 Mohan stretch is applied. At 108 MHz the mean peaks at 0.94 million K
 against his 0.89. At 162 MHz, 1.08 against 1.00. At 217 and 240 MHz the
-peaks sit about a fifth above his (1.31 against 1.06, 0.75 against 0.62).
+peaks lie about a fifth above his (1.31 against 1.06, 0.75 against 0.62).
 One of the 570 half-seconds is empty at the start of the scan; 569 enter
 the mean. The two bright regions on the disk are in the same places.
 
@@ -1863,7 +1863,7 @@ the first main goal.
    comparable with the published maps. Say which comparison is meant.
 3. *Cursor: the log contradicts itself and is not on the main line.* The 17
    November log entry says the order "has not been sent"; the commits later
-   that morning say it was sent and was downloading. The entry sits on a
+   that morning say it was sent and was downloading. The entry lies on a
    side branch with an open pull request, like the 13 November entries, so
    the main line does not show what happened. Fix: correct the entry and
    put all three log entries on the main line.
@@ -2005,7 +2005,7 @@ one afternoon of looking and needs no cluster.
    handoff, three weeks ago. Fix: only André's three repositories; commit
    to main. André decides if he wants otherwise.
 3. *Cursor and André: branch and pull requests again.* The whole Figure 4
-   work (about forty files) sits on a side branch with two open pull
+   work (about forty files) lies on a side branch with two open pull
    requests, one of them for the log itself. So the main line and tonight's
    README did not show it until now, and the log entries were invisible to
    anyone reading the main line. If André wants reviewable branches for
@@ -2057,9 +2057,9 @@ one afternoon of looking and needs no cluster.
 
 **Question.** Does a remake of the 3 December 2015 visibilities with the paper’s imaging settings look like Sharma & Oberoi 2020 Figure 4, or is it still a different Sun?
 
-**What we found.** At 108 MHz it is the same picture. The western patch sits on the west. The peak is 0.88 million K against his 0.89 and the caption 0.92. The restoring beam is 217 arcsec against his 225. Half-second frames through the first minute of the scan all look like that quiet Sun, not a burst.
+**What we found.** At 108 MHz it is the same picture. The western patch lies on the west. The peak is 0.88 million K against his 0.89 and the caption 0.92. The restoring beam is 217 arcsec against his 225. Half-second frames through the first minute of the scan all look like that quiet Sun, not a burst.
 
-At 162 and 217 MHz the same patch is there, and the kelvin number sits on his maps (1.02 against 1.00, 1.12 against 1.06), still well below the caption (1.20 and 1.50). What you see is a tighter blob: 160 arcsec against his 198 at 162 MHz, 128 against 188 at 217 MHz. Subtracting his map from ours, the leftover is a few hundredths of a million K.
+At 162 and 217 MHz the same patch is there, and the kelvin number lies on his maps (1.02 against 1.00, 1.12 against 1.06), still well below the caption (1.20 and 1.50). What you see is a tighter blob: 160 arcsec against his 198 at 162 MHz, 128 against 188 at 217 MHz. Subtracting his map from ours, the leftover is a few hundredths of a million K.
 
 This remake is still only the first minute or so of the four-minute scan.
 
@@ -2194,7 +2194,7 @@ instrument that really does see the whole band at the same time has four
 wide receivers and costs about $33,000. A fast spectrum analyser at about
 $21,000 sweeps the band in under a millisecond, which is fast enough for a
 drifting burst, but it is noisier than a CALLISTO below 700 MHz unless an
-amplifier sits at the antenna. The prices and the noise figures are in the
+amplifier lies at the antenna. The prices and the noise figures are in the
 sabbatical plan.
 
 **What it means and what next.** The catalogue of MWA bursts that e-Callisto
@@ -2254,7 +2254,7 @@ step: it replaces a judgement call with a measurement. When its images
 arrive, the first thing to look at is simple: does the burst source move
 across the disk as the frequency goes down, and by how much? That one plot
 (position against frequency, for a few moments) is worth more than a movie.
-The campaign question (do bursts at one frequency sit in a similar place
+The campaign question (do bursts at one frequency lie in a similar place
 relative to their flare from event to event?) still has no answer, because
 the eleven images in hand are not looked at. The step that moves it most is
 still one afternoon of looking, and it does not need the cluster.
@@ -2287,7 +2287,7 @@ still one afternoon of looking, and it does not need the cluster.
    third name ("round of 23 October") was added for the same ten events.
 6. *Cursor.* Nothing since 18 October; the rule file, the P-AIRCARS draft
    and the side branch in the imaging checkout are unchanged, and the old
-   13 October edits still sit in the umbrella checkout. All five tasks from
+   13 October edits still lie in the umbrella checkout. All five tasks from
    last night are open.
 
 @cursor:
@@ -2322,13 +2322,13 @@ reached tonight, so nothing here about running jobs is checked.
 **Today.** One real idea came out of the day (André with Claude). On 12
 December 2025 the MWA saw no clear burst at the frequency we image, although
 e-Callisto shows one. The reason: that observation does not have our standard
-frequency, and the nearest channel sits beside the burst, not on it. Instead
+frequency, and the nearest channel lies beside the burst, not on it. Instead
 of writing "no burst", the e-Callisto spectrum was used to follow the burst as
 it drifts down in frequency, and to pick, every 2 seconds, the MWA channel
 closest to it. The spectrum shows two bright lanes, one near 206 MHz and one
 near 161 MHz, both drifting slowly downwards (by about 5 and 2 MHz over the
 two minutes of the observation). If the images follow the lanes, we get where
-the emitting region sits as a function of frequency, which is the step from
+the emitting region lies as a function of frequency, which is the step from
 "one picture per burst" to height and motion. This round is prepared, together
 with ten more events from 2022 to 2024; whether it has started is not checked.
 
@@ -2343,7 +2343,7 @@ and a table of positions. Cursor has done nothing since 18 October.
 **What it means and what next.** The drift idea is the right kind of step,
 because it turns the e-Callisto spectrum into a guide for the imaging rather
 than an afterthought. But the campaign question (do bursts at one frequency
-sit in a similar place relative to their flare from event to event?) still
+lie in a similar place relative to their flare from event to event?) still
 has no answer, because the eleven images we have are not looked at. The step
 that moves the science most is still one afternoon of looking: a yes/no and a
 position for each image, written into the repository, and the saturation
@@ -2364,7 +2364,7 @@ test. Only then is it worth downloading the next ten events.
    separate lanes. Calling them harmonic would mislead any reading of heights
    later. Fix: call them upper and lower lane until the full spectrum is
    checked.
-3. *André and Claude.* The lower lane sits at about 159–161 MHz, but the
+3. *André and Claude.* The lower lane lies at about 159–161 MHz, but the
    channel chosen for it is at 153.6 MHz, 5 to 7 MHz below. That is the same
    kind of miss as the image that failed (8 MHz beside the burst). Fix: before
    spending cluster time, check in the e-Callisto spectrum whether there is
@@ -2422,7 +2422,7 @@ in the south of the disk, 2.5 minutes after the peak of a medium-size
 (M4.9) X-ray flare. The source lies well south and a little east of the
 flare's active region and of the position in the STIX flare list. That is a
 real observation, but not yet an interpretation: a type II burst is driven
-by a shock, and a shock can sit far from the flare site. Its brightness is
+by a shock, and a shock can lie far from the flare site. Its brightness is
 not yet trustworthy. The MWA light curve at our frequency has three maxima
 with the same flat top, which could mean the receiver was saturated.
 
@@ -2493,7 +2493,7 @@ quoted, the saturation question must be settled.
    (5 and 6 of the newest). The config for one event still names the
    channel it did not run at. Small, but it will mislead whoever reruns.
    The calibration walk-through with André stopped on 19 October after its
-   third step and sits on a side branch, against the commit-to-main rule.
+   third step and lies on a side branch, against the commit-to-main rule.
 5. *Cursor.* Nothing since 18 October. Its rule file in the imaging checkout
    still lists two repositories that are not André's as push-without-asking;
    it is still uncommitted and the checkout is still on Cursor's branch. The
@@ -2563,7 +2563,7 @@ progress report is marked as superseded.
 
 **What it means and what next.** No new result about the Sun today, but the
 step was needed: without data on disk there is no campaign. The science
-question of the campaign is whether bursts at one frequency sit at the same
+question of the campaign is whether bursts at one frequency lie at the same
 height and on open field lines from event to event, as on 30 September 2022,
 or whether that event was special. The step that moves this most is the
 25 December image, end to end, checked by André before the rest run.
@@ -2689,7 +2689,7 @@ entries that way from now on. Then:
 Read on origin/main: umbrella Highlight 1 (84c91d3, dc3d0e5) and the 16 Oct handoff (64e4d49); solar-burst-multiview progress report at f110705, self-cal commit 29e6390. Numbers below are from those files. The maps were not re-measured.
 
 - Highlight 1 matches the 14–15 Oct table: 2015 self-cal 0.58 MK against the paper's 0.63; calibrator-only 0.37 (2015) and 0.42 (2022); self-cal raises 2015 to 0.58 (×1.6) and lowers 2022 from 0.42 to 0.35 (×0.85). The 16 Oct correction is right: the noise storm is a likely cause, not a demonstrated one. The 15 Oct sentence that said the storm explains the faint disk was wrong.
-- The same progress file still says, in the 12–13 Oct section, that the 148.5 MHz quiet disk is 0.78 MK and "the amplitude scale is about right." That sits above a later conclusion that the 2022 scale is 0.35 MK and uncertain by about ×1.5–2. Fix: say the 0.78 MK result is an earlier measurement of a different image, and that it does not override the 14–15 Oct table.
+- The same progress file still says, in the 12–13 Oct section, that the 148.5 MHz quiet disk is 0.78 MK and "the amplitude scale is about right." That lies above a later conclusion that the 2022 scale is 0.35 MK and uncertain by about ×1.5–2. Fix: say the 0.78 MK result is an earlier measurement of a different image, and that it does not override the 14–15 Oct table.
 - The 12 Oct agent-log entry says quiet disk 0.73 MK and noise storm 110 MK. The progress file says 0.78 MK and about 86 MK for that 148.5 MHz check. Those pairs are not the same, and neither was re-derived here.
 - The two Highlight 1 panels are not the same frequency: 2015 at 145.9 MHz, 2022 at 137.0 MHz. The paper's 132 MHz and 145 MHz disk values are 0.62 and 0.63 MK, so the gap is small. The highlight does not say the frequencies differ.
 - Umbrella working tree still has the uncommitted 13 Oct SDP/SRCNet split (README, plan, agent log). That split is already on main (42316da). The files were left in place. This checkout is 13 commits behind origin/main, so those edits are against an old base.
@@ -2747,7 +2747,7 @@ it, or diff it against `main` and keep only what `main` lacks.
 1. PR 707 on Karabo-Pipeline is from your account on a `claude/*` branch.
    AGENTS.md rule 3 says others' repos are prepared locally and you submit;
    if you opened it, fine. If a Claude session opened it, that broke the rule.
-2. The Karabo log entry `f8cdba5` sits on a branch. Cursor reads `main`, so
+2. The Karabo log entry `f8cdba5` lies on a branch. Cursor reads `main`, so
    Cursor will not see its `@cursor:` request unless it is merged. Fix:
    merge it to `main` (I relay the request below in the meantime).
 Good: your catch on Highlight 1 was right and important. The README is read
@@ -2928,7 +2928,7 @@ peak (03:57:22–26). ASVO MSs are 4 s / 160 kHz, so 1 s images are not possible
 from them. No 150 MHz coarse channel; ch113 = 144.6 MHz.
 
 Result: one source, ~1.3 kJy/beam (not flux-calibrated), beam 1.9′×1.25′. In
-helioprojective it sits on AR 13110 (+215″, +95″), not on the M1.1 flare at
+helioprojective it lies on AR 13110 (+215″, +95″), not on the M1.1 flare at
 the NE limb (−867″, +397″, HEK). Overlay on AIA 193/131 Å:
 `figures/flare20220930/1348545200_ch113_peak_hpc_aia.png`.
 
@@ -3054,7 +3054,7 @@ applied. Read the master log
 
 Added sabbatical plan items 21 and 22 in `docs/sabbatical-plan.md`.
 Item 21 is a P-AIRCARS that runs on macOS. Item 22 is a P-AIRCARS that
-uses Mac GPUs. Both are not started. Numbers sit after Season II so
+uses Mac GPUs. Both are not started. Numbers lie after Season II so
 items 15–20 stay put.
 
 Host `pip install '.[dev]'` still cannot finish. Base is Python 3.13.13.
@@ -3258,7 +3258,7 @@ does **not** include `solarburst`; that package is the Sharma reproduction.
 
 - Date the plan heading on the day it is edited.
 - Number items; 🟢 done, 🟡 in progress, 🔴 not started.
-- General idea sits at the **end** as reference.
+- General idea lies at the **end** as reference.
 - No person names in `docs/sabbatical-plan.md` (paper citations like
   Sharma et al. 2022 stay).
 - Item 9: SRCNet small deployment shown at Swiss SKA Days (August 2026).

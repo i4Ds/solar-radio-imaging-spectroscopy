@@ -584,7 +584,7 @@ solar-burst-multiview `cursor/sharma2020-fig4` 9457f0c, PR #8.
 
 ## 2026-11-18 — [cursor] P-AIRCARS is calibration, then CASA (log entry of the same title)
 
-P-AIRCARS job `20261117121956469` Unsuccessful 17 Nov 14:07. Basic cal and apply-basic OK. Apply-selfcal failed (`--no_selfcal` is not enough; need `--no_apply_selfcal`). Imaging 63 s, no FITS: chain TRANGE `2015/12/03/03:39:37~2015/12/03/03:44:31` sits outside calibrated MS `03:39:41–03:44:25`. Inner window `03:39:44~03:44:24`. Chain updated on `cursor/sharma2020-fig4`.
+P-AIRCARS job `20261117121956469` Unsuccessful 17 Nov 14:07. Basic cal and apply-basic OK. Apply-selfcal failed (`--no_selfcal` is not enough; need `--no_apply_selfcal`). Imaging 63 s, no FITS: chain TRANGE `2015/12/03/03:39:37~2015/12/03/03:44:31` lies outside calibrated MS `03:39:41–03:44:25`. Inner window `03:39:44~03:44:24`. Chain updated on `cursor/sharma2020-fig4`.
 
 CASA array `216630` on those eight MS: all COMPLETED, FITS under `/scratch/$USER/mwa/sharma2020/raw/casa_su/ch{84,85,125,126,169,170,187,188}_mid.fits`. SuperUniform, Hogbom, 8000, datacolumn corrected. Scan mean, not 570 frames.
 

@@ -52,7 +52,7 @@ well.)*
 solar surface taken 25 minutes earlier. Green lines are "open": they reach out
 into interplanetary space, so fast electrons can escape along them. White lines
 are closed loops. Dots: where the radio burst is seen at each frequency. The
-radio sources sit right on the bundle of open field lines leaving the active
+radio sources lie right on the bundle of open field lines leaving the active
 region.*
 
 ![Radio source position versus frequency](highlights/burst_height_vs_freq.png)

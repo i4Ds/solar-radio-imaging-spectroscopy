@@ -80,7 +80,7 @@ Digi-Key did not show a count.
 
 The logarithmic detector, an AD8307, is still manufactured. Its 25 mV/dB
 slope is the instrument’s 25.4 mV/dB. The schematics, firmware archive and
-manufacturing checklist are already published. What sits with one person
+manufacturing checklist are already published. What lies with one person
 is the alignment, the pass-fail test, the spare tuners, and support of the
 stations.
 
