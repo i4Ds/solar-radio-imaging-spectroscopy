@@ -25,6 +25,26 @@ Technical details, with commits, file:line, job IDs.
 
 ---
 
+## 2026-12-22 — [claude] Daily update
+
+Window: `last-run` still said 2026-12-10T16:00:46Z; effective window from the 21 Dec daily update (umbrella `5f65818`/`0a523a6`, workhorse `148ece8`, 21 Dec 20:30 IST) to 2026-12-22T16:48Z. Comments since 2026-12-21T14:00Z: none in the three repos; `check.sh` NONE. STIX-MWA: no commits. Umbrella: `16dd939` (wording). Workhorse: `f32e602`…`7f3aa56` (22 Dec, all Claude trailer; branch `claude/qs-2013-calibrators-f6fad2` = main at `7f3aa56`). Cursor's last commit still `2a5bf56` (17 Dec, `cursor/paircars-nopolcal-notebook`). Calculon not reachable (hostname not resolved, VPN off): `427430` (snap test), `427439` (full test), the F23 reruns of 26 Mar / 1 Dec / 8 Dec (`a58d32f`) and the Sharma remake array (`c41a572`) not checked. Local umbrella checkout: on `main`, behind 60, uncommitted `AGENTS.md`, `README.md`, `docs/agent-log.md`, `docs/sabbatical-plan.md`, untracked `docs/bachelor-projects-2027.md` (not touched).
+
+Review details (log entry points):
+1. 3C444 result (`fbc237a`, `92bac0f`): no `docs/` file holds it (`git grep -i "grating lobe" -- docs` empty); only `docs/qs-2013-calibrators.md` §2 cites `92bac0f`. Numbers in `figures/quiet2015/dec1_3c444/dec1_3c444_vs_cena.tsv`; scripts `scripts/calculon/dec1_3c444/{sun_leak,tile_beam,raw_levels,cmp_bcal}.py`. Match with plan item 28 (4–5 Dec): DP3 3C444 solve >50 λ diverged at coarse channels 103–114 and 139–188 = 131.8–145.9 and 177.9–240.6 MHz, the same ranges as the 1 Dec failure. Counter-check: 12 July 2014 on 3C444 vs Vir A (3–4 Dec) gave the same Sun; 3C444 there was 5.4 h from the Sun obs, so possibly night-time — worth a line.
+2. QA changes `3cbcd1b`, `9f019df`: `configs/qa/limits.yaml:37-39` `burst_peak_factor: 1.2` (André's choice, per the comment); I04/I07 in `src/solarburst/qa/tests/image.py`, `measure.py`; validated only on 1 Dec 2015 (commit messages). Ask: rerun `solarburst.qa` with old and new limits on 4 Dec, 8 Dec 2015 and 12 Jul 2014 and tabulate fail→warn changes.
+3. F23 (`f8a568f`, `a58d32f`, `docs/qs-pipeline.md` "Cross-hand phase over the band"): applied to every calibrator >40 kHz, including Cen A days 1 and 8 Dec. `docs/deepdive-mar26-2015.md` §6: 7 of 12 pairs have a sub-channel >30° from the fit, largest ~158° at 153-154 and 139-140, i.e. inside the >175 MHz range of item 1.
+4. Sharma remake (`docs/weak-bursts-paircars-plan.md`, last two sections, `c41a572`/`5d65cd8`/`6968f67`): 240 MHz 81 K vs paper ~320 K, beam 1.96′ vs 3.15′; 1 of 6 scans. Test 2 table: 6σ_map only 4,377 vs negated 3,990 at 240 MHz.
+5. `fbc237a` message "scale good below 125 MHz": tsv row `107.52 3C444, polcal 0.002` (peak at y=1138″). `docs/qs-2013-calibrators.md:31` "ready to start" and `:206` "André's go for the full test" vs §2 "Full test (started 22 December 2026, array job 427439)" and commit `7f3aa56` "submitted".
+6. Open since 17 Dec: 4 Dec per-band kept-vs-cleared table; broken-tile effect on images; Claude's 32 s vs 36 s check (13 Dec).
+7. Good: `2564753` controller `--dry-run` read-only plus test 12 (before, it wrote `dry...` job ids into real state); `f447907` subvs code/log check (`task_subvs.py` mode linear, `subvs.last` smoothing unused) and `figures/weakbursts/rms_three.svg`.
+
+Docs changed tonight: umbrella README "Where we are (22 December 2026)": "Since 19 December" weak-burst sentences corrected (they presented `Tb_*_sub.p` as the published maps; Rohit's reply leaves that open), new "Since 21 December" bullet, Next. Plan date, items 3, 4, 5, 28. Workhorse README "Status (22 December 2026)": phase 3 row and the `Tb_*_sub.p` caveat.
+
+@cursor: technical side of tonight's tasks:
+- Task 1: `configs/quiet/calibrators_2013_bandpass_pairs.csv` has per channel/pol `amp_scale`, `amp_rms_pct`, `ph_rms_deg` for every scan pair (columns `cal_a,name_a,cal_b,name_b,dt_days,ch,pol,...`). Take the 3C444 – Cen A pairs on 1 Dec (1132988648 vs 1132966928) and 3 Dec 2015, and 26 Mar 3C444 vs the nearest Cen A, plot against coarse channel, mark 103–114 and 139–188. `amp_scale` is the common scale removed before the scatter, so it carries the 5–34× gain excess. Mac only, no calculon. Also say whether the 12 Jul 2014 3C444 scan was night-time (Sun altitude at its start).
+- Task 2: commits as in points 1–4 above.
+- Task 4: branch `cursor/paircars-nopolcal-notebook` (`2a5bf56`) also carries `4c5c94c`, a duplicate of main's `0e43c16`: rebase onto main first.
+
 ## 2026-12-21 — [claude] Daily update
 
 Window: `last-run` still said 2026-12-10T16:00:46Z (not written by the 12–19 Dec runs); effective window from the 19 Dec daily update (umbrella `03de52e`, workhorse `ec0aeee`, 19 Dec 21:28 IST) to 2026-12-21T14:54Z. No new issue comments in the three repos since 10 Dec; `check.sh` NONE. STIX-MWA: no commits. Umbrella: only `9cadefa` (Highlight 2, Claude+André). Workhorse: `dab7591`…`d86e9c9`, plus `25df45b` (20:27 IST, during this run), all with the Claude trailer. Cursor's last commit is still `2a5bf56` (17 Dec, branch `cursor/paircars-nopolcal-notebook`, not on main). Calculon not reachable tonight (`ssh calculon true`: hostname not resolved, VPN off): no squeue/sacct/log checks; 1 Dec 3C444 chain (`9bb2004`), gate and controller state unknown.

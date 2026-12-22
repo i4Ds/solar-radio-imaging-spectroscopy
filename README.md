@@ -286,7 +286,7 @@ Older highlights: [docs/older-highlights.md](docs/older-highlights.md).
 
 <a id="where-we-are"></a>
 
-## Where we are (21 December 2026)
+## Where we are (22 December 2026)
 
 **Season I — imaging (October–December).**
 
@@ -541,16 +541,18 @@ Older highlights: [docs/older-highlights.md](docs/older-highlights.md).
   (1.09 against 1.08 million degrees) over the whole scan; the new movie is
   Highlight 2. The polarisation step still raises the brightness by 1 to 15
   per cent below 170 MHz; why is not known. The weak bursts of the 2022 paper
-  (240 MHz, one five-minute scan): the published burst maps have pixels twice
-  the size we had assumed (checked against the authors' own plot), and our
-  reproduction figures were remade with it. Those maps were made by
-  subtracting one fixed second from the whole scan, not with the running
-  median the paper describes; done that way on our data, we get the same
-  maps. A check directly in the measured signals, with no imaging, finds
-  about half of our bursts there and none of the bursts of the published
-  maps. So on this scan the bursts of the published maps are very likely
-  left over from the subtraction, not real events; whether the paper's
-  figures and numbers come from these maps is not confirmed. Our CASA and
+  (240 MHz, one five-minute scan): the burst maps in the authors' files have
+  pixels twice the size we had assumed (checked against the authors' own
+  plot), and our reproduction figures were remade with it. Those maps were
+  made by subtracting one fixed second from the whole scan, not with the
+  running median the paper describes; done that way on our data, we get the
+  same maps. A check directly in the measured signals, with no imaging, finds
+  about half of our bursts there and none of the bursts of those maps. So the
+  bursts in that file are very likely left over from the subtraction. On
+  22 December Rohit Sharma told us that the maps behind the paper's figures
+  are not on our storage, and whether this file is one of them is open
+  (see "Since 21 December"), so this says nothing yet about the paper's
+  result. Our CASA and
   P-AIRCARS runs find the same brightest bursts (22 in common) once
   P-AIRCARS starts with the Sun at the image centre. 26 March 2015, which
   failed all tests, was examined step by step: it holds a compact, strongly
@@ -565,11 +567,55 @@ Older highlights: [docs/older-highlights.md](docs/older-highlights.md).
   (AIA 193 Å) behind them were made. The cluster could not be
   reached tonight, so the runs started on 21 December are not checked. No
   new campaign images. Cursor did not work.
-- **Next:** check that the published bursts are artefacts with the cleanest
-  test: run the same signal check on the bursts of our own fixed-second
-  remake, which needs no guess of the published maps' orientation, and ask
-  the authors (André). Test the smoothed polarisation calibration on every
-  test day. Make the table of how each of the 24 frequencies of 4 December
+- **Since 21 December:** Rohit Sharma, through André, answered on the weak
+  bursts: he said our remake of his method is wrong, and that the maps
+  behind the paper's figures are not on our storage. André and Claude
+  checked his 2020 files: our remake does what they record (one step after
+  the subtraction is missing, a correction fixed in time that cannot
+  remove the slowly changing disk), and it matches the file we had called
+  his residual maps (correlation 0.94). But whether that file is the
+  one behind the paper is open, and its noise does not match the paper's.
+  Our earlier claim therefore holds only for that file; it says nothing yet
+  about the paper. So André and Claude started to remake the paper's
+  residual images themselves, with the method the paper describes, for all
+  eight frequency bands and six scans. At 108 MHz the noise of a single image
+  matches the paper's (about 1,100 against 1,400 degrees); at 240 MHz ours
+  is four times lower, cause not known. Our bursts at 108 MHz cluster in one
+  region, while the paper shows them over the whole disk. A test with the
+  images turned upside down (negative), which can hold only noise, shows that
+  one reading of the paper's detection rule gives a disk full of events at
+  240 MHz, but nearly as many (91 per cent) in the negative images: those
+  events are noise. Which reading the paper used is a question for Rohit;
+  only one of six 240 MHz scans is done. Second, a test on 1 December 2015
+  calibrated the Sun on the faint source 3C444 instead of Centaurus A. It
+  works below 125 MHz and at 160 MHz, but at 131–146 MHz there is no Sun and
+  above 175 MHz the Sun is 300 to 500 times too faint. The cause: the Sun
+  itself, 80 degrees away, leaks into the 3C444 data through the telescope's
+  side responses and is 5 to 30 times brighter there than 3C444, so the
+  calibration is fitted to the Sun. This very likely affects every day
+  calibrated on 3C444 at the higher frequencies (not checked day by day).
+  Third, for the 42 quiet days of 2013, which have no calibrator with the
+  same frequencies within a day: within a week the calibration changes by
+  only a few per cent, but over months the antenna phases are lost, while
+  the strengths stay within about 10 per cent. The proposal is to use the
+  nearest calibrator for each frequency and let the self-calibration on the
+  Sun find the phases; a test of this on 1 December 2015 was started (not
+  checked: the cluster could not be reached tonight). The archive pipeline
+  now smooths the polarisation calibration of the coarse-resolution days
+  over frequency, and 26 March, 1 and 8 December 2015 run again with it; 3
+  December 2015 joined the test days, calibrated on Centaurus A. The tests
+  now report a one-frame burst or a polarised noise storm as a warning, not
+  as a failure: on 1 December 2015 at 160 MHz a compact, circularly
+  polarised source lit up at the north-west edge of the Sun for one
+  10-second image. A step-by-step guide to the rapthor run of 3 December 2015
+  was written. No new campaign images. Cursor did not work.
+- **Next:** ask Rohit which form of the detection rule the paper used and
+  whether its counts were tested on negative images (André); finish the
+  other 240 MHz scans of our remake and find why its noise there is four
+  times below the paper's. Check whether the Sun leaking into 3C444 also
+  explains the failures we have seen on other days calibrated on it. Read
+  the results of the 1 December 2015 calibrator test before any 2013 day
+  is ordered. Make the table of how each of the 24 frequencies of 4 December
   2015 moved with the flags kept; flag the calibration source's interference
   in every band before calibrating it. Find how much the broken antennas
   change the images. Find which P-AIRCARS image, beam-corrected or not, lies in

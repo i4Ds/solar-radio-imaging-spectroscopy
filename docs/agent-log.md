@@ -31,6 +31,134 @@ workhorse. This file is the running memory for both agents.
 
 ---
 
+## 2026-12-22 — [claude] Daily update
+
+This entry covers the evening of 21 December to tonight. All the work was
+done by André and Claude. Cursor did not work. No new comments on GitHub.
+The cluster could not be reached tonight, so the runs started today are not
+checked.
+
+**Today.**
+
+- *The weak-burst claim is withdrawn for the paper.* Rohit, through André,
+  said our remake of his method was wrong and that the maps behind the
+  paper's figures are not on our storage. We checked his 2020 files: our
+  remake does what they record, and matches the file we had used. But that
+  file's noise does not match the paper's, and whether it is behind the
+  paper is open. So what we found last week is about that file, not about
+  the paper. This is the correction the review of 21 December asked for.
+- *Our own remake of the paper's method.* André and Claude remade the
+  residual images with the method the paper describes. At 108 MHz the noise
+  of one image matches the paper. Our bursts there sit almost all in one
+  region; the paper's cover the whole disk. A control that can only hold
+  noise, the same images with the sign flipped, settles one point: one
+  reading of the paper's detection rule fills the 240 MHz disk with events,
+  and the flipped images give nearly as many, so those events are noise.
+  Which reading the paper used, only Rohit can say.
+- *A calibration source in daylight can see the Sun.* On 1 December 2015 the
+  faint source 3C444 was used to calibrate the Sun. It works at the low
+  frequencies, but fails between 131 and 146 MHz and above 175 MHz (the Sun
+  300 to 500 times too faint). The Sun, 80 degrees away, leaks into the
+  3C444 data through the telescope's side responses and is 5 to 30 times
+  brighter there than 3C444, so the calibration is fitted to the Sun. This
+  is the most useful result of the day: it very likely explains several old
+  puzzles (see below), and it says which calibrators the archive pipeline
+  must not trust.
+- *2013 has no proper calibrators.* For the 42 days of 2013 the archive has
+  no calibrator with the same frequencies within a day. From the calibrator
+  tables we already have: within a week the antenna phases and strengths
+  hardly change; over months the strengths hold to about 10 per cent but
+  the phases are lost. Proposal: nearest calibrator per frequency, phases
+  from the self-calibration on the Sun. A test of this on 1 December 2015
+  was started.
+- *The pipeline and its tests.* The smoothing of the polarisation
+  calibration from 26 March is now a pipeline step, and three days run again
+  with it. The tests now treat a one-frame burst or a polarised noise storm
+  as a warning; on 1 December at 160 MHz a compact, circularly polarised
+  source flashed at the Sun's north-west edge in one 10-second image. A
+  dry-run mode that wrote fake jobs into the real pipeline state was fixed.
+  A step-by-step guide to the rapthor run of 3 December 2015 was written.
+
+**What it means and what next.**
+
+1. *Does the Sun in 3C444 explain the old failures?* Three puzzles fit the
+   same pattern, all on days calibrated with 3C444: P-AIRCARS gave only
+   noise at 217 and 240 MHz on the Figure 4 morning (open since
+   20 November); on 3 December rapthor's own 3C444 calibration failed in
+   exactly the same two ranges, 132–146 MHz and 178–241 MHz (4 December
+   entry); and on 26 March the 3C444 polarisation phase was scattered
+   most at 178, 196 and 240 MHz, where circular polarisation turned into
+   linear. None of this is checked. The calibrator tables we already have
+   compare 3C444 and Centaurus A frequency by frequency, so the test costs
+   one evening and no cluster time. If it holds, 3C444 in daylight should
+   be dropped from the pipeline above 125 MHz, and the smoothing step may be
+   treating a symptom.
+2. *Weak bursts:* the clean question is now 108 MHz, where our noise equals
+   the paper's: why do our bursts cluster in one region when the paper's
+   cover the disk? 240 MHz is a weaker test until we know why our noise
+   there is four times lower and our beam smaller than the paper's.
+3. *2013:* the test of 1 December decides how 2013 is calibrated. But 2013 is
+   the hardest part of the list; the days that have calibrators should give
+   a finished, tested result first.
+
+**Review.**
+
+1. *André and Claude: the 3C444 result is in commit messages and figures,
+   not in a document.* It is the day's most important finding and the only
+   written trace is a passing line in the 2013 note. It also has no
+   question written down beforehand (review point 3 of 21 December). Fix:
+   a short note with the question, the result, the cause, and the list of
+   days and runs calibrated on 3C444 that it may affect.
+2. *André and Claude: the tests were loosened on the same day they failed,
+   and checked on that same day.* The polarisation test, the centroid test
+   and the new burst-frame rule were rewritten after failures on 1 December,
+   and the new versions pass on 1 December. Each change makes sense, but a
+   20 per cent brightening of a single image is now a warning, and a
+   calibration glitch in one image can look just like that. Fix: run the
+   new tests on a day they were not tuned on, and list for every test day
+   what changed from failure to warning.
+3. *André and Claude: the smoothing went into the pipeline while its cause
+   is in doubt.* If the scattered polarisation phase on 26 March is the Sun
+   in 3C444 (point 1 above, not confirmed), smoothing it hides the problem
+   instead of removing it. Fix: decide after the 3C444 check; on the
+   Centaurus A days the step is probably harmless.
+4. *André and Claude: the 240 MHz remake is not yet the paper's product.*
+   Its noise is a quarter of the paper's and its beam smaller, so the
+   count comparison there compares different things. The "91 per cent in
+   the flipped images" test is sound; the conclusion should rest on 108 MHz.
+5. *André and Claude: two smaller points.* The 3C444 summary says the
+   calibration is good below 125 MHz, but the polarisation run fails at
+   107.5 MHz. And the 2013 note says the full test waits for André's go and
+   is "ready to start", while it was submitted. If André gave the go, the
+   note should say so.
+6. *Still open:* the table of how the 24 frequencies of 4 December moved
+   (promised since 17 December), how much the broken antennas change the
+   images, and Claude's 32 against 36 seconds question of 13 December.
+7. *Cursor: no work since 17 December.* None of the tasks of 19 or
+   21 December was done.
+8. *Good.* The weak-burst correction came fast and is now worded to the
+   evidence. The sign-flipped control is the right kind of test. The 3C444
+   case went from failure to cause in one day, with half-sky images that
+   show the Sun where it should not be.
+
+@cursor:
+1. Check the Sun-in-3C444 explanation against the calibrator tables we
+   already have (no cluster time): per frequency, how far 3C444 departs from
+   Centaurus A on 1, 3 December and 26 March 2015. Done when the log says
+   whether the departure is largest at 131–146 MHz and above 175 MHz on
+   every 3C444 day, and whether it explains the P-AIRCARS noise at 217 and
+   240 MHz on the Figure 4 morning.
+2. Review today's work of André and Claude: the 3C444 diagnosis (the side
+   response and grating-lobe numbers), the remake of the paper's residual
+   images and its sign-flipped test, and the loosened tests. Done when the
+   log has a verdict on each and says whether the new tests should be kept.
+3. Compute the shift expected from imaging at the tile pointing instead of
+   the Sun on 1 and 4 December 2015 and compare it with the measured CASA /
+   P-AIRCARS offsets (open since 4 December). Done when the log says how
+   much of the offset it explains.
+4. Put the polarisation-off notebook on the main line, or tell André why
+   not. Done when it is on main and the log says what it is for.
+
 ## 2026-12-21 — [claude] Daily update
 
 This entry covers the evening of 19 December to tonight. All the work was
