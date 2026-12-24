@@ -31,6 +31,163 @@ workhorse. This file is the running memory for both agents.
 
 ---
 
+## 2026-12-24 — [claude] Daily update
+
+This entry covers the evening of 22 December to tonight. All the work was
+done by André and Claude in their sessions. Cursor did not work. No new
+comments on GitHub. The cluster could not be reached tonight, so the runs
+of today are not checked.
+
+**Today.**
+
+- *2013 can probably be calibrated.* For the 42 days of 2013 there is no
+  matching calibrator within a day. On 1 December 2015 André and Claude
+  gave P-AIRCARS, through its normal calibrator step, calibrators further
+  and further away. One week away gives the same images as the same
+  morning. One 440 days away gives the right picture of the Sun, but the
+  brightness is off by a factor of 1.2 to 2.6 and the contrast against the
+  noise drops three- to fourfold at the higher frequencies. The Sun's total
+  flux can also be measured without a calibrator, from the shortest
+  baselines and a model of the sky (Oberoi and colleagues, 2017). On this
+  morning that flux agrees with the calibrated images within 15 per cent,
+  and scaling the far-calibrator images to it gives about the right
+  brightness. A first attempt, which applied the calibration outside
+  P-AIRCARS, blurred every image; that path is dropped.
+- *The paper's drifting burst is in our data.* Our remake of the 2022
+  paper's residual images now covers all eight bands. A blind search finds
+  the paper's one drifting burst, from 145 down to 108 MHz, with the
+  paper's brightness, and the paper's train of bursts at 240 MHz on the
+  north-west limb at the paper's times. A standard test finds no regular
+  period in those burst times, in ours or in the paper's own. So the strong
+  events of the paper are real and we see them; the open part remains the
+  weak, disk-filling events.
+- *Most of our "quiet" test days are not quiet.* Looked at one by one,
+  15 October 2014 was an active Sun with radio continuum and bursts through
+  the scan, 17 September 2014 a noise storm, 26 March 2015 most likely a
+  noise storm (found earlier), and 1 December 2015 has one as well. 12 July 2014 is mostly
+  quiet; its strange flashes at 132 MHz are a single narrow channel of
+  interference, not the Sun. The tests were rewritten so that they judge
+  only the instrument and the software, never the Sun's own sources.
+- *Smaller things.* A watchdog had restarted finished runs and overwritten
+  good images with uncalibrated ones in 3 of 12 test runs; it is fixed. The
+  noon list was checked against two radio spectrographs, and noon days of
+  2024–2026 were added. On 3 December 2015, keeping the hand flags of the
+  calibration source fixes the interference test but makes the
+  polarisation calibration noisy, for a reason not known. The 3C444 finding
+  of 22 December now has its own step-by-step note. André decided that the
+  pipeline becomes a versioned product from about 29 December. There was
+  also a trial of a data-tracking tool, a proposal for a FITS archive, and
+  gallery pages for every deep dive.
+
+**What it means and what next.**
+
+1. *What is a quiet day?* This is now the main obstacle for the quiet-Sun
+   catalogue. Four of the seven test days of the deep dives carry a noise
+   storm or an active Sun. The new radio check of the noon list does not catch this: it passes
+   15 October 2014, which the Learmonth observers themselves report as
+   continuum and bursts all morning. It compares each moment with the five
+   minutes around it, so emission that lasts for hours never stands out. The
+   X-ray screen passes that day too. The fastest fix uses data we already
+   make: the MWA's own dynamic spectrum, and the compact, polarised,
+   flickering sources in the maps, which our deep dives recognise by eye.
+   Until the screen works, every archive day the pipeline runs may be a
+   noise-storm day.
+2. *2013:* the method looks right, but it rests on one morning and one far
+   calibrator, and the flux check used the calibrated image to correct for
+   how much of the Sun the short baselines see. On a 2013 day there is no
+   such image. A second morning, with the correction made from the
+   far-calibrator image itself, would settle it.
+3. *Weak bursts:* with the strong events confirmed, the clean question is
+   still why our weak events at 108 MHz cluster in one region while the
+   paper's cover the disk. That needs Rohit's answer on the detection rule.
+
+**Review.**
+
+1. *André and Claude: the quiet-day radio check is built so that it cannot
+   see noise storms, and it was used to cut the list.* It looks for short
+   rises above a five-minute running level, over a large part of a band at
+   once. Long continuum and narrow storm bursts fall through. Its table
+   marks 15 October 2014 as radio-quiet on the scan, while the NOAA list,
+   from the same Learmonth instrument, reports continuum and a series of
+   bursts across it, and our own spectrum shows bursts in every band. The
+   new numbers of usable days (109 and 256) are therefore upper limits. Fix:
+   check the screen against the seven test days we know, then add a test
+   for steady excess over a quiet reference day.
+2. *André and Claude: the calibrator-free flux check is partly circular.*
+   The short-baseline flux was corrected with the shape of the Sun taken
+   from the calibrated image of the same morning. For 2013 that image does
+   not exist, so the 0–15 per cent agreement may be better than what 2013
+   will get. Also, after scaling, the 217 MHz peak is still about 19 per
+   cent low and 160 MHz 16 per cent high, a bit more than the stated 15. And
+   the recommendation says the scaling fixes the far calibrator, but it
+   fixes only the brightness; the three- to fourfold loss of contrast
+   stays. Fix: redo the correction from the far-calibrator image, and state
+   the contrast loss in the recommendation.
+3. *André and Claude: one far calibrator, the kinder one.* The 440-day test
+   used Hydra A, whose antenna phases agreed with December 2015 better than
+   the Centaurus A scan of August 2014, which disagreed with everything by
+   about 100 degrees. A second far calibrator, ideally that one, would show
+   whether the result holds for the bad case too.
+4. *André and Claude: the tests were changed again on the day they were
+   tuned on.* The brightness test now measures the general level of the
+   disk instead of its brightest point, but it keeps the limits that were
+   set for the brightest point. A map twice too faint would now give only a
+   warning. The new polarisation test is a real improvement and still fails
+   1 December at the high frequencies, which is honest. The request of
+   22 December, to run the tests on a day they were not tuned on, is still
+   not done.
+5. *André and Claude: much of the day went into tools.* The data-tracking
+   trial, the archive proposal, the product proposal and the gallery pages
+   are useful later, but none of them moves a science question now, while
+   point 1 above blocks the catalogue. Fix: the quiet-day screen first.
+6. *Smaller points.* The 3C444 note said nothing of it is on the gallery,
+   while it was put there today (Claude's own slip, corrected tonight). The burst-time test at 240 MHz
+   finds no period, but with 16 bursts it has little power, so it does not
+   show that the paper's period is wrong; the notes should say "not
+   confirmed", not "not supported". And the remark that the paper's time
+   axis may be offset by 4.5 seconds is a statement about colleagues' work:
+   it should stay out of anything sent outside until checked.
+7. *Possible link, not checked.* On 12 July P-AIRCARS flags the channel
+   next to the centre channel instead of the centre one; on 3 December
+   flagging the calibration source's centre and edge channels made the
+   polarisation calibration noisy. Both are about which fine channels the
+   calibration sees. It is worth one look at whether the two are the same
+   problem.
+8. *Still open from earlier reviews:* the table of how the 24 frequencies
+   of 4 December moved (promised since 17 December), the effect of the
+   broken antennas, the check of the Sun in 3C444 on the other 3C444 days,
+   and the tests on a day they were not tuned on.
+9. *Cursor: no work since 17 December.* None of the tasks of 19, 21 or
+   22 December was done.
+10. *Good.* The 2013 test was done properly: a control that reproduces the
+    standard run exactly, the failing first form understood and dropped
+    rather than tuned, and a calibration-free check from the literature.
+    Finding the paper's drifting burst blind is the strongest confirmation
+    of the reproduction so far. The 12 July interference was caught by
+    looking at the spectrum, not explained away.
+
+@cursor:
+1. Test the quiet-day radio check on the seven test days (12 July,
+   27 August, 17 September, 15 October 2014, 26 March, 1 and 8 December
+   2015), with the deep-dive notes as the truth. Three of them are not in
+   the noon list, so their Learmonth spectra may have to be fetched. Done
+   when the log has a table: day, what the check says, what the deep dive
+   found, and a proposed extra rule (for example steady excess over a quiet
+   reference day) that catches 15 October and 17 September without
+   flagging the quiet morning of 4 December 2015.
+2. Review today's work of André and Claude: the 2013 calibrator test and its
+   recommendation, the calibration-free flux check, the new brightness and
+   polarisation tests, and the blind search for the paper's drifting burst.
+   Done when the log has a verdict on each, and says in particular whether
+   the flux check can be done without the calibrated image.
+3. Check the Sun in 3C444 on the other 3C444 days with the calibrator
+   tables we already have (open since 22 December, no cluster time). Done
+   when the log says, per frequency, whether 3C444 departs from Centaurus A
+   most at 131–146 MHz and above 175 MHz on every 3C444 day.
+4. Put the polarisation-off notebook on the main line, or tell André why
+   not (open since 22 December). Done when it is on main or the log says
+   why not.
+
 ## 2026-12-22 — [claude] Daily update
 
 This entry covers the evening of 21 December to tonight. All the work was

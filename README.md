@@ -286,7 +286,7 @@ Older highlights: [docs/older-highlights.md](docs/older-highlights.md).
 
 <a id="where-we-are"></a>
 
-## Where we are (22 December 2026)
+## Where we are (24 December 2026)
 
 **Season I — imaging (October–December).**
 
@@ -609,13 +609,50 @@ Older highlights: [docs/older-highlights.md](docs/older-highlights.md).
   polarised source lit up at the north-west edge of the Sun for one
   10-second image. A step-by-step guide to the rapthor run of 3 December 2015
   was written. No new campaign images. Cursor did not work.
-- **Next:** ask Rohit which form of the detection rule the paper used and
+- **Since 22 December:** André and Claude tested how to calibrate the 42
+  quiet days of 2013, which have no matching calibrator within a day, on
+  1 December 2015. Given to P-AIRCARS the normal way, a calibrator 7 days
+  away gives the same images as the one of the same morning. One 440 days
+  away gives the right picture of the Sun, but 1.2 to 2.6 times too bright
+  and with 3 to 4 times less contrast between the Sun and the noise at 160
+  and 217 MHz. The Sun's total flux
+  can also be measured without any calibrator, from the shortest baselines
+  (the method of Oberoi et al. 2017); on that morning it agrees with the
+  calibrated images within 15 per cent, and scaling the 440-day images to
+  it gives about the right brightness. This is one morning and one far
+  calibrator. The remake of the 2022 paper's residual images now covers all
+  eight bands. A search with no prior knowledge finds the paper's drifting
+  burst (145 to 108 MHz, about 60,000 degrees as in the paper) and, at
+  240 MHz, the paper's train of bursts at the north-west limb at the same
+  times; a standard test finds no regular period in the burst times, neither
+  in ours nor in the paper's own. For the quiet-Sun archive pipeline, the
+  test days were examined one by one: 15 October 2014 was an active Sun
+  (radio continuum and bursts during the scan), 17 September 2014 a noise
+  storm that the NOAA event lists do not report, and 12 July 2014 mostly
+  quiet, with short spikes at 132 MHz that come from narrow-band
+  interference. The tests now judge only instrument and software effects,
+  never the Sun's own sources. A watchdog error that had overwritten
+  finished images in 3 of 12 test runs was found and removed. The noon list
+  was checked against the Learmonth and e-Callisto spectrographs (20 of 463
+  days have a burst near the scan), and noon days of 2024–2026 were added
+  (269 without X-ray flares). That check passes 15 October 2014, so it
+  misses long-lasting radio emission such as noise storms (seen in its
+  table tonight). The 3C444 finding of 22 December now has its own
+  step-by-step note. André decided that the quiet-Sun pipeline becomes a
+  versioned product, with releases from about 29 December. The cluster
+  could not be reached tonight, so today's runs are not checked. No new
+  campaign images. Cursor did not work.
+- **Next:** make the quiet-day screen catch noise storms and radio
+  continuum (for example from the MWA's own dynamic spectrum), before more
+  archive days are run. Repeat the 2013 calibrator test on a second morning
+  and with a second far calibrator, without using the calibrated image to
+  correct the calibrator-free flux. Ask Rohit which form of the detection
+  rule the paper used and
   whether its counts were tested on negative images (André); finish the
   other 240 MHz scans of our remake and find why its noise there is four
   times below the paper's. Check whether the Sun leaking into 3C444 also
-  explains the failures we have seen on other days calibrated on it. Read
-  the results of the 1 December 2015 calibrator test before any 2013 day
-  is ordered. Make the table of how each of the 24 frequencies of 4 December
+  explains the failures we have seen on other days calibrated on it. Make
+  the table of how each of the 24 frequencies of 4 December
   2015 moved with the flags kept; flag the calibration source's interference
   in every band before calibrating it. Find how much the broken antennas
   change the images. Find which P-AIRCARS image, beam-corrected or not, lies in
