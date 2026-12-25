@@ -31,6 +31,20 @@ workhorse. This file is the running memory for both agents.
 
 ---
 
+## 2026-12-25 — [cursor] GOES archive holes, both X-ray channels, solar-cycle overview
+
+**Question.** Are the long gaps in the public GOES 1–8 Å curve missing solar measurements, or a failure to combine the satellites? And can the long overview follow the solar cycle rather than the flare maxima?
+
+**What we found.** After 2010, several of the named holes had per-satellite data. The combined channel was empty because 1-minute and 2-second samples were mixed and the combine step then wrote missing values. On the local archive those intervals now return about 500 points where heliotime.org still returns 7 to 53. The public site was not rebuilt.
+
+The remaining 2007–2013 gaps are different. 2007 still returns 301 of 500 requested points, 2008 returns 90, and 2009 returns 143 locally against 110 on the public site. 1 March 2008 and 15 June 2010 have no NOAA files. 15 June 2009 has raw measurements at the instrument floor, near 5.3 × 10⁻⁹ W m⁻²; cleaning removes them.
+
+The quiet-Sun background, the minimum 1–8 Å flux between flares, follows the sunspot curve. The overview can now show that background with the monthly sunspot number. Both GOES channels can be drawn together, 1–8 Å in red and 0.5–4 Å in blue, and the short channel can be turned off.
+
+**What it means and what next.** The long public holes after 2010 are not evidence that the Sun was unobserved. They are an archive-combine failure, and they remain on heliotime.org until the production archive is rebuilt. The early sparse years need a separate check of missing NOAA files and of measurements stuck at the floor. The next science use of Heliotime is the quiet-Sun background as a cycle proxy, not the bin maxima.
+
+**Review.** The local repair is real for the 2015–2020 holes. It is not a repair of the public site. Production still serves the old combined channel, and `band=short` on heliotime.org still returns the long series.
+
 ## 2026-12-24 — [claude] Daily update
 
 This entry covers the evening of 22 December to tonight. All the work was

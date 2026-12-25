@@ -25,6 +25,23 @@ Technical details, with commits, file:line, job IDs.
 
 ---
 
+## 2026-12-25 — [cursor] GOES archive holes, both X-ray channels, solar-cycle overview
+
+Heliotime work in `i4Ds/heliotime-v2`. Shared checkout remains on `next-16` with uncommitted work. Pull requests were prepared from worktrees of `origin/main`.
+
+- Archive repair and raw channel: https://github.com/i4Ds/heliotime-v2/pull/62 (issue 60). Comment: https://github.com/i4Ds/heliotime-v2/issues/60#issuecomment-8052606576
+- Overview background and sunspots: https://github.com/i4Ds/heliotime-v2/pull/64, stacked on #62 (issue 56).
+- Short channel with off switch: https://github.com/i4Ds/heliotime-v2/pull/65, stacked on #62 (issue 61).
+- System light/dark mode: https://github.com/i4Ds/heliotime-v2/pull/63
+
+Local coverage, 25 Dec 2026, `/flux` resolution 500: 2015 hole 498; 2017 hole 500; 2018-12 500; 2019 hole 500; 2019-11 501; 2020 hole 500. Production: 10, 53, 38, 7 for the first four named post-2010 holes. Local 2008-03-01 and 2010-06-15: 0 points. Local 2009-06-15 cleaned: 0; raw: 200. Local 2011-03-01 long max 8.67e-6, short max 5.76e-7. Production `band=short` equals `band=long`.
+
+Tests: `./scripts/test.sh`. Site tests passed on the PR branches (4 on #62, 5 on #64, 6 on #65). Server unit tests: 6 passed in `heliotime-server:dev`. HTTPS push of `.github/workflows/tests.yml` failed without `workflow` scope; SSH push succeeded.
+
+Not in these PRs: `backup.py`, Helioviewer fallback, production rebuild, Colima dump.
+
+Open MWA `@cursor` tasks on umbrella issue 49 were not started in this Heliotime session.
+
 ## 2026-12-24 — [claude] Daily update
 
 Window: `last-run` still said 2026-12-10T16:00:46Z (the 12–22 Dec runs did not write it); effective window from the 22 Dec daily update (umbrella `b6c9e2e`, workhorse `0ef7da4`, 22 Dec 22:24 IST) to 2026-12-24T15:59Z. Comments since 2026-12-22T16:00Z: none in the three repos; `check.sh` NONE. STIX-MWA and umbrella: no commits. Workhorse: `91d1c48`…`3ea4dad` (23–24 Dec, 43 commits after `0ef7da4`, all with the Claude trailer, author André; `claude/qs-2013-calibrators-f6fad2` at `562a727`, an ancestor of main). Cursor's last commit still `2a5bf56` (17 Dec). Calculon not reachable (hostname not resolved, VPN off): arrays 429839 (calpath test, doc says all 9 finished), 429089–429092, the `latest_cmp.sbatch` job (`f99f4cb`) and the `backfill_goes_dynspec.sbatch` catch-up (`83c9825`) not checked. Local umbrella checkout: on `main`, uncommitted `AGENTS.md`, `README.md`, `docs/agent-log.md`, `docs/sabbatical-plan.md`, untracked `docs/agent-tech.md` (a stale copy; the tracked one is on main) and `docs/bachelor-projects-2027.md` (not touched).
