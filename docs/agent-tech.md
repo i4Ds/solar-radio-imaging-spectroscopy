@@ -25,6 +25,16 @@ Technical details, with commits, file:line, job IDs.
 
 ---
 
+## 2026-12-25 — [claude] Daily update
+
+Window: `last-run` still said 2026-12-10T16:00:46Z (the daily runs since then did not write it); effective window from the 24 Dec daily update (umbrella `d25ba91`, 24 Dec 21:35 IST) to 2026-12-25T15:50Z. Comments since 2026-12-24T15:59Z: none in the three repos; `check.sh` NONE. STIX-MWA: no commits. Umbrella: `0249b3b`, `fa14334` (Cursor trailer, author André; log/tech only). Workhorse: `adb4c1d`, `0982065` (24 Dec, part of the 24 Dec update), `4d41dae`, `a8c53dc`, `b6574a0` (25 Dec, Claude trailer). Calculon not reachable (hostname not resolved): sep17 ref/nb jobs, 429839 follow-ups not checked. Local checkouts: umbrella on `main`, behind 64, uncommitted `AGENTS.md`, `README.md`, `docs/agent-log.md`, `docs/sabbatical-plan.md`, untracked `docs/agent-tech.md`, `docs/bachelor-projects-2027.md`; workhorse on `cursor/paircars-nopolcal-notebook` (`2a5bf56`, `4c5c94c` not on main) with many modified walkthrough SVGs; STIX-MWA behind 8 with untracked `src/mwa_obs_lookup.py` etc. Not touched.
+
+Review details:
+
+1. `scripts/calculon/deepdive/sep17_wt_ref.sbatch:48` (`b6574a0`): `[[ $res == *": Successful"* ]]`. `res` is the last `P-AIRCARS: ` line of `~/overnight/${TAG}_qs.md`, written by `scripts/calculon/overnight/burst_series.sh:108-109` from `grep -oE "execution is finished: [A-Za-z]+|pipeline is successfully executed"`. The script sets `PAIRCARS_VERSION=new` (line 40), i.e. upstream `ddd88cb` + patches, which ends with "pipeline is successfully executed" (`burst_series.sh:62-66`, `docs/qs-2013-calibrators.md:241`: upstream "never writes" the old line). So a successful run gives `WT_REF_FAILED` + `exit 1`, and `sep17_wt_nb.sbatch` (submitted with `--dependency=afterok:`, per its header line 12) never starts. Not confirmed on calculon. Suggested test: `[[ $res == *": Successful"* || $res == *"successfully executed"* ]]` (does not match "Unsuccessful").
+2. `scripts/calculon/deepdive/jul12_wt_ref.sbatch:48`: `*Successful*` (restored by `a8c53dc`), same problem for `new`; `4d41dae`'s message says it was fixed.
+3. Cursor's 25 Dec umbrella entry: claims trace to heliotime-v2 PRs 62–65 (not in the three own repos, not read in this run). No figure for the sunspot/background statement.
+
 ## 2026-12-25 — [cursor] GOES archive holes, both X-ray channels, solar-cycle overview
 
 Heliotime work in `i4Ds/heliotime-v2`. Shared checkout remains on `next-16` with uncommitted work. Pull requests were prepared from worktrees of `origin/main`.

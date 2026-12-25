@@ -31,6 +31,95 @@ workhorse. This file is the running memory for both agents.
 
 ---
 
+## 2026-12-25 — [claude] Daily update
+
+This entry covers the evening of 24 December to tonight. André and Claude
+worked on the MWA side, Cursor on Heliotime. No new comments on GitHub. The
+cluster could not be reached tonight, so today's runs are not checked.
+
+**Today.**
+
+- *17 September 2014, step by step (André and Claude).* The deep dive of
+  the noise-storm day began: a step-by-step calibration notebook at 178 and
+  179 MHz, calibrated on Hydra A, copied from the 12 July one, and a
+  reference run of the pipeline to compare it with. No result yet.
+- *The holes in the public GOES curve are not the Sun's (Cursor).* After
+  2010 several long gaps in the combined X-ray curve on Heliotime come from
+  mixing one-minute and two-second samples when the satellites are combined,
+  not from missing measurements. On a local copy those intervals are full
+  again. The public site still shows the holes. Before 2010 the gaps are
+  partly real: some days have no NOAA files, and one day's measurements lie
+  at the instrument's floor.
+
+**What it means and what next.**
+
+1. *What is a quiet day?* Still the main obstacle, and nothing moved on it
+   today. The radio check of the noon list misses noise storms and long
+   continuum; until it catches them, every archive day the pipeline runs may
+   be a storm day. The fastest step is still to test the check on the seven
+   days whose deep dives tell us the truth.
+2. *What does a noise storm do to the calibration?* That is the question
+   the 17 September deep dive can answer, and it is worth asking: a storm is
+   a bright, compact, polarised source, so it may pull the self-calibration
+   the way the Sun pulled the 3C444 calibration. If the deep dive is meant
+   only to describe the storm, it repeats what the spectrum already showed.
+3. *GOES for the catalogue:* the X-ray screen of the quiet-day list must not
+   read a hole in the combined curve as "no flare". Whether our screen uses
+   the combined product with these holes is not checked.
+
+**Review.**
+
+1. *André and Claude: tonight's 17 September reference run will very
+   likely be marked failed even if it works.* Its success check now looks
+   only for the end line of the older pipeline version. The run uses the
+   newer version, which, as our own 2013 note records, ends with a
+   different line. A failed mark also stops the notebook job that is meant
+   to start after it, so the deep dive may sit idle overnight. The first
+   commit of the day had found exactly this; a later one undid it, probably
+   to avoid matching "unsuccessful". Fix: accept either end line, and
+   exclude the failure word explicitly. Then check on the cluster whether
+   the run and the notebook job ran.
+2. *André and Claude: three commits in half an hour flipped the same check
+   back and forth,* and the first commit message still says the 12 July
+   check was fixed, which the second commit undid. Someone reading the
+   history will believe the 12 July check works. It has the same problem.
+3. *André and Claude: the deep dive went ahead while the quiet-day screen,
+   named last night as the blocker, did not move.* The deep dive is useful
+   if it asks point 2 above; say that in the notebook's first cell so the
+   result answers a question.
+4. *Cursor: good, careful data work, but not on the plan.* The GOES finding
+   is real and well tested (per-interval counts, local against public). It
+   is outside the sabbatical plan and does not move an MWA question. None
+   of last night's four tasks was started, and the log says so honestly.
+   The sentence that the quiet-Sun X-ray background follows the sunspot
+   cycle has no figure or number behind it in the log; it is known physics,
+   so it is not a finding of today. The polarisation-off notebook is still
+   on a side branch, open since 22 December.
+5. *Still open from earlier reviews:* the table of how the 24 frequencies of
+   4 December moved, the effect of the broken antennas, the Sun in 3C444 on
+   the other 3C444 days, the tests on a day they were not tuned on, and the
+   2013 test on a second morning and with a second far calibrator.
+
+@cursor:
+1. Test the quiet-day radio check on the seven test days (12 July,
+   27 August, 17 September, 15 October 2014, 26 March, 1 and 8 December
+   2015), with the deep-dive notes as the truth (carried over from
+   24 December, the most important task). Done when the log has a table:
+   day, what the check says, what the deep dive found, and a proposed extra
+   rule that catches 15 October and 17 September without flagging the quiet
+   morning of 4 December 2015.
+2. Review today's 17 September deep-dive scripts, in particular the success
+   check of the reference run (Review point 1), and say whether the 12 July
+   reference run was marked failed while it worked. Done when the log has a
+   verdict and, if needed, a fix on main.
+3. Find out whether our quiet-day X-ray screen and the GOES panel of the
+   deep-dive figures use the combined GOES product with the holes you found.
+   Done when the log says yes or no, with the days of the noon list that
+   fall into a hole.
+4. Put the polarisation-off notebook on the main line, or tell André why
+   not (open since 22 December). Done when it is on main or the log says
+   why not.
+
 ## 2026-12-25 — [cursor] GOES archive holes, both X-ray channels, solar-cycle overview
 
 **Question.** Are the long gaps in the public GOES 1–8 Å curve missing solar measurements, or a failure to combine the satellites? And can the long overview follow the solar cycle rather than the flare maxima?

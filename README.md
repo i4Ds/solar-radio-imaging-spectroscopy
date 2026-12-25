@@ -286,7 +286,7 @@ Older highlights: [docs/older-highlights.md](docs/older-highlights.md).
 
 <a id="where-we-are"></a>
 
-## Where we are (24 December 2026)
+## Where we are (25 December 2026)
 
 **Season I — imaging (October–December).**
 
@@ -642,6 +642,14 @@ Older highlights: [docs/older-highlights.md](docs/older-highlights.md).
   versioned product, with releases from about 29 December. The cluster
   could not be reached tonight, so today's runs are not checked. No new
   campaign images. Cursor did not work.
+- **Since 24 December:** André and Claude started the step-by-step
+  calibration deep dive of 17 September 2014, the noise-storm day, at 178
+  and 179 MHz; its runs on the cluster are not checked (the cluster could
+  not be reached tonight). Cursor worked on Heliotime, the group's viewer
+  for the GOES X-ray record: the long gaps in its public curve after 2010
+  are a fault in combining the satellites' data, not missing observations.
+  The fix works on a local copy; the public site is not rebuilt yet. No new
+  campaign images.
 - **Next:** make the quiet-day screen catch noise storms and radio
   continuum (for example from the MWA's own dynamic spectrum), before more
   archive days are run. Repeat the 2013 calibrator test on a second morning
