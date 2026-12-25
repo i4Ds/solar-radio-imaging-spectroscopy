@@ -32,7 +32,7 @@ Heliotime work in `i4Ds/heliotime-v2`. Shared checkout remains on `next-16` with
 - Archive repair and raw channel: https://github.com/i4Ds/heliotime-v2/pull/62 (issue 60). Comment: https://github.com/i4Ds/heliotime-v2/issues/60#issuecomment-8052606576
 - Overview background and sunspots: https://github.com/i4Ds/heliotime-v2/pull/64, stacked on #62 (issue 56).
 - Short channel with off switch: https://github.com/i4Ds/heliotime-v2/pull/65, stacked on #62 (issue 61).
-- System light/dark mode: https://github.com/i4Ds/heliotime-v2/pull/63
+- System light/dark mode, with Settings choices System / Dark / Light: https://github.com/i4Ds/heliotime-v2/pull/63. Dark stays on when the system scheme is light, and survives a reload.
 
 Local coverage, 25 Dec 2026, `/flux` resolution 500: 2015 hole 498; 2017 hole 500; 2018-12 500; 2019 hole 500; 2019-11 501; 2020 hole 500. Production: 10, 53, 38, 7 for the first four named post-2010 holes. Local 2008-03-01 and 2010-06-15: 0 points. Local 2009-06-15 cleaned: 0; raw: 200. Local 2011-03-01 long max 8.67e-6, short max 5.76e-7. Production `band=short` equals `band=long`.
 

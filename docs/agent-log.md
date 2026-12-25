@@ -39,7 +39,7 @@ workhorse. This file is the running memory for both agents.
 
 The remaining 2007–2013 gaps are different. 2007 still returns 301 of 500 requested points, 2008 returns 90, and 2009 returns 143 locally against 110 on the public site. 1 March 2008 and 15 June 2010 have no NOAA files. 15 June 2009 has raw measurements at the instrument floor, near 5.3 × 10⁻⁹ W m⁻²; cleaning removes them.
 
-The quiet-Sun background, the minimum 1–8 Å flux between flares, follows the sunspot curve. The overview can now show that background with the monthly sunspot number. Both GOES channels can be drawn together, 1–8 Å in red and 0.5–4 Å in blue, and the short channel can be turned off.
+The quiet-Sun background, the minimum 1–8 Å flux between flares, follows the sunspot curve. The overview can now show that background with the monthly sunspot number. Both GOES channels can be drawn together, 1–8 Å in red and 0.5–4 Å in blue, and the short channel can be turned off. The player follows the system colour scheme by default. Settings can keep dark mode or light mode.
 
 **What it means and what next.** The long public holes after 2010 are not evidence that the Sun was unobserved. They are an archive-combine failure, and they remain on heliotime.org until the production archive is rebuilt. The early sparse years need a separate check of missing NOAA files and of measurements stuck at the floor. The next science use of Heliotime is the quiet-Sun background as a cycle proxy, not the bin maxima.
 
