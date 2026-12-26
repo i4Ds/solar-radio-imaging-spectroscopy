@@ -120,7 +120,7 @@ No new result about the Sun today. The day went into making the runs work.
 7. *Good.* Review point 1 of last night (the 17 September success check) was
    fixed first thing this morning, and the fix went further and found the
    37 lost runs. The 12 July test is the right size: one question, one
-   change, an answer by tomorrow.
+   change, one clear answer.
 
 @cursor:
 1. Test the quiet-day radio check on the seven test days (12 July,
