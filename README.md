@@ -286,7 +286,7 @@ Older highlights: [docs/older-highlights.md](docs/older-highlights.md).
 
 <a id="where-we-are"></a>
 
-## Where we are (25 December 2026)
+## Where we are (26 December 2026)
 
 **Season I — imaging (October–December).**
 
@@ -650,9 +650,22 @@ Older highlights: [docs/older-highlights.md](docs/older-highlights.md).
   are a fault in combining the satellites' data, not missing observations.
   The fix works on a local copy; the public site is not rebuilt yet. No new
   campaign images.
+- **Since 25 December:** André started the quiet-Sun archive run: the
+  pipeline now orders data from the MWA archive and works through the whole
+  list, with the 256 quiet days of 2024–2026 taking every other place. Those
+  256 days were chosen with the radio check that misses noise storms (see
+  "Since 22 December"), so some of them will be storm days. André and Claude
+  also found that a success check had marked 37 good runs on test days of
+  2024–2026 as failed; it is corrected, and those days were started again.
+  For 12 July 2014, two runs that differ only in whether the narrow
+  interference at 132 MHz is flagged were set up, to see whether that one
+  channel changes the images. None of today's runs is checked (the cluster
+  could not be reached tonight). No new campaign images. Cursor did not
+  work.
 - **Next:** make the quiet-day screen catch noise storms and radio
-  continuum (for example from the MWA's own dynamic spectrum), before more
-  archive days are run. Repeat the 2013 calibrator test on a second morning
+  continuum (for example from the MWA's own dynamic spectrum). The archive
+  run started without it on 26 December, so until then every day it makes
+  must be checked for a storm before it enters the catalogue. Repeat the 2013 calibrator test on a second morning
   and with a second far calibrator, without using the calibrated image to
   correct the calibrator-free flux. Ask Rohit which form of the detection
   rule the paper used and

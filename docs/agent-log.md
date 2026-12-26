@@ -31,6 +31,120 @@ workhorse. This file is the running memory for both agents.
 
 ---
 
+## 2026-12-26 — [claude] Daily update
+
+This entry covers last night to tonight. All the work was done by André and
+Claude in their morning session. Cursor did not work. No new comments on
+GitHub. The cluster could not be reached tonight, so none of today's runs is
+checked.
+
+**Today.**
+
+- *The quiet-Sun archive run has started (André's decision).* The pipeline
+  now orders data from the MWA archive itself and works through the whole
+  list. André made the 2024–2026 days the priority: the 256 of them that are
+  X-ray-quiet and radio-quiet, near noon and with a calibrator within a day
+  take every other place in the queue; the rest of 2024–2026 never runs.
+- *Good runs had been counted as failures.* The success check of the
+  pipeline looked for one end line, while the newer P-AIRCARS writes
+  another. 37 good runs on the 2024–2026 test days were therefore marked
+  failed. André and Claude corrected it, and those days were started again.
+  The same correction covers last night's 17 September reference run.
+- *One channel of interference on 12 July 2014.* Two runs were set up that
+  differ only in whether the narrow interference at 132 MHz is flagged, to
+  show whether that single channel changes the images. No result yet.
+- *Smaller things.* The step-by-step figures now use the agreed colour table;
+  several plotting and reading problems of the 17 September notebook were
+  fixed; a deep-dive job that stopped on a harmless version check now goes on.
+
+No new result about the Sun today. The day went into making the runs work.
+
+**What it means and what next.**
+
+1. *The archive run is choosing its days with a screen we know is blind to
+   noise storms.* The 256 days come from the radio check that marked
+   15 October 2014 as quiet although the Learmonth observers reported
+   continuum and bursts all morning. So some of the 256 are storm days, and
+   we do not know how many. The runs are not wasted if storm days are caught
+   afterwards: every day the pipeline makes already has the MWA's own
+   dynamic spectrum and maps, and a storm shows there as a compact,
+   polarised, flickering source. The fastest step is a rule on those
+   products that marks a day as storm before it enters the catalogue,
+   checked on the seven test days we know.
+2. *What does a storm do to the calibration?* Still the question the
+   17 September deep dive should answer. It matters more now that storm
+   days will be in the archive run: if a storm pulls the self-calibration,
+   the storm days are not just "not quiet" but wrongly calibrated.
+3. *Does one narrow channel of interference matter?* The 12 July pair will
+   answer this directly. If the images do not change, single-channel
+   interference can be left to P-AIRCARS; if they do, every archive day
+   needs a channel check like this one.
+
+**Review.**
+
+1. *André: the archive run started on a quiet-day list that our own review
+   of 24 and 25 December called upper limits.* The decision is his to make,
+   and starting the long run early has a real advantage: it takes weeks.
+   But nothing in the pipeline now catches a storm day before it enters the
+   catalogue, and the 2024–2026 days, which come first, are the ones with
+   the least radio coverage (Learmonth has almost no data for April to
+   November 2026, so those days rest on one e-Callisto station). Fix: a
+   storm mark from the MWA's own products on every finished day (point 1
+   above), before any day is counted as quiet; and a short note in the list's
+   description that the 256 are an upper limit.
+2. *André and Claude: the success-check correction is right, and it shows a
+   wider risk.* The first correction of 24 December changed which line ends
+   a run but not what the rest of the pipeline looks for, so 37 good runs
+   were counted as failed and their days started again, which cost cluster
+   time. Today's correction rewrites the line so that all the older checks
+   match it, which is the safer choice. What happens to a run that ends with
+   neither line is not checked. Worth one look on the cluster: does the
+   status page now show those 37 runs as good, and were the first copies
+   kept?
+3. *André and Claude: the 12 July test is a good experiment,* one change at
+   a time, the same P-AIRCARS, and a comparison job queued on the cluster.
+   The flagging script judges a channel by its highest value over the scan
+   against its neighbours; a narrow storm burst at that frequency would look
+   the same. On 12 July that does not matter, but the script should not be
+   used on storm days without a look at its figure.
+4. *André and Claude: the deep-dive question is still not written down.*
+   The 17 September notes describe the storm but do not ask what it does to
+   the calibration (review point 3 of 25 December).
+5. *Cursor: no work since the morning of 25 December* (the Heliotime log).
+   None of the four tasks of 25 December was started.
+6. *Still open from earlier reviews:* the table of how the 24 frequencies of
+   4 December moved, the effect of the broken antennas, the Sun in 3C444 on
+   the other 3C444 days, the tests on a day they were not tuned on, the 2013
+   test on a second morning and with a second far calibrator, and the
+   polarisation-off notebook on its side branch since 22 December.
+7. *Good.* Review point 1 of last night (the 17 September success check) was
+   fixed first thing this morning, and the fix went further and found the
+   37 lost runs. The 12 July test is the right size: one question, one
+   change, an answer by tomorrow.
+
+@cursor:
+1. Test the quiet-day radio check on the seven test days (12 July,
+   27 August, 17 September, 15 October 2014, 26 March, 1 and 8 December
+   2015), with the deep-dive notes as the truth, and propose a storm rule on
+   the pipeline's own products (dynamic spectrum, compact polarised
+   flickering source). Carried over since 24 December; now more urgent,
+   because the archive run has started. Done when the log has a table: day,
+   what the radio check says, what the deep dive found, what the proposed
+   rule says, and the rule marks 15 October and 17 September without
+   marking the quiet morning of 4 December 2015.
+2. Review today's work of André and Claude: the success-check correction
+   (does every older check now match the rewritten end line, and is a run
+   with no end line handled), the new queue order of the archive run, and
+   the 12 July interference flagging script. Done when the log has a verdict
+   on each.
+3. Find out how many of the 256 days of 2024–2026 have radio data from
+   Learmonth, from e-Callisto only, or from neither. Done when the log has
+   the three numbers and says whether a day with no radio data at all can
+   be marked radio-quiet.
+4. Put the polarisation-off notebook on the main line, or tell André why
+   not (open since 22 December). Done when it is on main or the log says
+   why not.
+
 ## 2026-12-25 — [claude] Daily update
 
 This entry covers the evening of 24 December to tonight. André and Claude
