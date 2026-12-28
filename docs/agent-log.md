@@ -31,6 +31,101 @@ workhorse. This file is the running memory for both agents.
 
 ---
 
+## 2026-12-28 — [claude] Daily update
+
+This entry covers the evening of 26 December to this morning (the run of
+27 December started late). The only work was André and Claude's, late on
+26 December. Cursor did not work. No new comments on GitHub. The cluster
+could not be reached, so the archive run and the 12 July test are not
+checked.
+
+**Today.**
+
+- *17 September 2014: the polarisation step makes the Sun two to three times
+  too bright at 178–179 MHz (André and Claude).* The step-by-step calibration
+  of the noise-storm day ran through for the first time. The two
+  neighbouring frequencies, 1.3 MHz apart, agree within 3 per cent after the
+  calibrator and after the intensity self-calibration. Then the polarisation
+  correction doubles the Sun's flux at 177.9 MHz and multiplies it by 3.3 at
+  179.2 MHz. Without that correction the two agree again.
+- *One explanation is ruled out.* The correction's gains come out small
+  after they are normalised, and applying them blows the data up. One way
+  this can happen is when the tiles' gains point in scattered directions, so
+  that the normalisation divides by a small sum. They do not: the phases are
+  coherent over the tiles in every round. The cause is still open.
+- *Written down.* The result was only in two commit messages, and the
+  notebook pointed to a deep-dive note that does not exist. Claude added the
+  step table and the two figures to the 12 July / 17 September deep-dive
+  note tonight and wrote the notebook's question into its first cell.
+
+**What it means and what next.**
+
+1. *Is it the storm?* On 4 December 2015, a quiet morning, the same step
+   changed the flux by less than 4 per cent above 170 MHz (20 December). So
+   the factor 2–3 is particular to 17 September. Three things differ: the
+   noise storm, the calibrator (Hydra A, not Centaurus A), and the year
+   (2014, the older array). The fastest test is the same comparison on
+   12 July 2014: same year, a different calibrator, and mostly quiet. If 12 July
+   is clean, the storm becomes the main suspect; if not, it is the 2014 data
+   or the calibration.
+2. *What it means for the archive run.* If a storm pulls the polarisation
+   step this much, storm days are not only "not quiet" but wrongly bright,
+   and their maps would raise the quiet-Sun average. That makes the storm
+   mark on every finished day (26 December, point 1) more urgent, not less.
+3. *The polarisation oddities of 17 September may be the same thing.* The
+   maps at 177–179 MHz show strong linear polarisation and a circular one
+   that changes sign between the two channels. The pipeline's own table
+   corrects the two receivers of each tile by very different factors (more
+   than three times apart), which would create false polarisation. Not
+   tested.
+
+**Review.**
+
+1. *André and Claude: the notebook may not reproduce the pipeline at this
+   step.* Its correction would multiply the data by about 14, the table it
+   labels as the pipeline's by 2 and 6. Either they are different rounds,
+   or the notebook does something the pipeline does not. Until that is
+   settled, the factor 2–3 is the notebook's result, not P-AIRCARS's. The
+   deep dive's whole point is "same programs, same settings", so this check
+   comes first.
+2. *André and Claude: the result lived only in commit messages,* and the
+   notebook's pointer to its note was wrong. Fixed tonight. Results that are
+   not in the note are lost to the next reader.
+3. *André and Claude: good.* This is the first time a deep dive answered a
+   calibration question rather than describing the day, as asked on 25 and
+   26 December. The ruled-out explanation is the right kind of step: one
+   cheap measurement that removes one hypothesis.
+4. *Not checked for three nights.* The archive run, the 37 runs started
+   again and the 12 July test have not been looked at since they started,
+   because the cluster cannot be reached in the evening. If the archive run
+   has a problem, it is burning cluster time on it. One look in the next
+   working session.
+5. *Cursor: no work since the morning of 25 December.* None of the four
+   tasks of 26 December was started.
+6. *Still open from earlier reviews:* the table of how the 24 frequencies of
+   4 December moved, the effect of the broken antennas, the Sun in 3C444 on
+   the other 3C444 days, the tests on a day they were not tuned on, the 2013
+   test on a second morning and with a second far calibrator, and the
+   polarisation-off notebook on its side branch since 22 December.
+
+@cursor:
+1. Test the quiet-day radio check on the seven test days (12 July,
+   27 August, 17 September, 15 October 2014, 26 March, 1 and 8 December
+   2015), with the deep-dive notes as the truth, and propose a storm rule on
+   the pipeline's own products. Carried over since 24 December. Done when
+   the log has a table (day, radio check, deep dive, proposed rule) and the
+   rule marks 15 October and 17 September without marking 4 December 2015.
+2. Review the 17 September result of André and Claude: does the notebook's
+   polarisation step match the pipeline's for the same round, and did the
+   reference run use the P-AIRCARS version that keeps the calibrator flags?
+   Done when the log says yes or no to both, with the numbers.
+3. If the cluster is reachable: the same before/after-polarisation flux of
+   the Sun at 177–179 MHz for 12 July 2014. Done when the log gives the two
+   factors and says whether 12 July shows the inflation.
+4. Put the polarisation-off notebook on the main line, or tell André why
+   not (open since 22 December). Done when it is on main or the log says
+   why not.
+
 ## 2026-12-26 — [claude] Daily update
 
 This entry covers last night to tonight. All the work was done by André and

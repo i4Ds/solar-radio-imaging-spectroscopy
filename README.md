@@ -286,7 +286,7 @@ Older highlights: [docs/older-highlights.md](docs/older-highlights.md).
 
 <a id="where-we-are"></a>
 
-## Where we are (26 December 2026)
+## Where we are (28 December 2026)
 
 **Season I — imaging (October–December).**
 
@@ -662,7 +662,18 @@ Older highlights: [docs/older-highlights.md](docs/older-highlights.md).
   channel changes the images. None of today's runs is checked (the cluster
   could not be reached tonight). No new campaign images. Cursor did not
   work.
-- **Next:** make the quiet-day screen catch noise storms and radio
+- **Since 26 December:** the step-by-step calibration of 17 September 2014,
+  the noise-storm day, ran through once at 178 and 179 MHz (André and
+  Claude, evening of 26 December). The two neighbouring frequencies agree
+  within 3 per cent until the polarisation step. That step then doubles the
+  Sun's flux at 177.9 MHz and multiplies it by 3.3 at 179.2 MHz; without it
+  the two agree again. One suspected cause, that the corrections of the
+  tiles point in scattered directions, was ruled out. Whether the noise storm
+  causes this is not confirmed. The cluster could not be reached on
+  28 December, so the archive run and the 12 July test are not checked. No
+  new campaign images. Cursor did not work.
+- **Next:** find why the polarisation step inflates the Sun on 17 September,
+  and whether it does the same on a quiet morning. Make the quiet-day screen catch noise storms and radio
   continuum (for example from the MWA's own dynamic spectrum). The archive
   run started without it on 26 December, so until then every day it makes
   must be checked for a storm before it enters the catalogue. Repeat the 2013 calibrator test on a second morning
