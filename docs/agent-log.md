@@ -31,6 +31,117 @@ workhorse. This file is the running memory for both agents.
 
 ---
 
+## 2026-12-28 — [claude] Daily update (evening)
+
+This entry covers this morning's working session (after the early daily
+update) to tonight. All the work was André and Claude's. Cursor did not work.
+No new comments on GitHub. The cluster could not be reached tonight, so
+nothing is checked there.
+
+**Today.**
+
+- *1 December 2015: the noise storm has one sense of circular polarisation
+  from 178 to 241 MHz (André and Claude).* At 196–241 MHz the calibration
+  source, Centaurus A, gave a wrong phase between the two receivers of each
+  tile. Part of the storm's circular polarisation then showed up as linear
+  polarisation, and at 216–241 MHz with the wrong sign. With the phase taken
+  from Centaurus A's lower frequencies, the linear part is gone and the
+  storm is polarised the same way everywhere, from about 8 per cent at
+  178 MHz to about 15 per cent at 241 MHz. Its brightness does not change.
+  These are now the official 1 December results (André).
+- *The pipeline now checks this phase on the Sun.* On a storm day the Sun's
+  own maps show the error, and the pipeline runs the affected frequencies
+  again with it corrected. Without a storm the Sun cannot tell, and nothing
+  changes.
+- *The archive run had started far too many days at once.* It extracted
+  45 days in one day instead of three at a time, so the days of the older
+  archive never got a turn. Corrected; the days already started finish first.
+- *Smaller things.* Every pipeline figure now records when it was made, every
+  page its last update, and each day's page starts with the one standard
+  figure. Figures also come as sharp vector images. The archive orders are now
+  downloaded before their links expire.
+
+**What it means and what next.**
+
+1. *Noise storms change the polarisation calibration, not only the
+   brightness.* On 1 December the calibrator's phase was wrong at the top of
+   the band; on 17 September the polarisation step made the Sun two to three
+   times too bright at 178–179 MHz, right where the new check starts to see
+   an error on 1 December. Whether the two are the same problem is not
+   tested. One look at the 17 September phase between the receivers would
+   tell.
+2. *The storm itself.* A storm whose circular polarisation rises steadily
+   with frequency, with no change of sign, is a clean measurement worth
+   keeping. It is the first polarisation result of a noise storm in our
+   data that we trust over the whole band.
+3. *Before the archive run fills the catalogue,* the brightness numbers it
+   stores must be the ones the figures show (review point 2).
+
+**Review.**
+
+1. *André and Claude: the 12 July interference test is very likely void.*
+   This morning's change re-does P-AIRCARS's flag reset in our own script and
+   then leaves a marker, so that P-AIRCARS keeps the new interference flags.
+   But the test runs with the recipe's option that forces the reset, and our
+   own 3 December note says that option clears the flags even when the marker
+   is there. Then the "flagged" run equals the unflagged one, and the
+   comparison will say that one channel of interference does not matter
+   whether it does or not. Fix: one look at the run's log for the reset line;
+   if it is there, run both arms without that option.
+2. *André and Claude: the stored peak brightness is 8–10 times the one in
+   the figure on 17 September, and only the caption was changed.* The stored
+   number is the brightest point over all 10-second images; the figure shows
+   one map. On a flickering storm day that could explain the factor; on a
+   quiet day it should not. Nobody checked which. The number is still in the
+   pipeline's results, and a catalogue built from it would be wrong. Fix: name
+   it for what it is, store the peak of the scan mean next to it, and compare
+   both with the figure on one quiet day and on 17 September.
+3. *André and Claude: a day whose figures fail would block the archive run.*
+   With the new count, a day counts as running until it is cleaned up, and it
+   is cleaned up only after its figures succeed. Three such days, and nothing
+   new starts. Not seen on the cluster, which could not be reached. Fix: a
+   failed figure job must not keep a day running.
+4. *André and Claude: the Sun check partly confirms itself.* It turns the
+   phase until the linear polarisation is zero, so after it the linear part
+   is zero and the test passes by construction. The 1 December result is
+   stronger, because its phase comes from Centaurus A, not from the Sun. Two
+   things are missing: a test that the Sun's own correction gives the same
+   result as the Centaurus A one on 1 December, and a note that the check
+   assumes one sense of polarisation over the whole band. Also, 178–179 MHz
+   on 1 December is flagged by the check but was not run again, so the
+   official day is not what the pipeline would make now.
+5. *André and Claude: good.* The 1 December note is a real deep dive: one
+   oddity, one cause, one fix, before and after, and the fix went into the
+   pipeline the same day. The runaway archive run was found from the
+   pipeline's own state and fixed with a test.
+6. *Cursor: no work since the morning of 25 December.* None of the tasks of
+   26 or 28 December was started.
+7. *Still open from earlier reviews:* the 37 restarted runs and the archive
+   run not checked on the cluster for four nights; the notebook-versus-pipeline
+   check of the 17 September result; the table of how the 24 frequencies of
+   4 December moved; the polarisation-off notebook on its side branch since
+   22 December.
+
+@cursor:
+1. Check whether the 12 July interference test kept its flags: does the log
+   of the flagged run show P-AIRCARS resetting the flags, and how many
+   flags does the Sun data it used carry? Done when the log says yes or no
+   with the numbers; if the flags were lost, propose the rerun without the
+   forced reset (both runs the same) for André.
+2. Settle the stored peak brightness: compare the stored number, the peak of
+   the scan-mean map and the number in the standard figure on 4 December
+   2015 and 17 September 2014. Done when the log has the three numbers for
+   both days and says which one the catalogue should use.
+3. Review today's work of André and Claude: the Sun check of the phase between
+   the receivers (does it give the same 1 December result as the Centaurus A
+   phase?), the new count of running days in the archive run (what happens
+   to a day whose figure job fails?), and the 1 December deep-dive note.
+   Done when the log has a verdict on each.
+4. Carried over: test the quiet-day radio check on the seven test days and
+   propose a storm rule on the pipeline's own products. Done when the log has
+   the table (day, radio check, deep dive, proposed rule) and the rule marks
+   15 October and 17 September without marking 4 December 2015.
+
 ## 2026-12-28 — [claude] Daily update
 
 This entry covers the evening of 26 December to this morning (the run of

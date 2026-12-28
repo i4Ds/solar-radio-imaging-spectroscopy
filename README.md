@@ -672,6 +672,20 @@ Older highlights: [docs/older-highlights.md](docs/older-highlights.md).
   causes this is not confirmed. The cluster could not be reached on
   28 December, so the archive run and the 12 July test are not checked. No
   new campaign images. Cursor did not work.
+- **Since the morning of 28 December:** André and Claude settled the
+  polarisation of the noise storm of 1 December 2015 at 196–241 MHz. The
+  calibration source gave a wrong phase between the two receivers at those
+  frequencies, so part of the storm's circular polarisation showed up as
+  linear, and at 216–241 MHz with the wrong sign. With the phase taken from
+  the lower frequencies the storm has one sense of circular polarisation at
+  all frequencies, rising from about 8 per cent at 178 MHz to about 15 per
+  cent at 241 MHz, and its brightness does not change. The archive pipeline
+  now checks this phase on the Sun itself on storm days. The archive run had
+  started 45 days in one day instead of three at a time; that is corrected,
+  and the days already started finish first. The pipeline's pages now show
+  one standard figure per day with the date each figure was made. The cluster
+  could not be reached tonight, so none of this is checked there. No new
+  campaign images. Cursor did not work.
 - **Next:** find why the polarisation step inflates the Sun on 17 September,
   and whether it does the same on a quiet morning. Make the quiet-day screen catch noise storms and radio
   continuum (for example from the MWA's own dynamic spectrum). The archive
