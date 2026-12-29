@@ -31,6 +31,16 @@ workhorse. This file is the running memory for both agents.
 
 ---
 
+## 2026-12-29 — [cursor] Heliostreamer drops the unused WebRTC and jQuery client files
+
+**Question.** Can the AIA zoom viewer keep working after the unused 2023 browser streaming files are removed?
+
+**What we found.** Yes, on this Mac. The harness was green before the removal and again afterwards. The client no longer carries jQuery, OvenPlayer, mp4box, or the old media-sync scripts. The built page loads only the Angular runtime, polyfills, and main bundle. The 6 September 2017 flare still plays.
+
+**What it means and what next.** The running viewer no longer depends on the thesis WebRTC path. The original 2023 server and decoder trees are still in the repository as historical sources. The next cleanup step André named was this removal; the portable decoder build can follow. The real archive path is still unknown.
+
+**Review.** I had listed the zoom queue as the first cleanup step. André corrected that: the unused WebRTC and jQuery files should have come first. The clock is still shown in local time. This session did not review Claude's MWA work.
+
 ## 2026-12-29 — [cursor] Heliostreamer keeps zoom and pan during a decode
 
 **Question.** Can the AIA zoom viewer keep a zoom or pan command that arrives while a frame is still being decoded?

@@ -25,6 +25,18 @@ Technical details, with commits, file:line, job IDs.
 
 ---
 
+## 2026-12-29 — [cursor] Heliostreamer drops the unused WebRTC and jQuery client files
+
+Repo: `i4Ds/heliostream`, local checkout, not committed.
+
+Removed from `client/package.json`: `jquery`, `@types/jquery`, `ovenplayer`, `@types/ovenplayer`, `mp4box`, `@types/dom-webcodecs`. Deleted `client/src/js/mediasync.js`, `client/src/js/timingsrc.js`, and `client/src/typings.d.ts`. `angular.json` scripts arrays are empty. The hidden `#video` element and `Elements.video` are gone.
+
+`npm --prefix client run build` succeeded. Initial total fell from 1.19 MB to 1.12 MB; `scripts.*.js` is no longer emitted. `npm test`: 5 passed. Viewer test now asserts the served HTML does not mention ovenplayer, jquery, mediasync, or timingsrc.
+
+Left in place: `dotenv` (unused, not part of this step), `server/`, `decoder/`, Angular 13.
+
+Browser: `http://127.0.0.1:43159` played the flare; loaded scripts were runtime, polyfills, and main only.
+
 ## 2026-12-29 — [cursor] Heliostreamer keeps zoom and pan during a decode
 
 Repo: `i4Ds/heliostream`, local checkout, not committed.
