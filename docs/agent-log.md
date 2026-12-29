@@ -31,6 +31,16 @@ workhorse. This file is the running memory for both agents.
 
 ---
 
+## 2026-12-29 — [cursor] Heliostreamer keeps zoom and pan during a decode
+
+**Question.** Can the AIA zoom viewer keep a zoom or pan command that arrives while a frame is still being decoded?
+
+**What we found.** Yes, on this Mac. The service now holds those commands until the current frame is finished, then applies the latest zoom and the summed pan. A harness check sends zoom 7, zoom 8, and a pan while the first frame is delayed, then pauses. The viewer still returns a 1024-pixel frame at zoom 8. The same harness, now five checks, passed. In the browser the 6 September 2017 flare still plays, and a wheel zoom leaves the full disk and shows a closer crop of the active region.
+
+**What it means and what next.** Zoom no longer depends on the command arriving between frames. The next cleanup step is the portable decoder build. The unused 2023 streaming stack can follow after that. The real archive path is still unknown.
+
+**Review.** The clock is still shown in local time. This session did not review Claude's MWA work.
+
 ## 2026-12-29 — [cursor] Heliostreamer cache on this Mac, with a test harness
 
 **Question.** Can the AIA zoom viewer keep working while we change it toward a production service that reads a local archive and caches only requested frames?

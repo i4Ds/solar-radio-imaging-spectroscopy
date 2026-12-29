@@ -25,6 +25,18 @@ Technical details, with commits, file:line, job IDs.
 
 ---
 
+## 2026-12-29 — [cursor] Heliostreamer keeps zoom and pan during a decode
+
+Repo: `i4Ds/heliostream`, local checkout, not committed.
+
+`runtime/server.mjs` Session now queues socket commands. Pending `Z` keeps the latest level. Pending `P` sums the deltas. Playback frames use the same queue. `sendFrame` no longer returns early when `busy`. After each JPEG the server sends `V;zoom;x;y`; the Angular client ignores unknown actions.
+
+`client/src/app/src/sun.ts`: removed the Angular `animate` import and the `requestAnimationFrame(animate)` call. The existing `setAnimationLoop` still drives `this.animate`.
+
+Harness: `npm test`, 5 passed. New test `zoom and pan sent during a decode are not dropped` sets `HELIO_FRAME_DELAY_MS=250`, sends `I`, `Z;7`, `Z;8`, `P;12;-8`, `B`, and requires `V;8;`.
+
+Browser on `http://127.0.0.1:43159`: full disk played; synthetic wheel events produced a closer crop. A direct socket probe returned `V;6;0;0` then `V;8;1536;1536`.
+
 ## 2026-12-29 — [cursor] Heliostreamer cache on this Mac, with a test harness
 
 Repo: `i4Ds/heliostream`, local checkout `/Users/csillag/Projects/heliostream`, branch `main`, not committed.
