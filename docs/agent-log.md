@@ -31,6 +31,16 @@ workhorse. This file is the running memory for both agents.
 
 ---
 
+## 2026-12-29 — [cursor] Heliostreamer cache on this Mac, with a test harness
+
+**Question.** Can the AIA zoom viewer keep working while we change it toward a production service that reads a local archive and caches only requested frames?
+
+**What we found.** Yes, on this Mac, for the 6 September 2017 AIA 171 hour. A harness now checks the decoder, the page, and 1024-pixel JPEG frames at the three zoom levels. That harness passed before any change, and again after each step. The service no longer downloads frames. It reads the local stand-in archive and copies a frame into the cache only when a session asks for it. After a short play of the flare movie, 54 of the 101 archive frames were in the cache. The archive still held 101 frames. The movie window now comes from the archive times, not from a fixed clock.
+
+**What it means and what next.** We can keep changing the viewer in steps without losing the working movie. Until the FHNW virtual machine exists, development and production both stay on this Mac. Next cleanup steps, each after the same harness: queue zoom and pan so they are not dropped, make the decoder build portable, then the unused 2023 streaming stack. The real archive path is still unknown.
+
+**Review.** This session did not review Claude's MWA work. The viewer still shows the clock in local time, and zoom from the browser wheel remains unreliable. Those are known defects, not new results.
+
 ## 2026-12-28 — [claude] Daily update (evening)
 
 This entry covers this morning's working session (after the early daily

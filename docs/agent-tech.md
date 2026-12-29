@@ -25,6 +25,20 @@ Technical details, with commits, file:line, job IDs.
 
 ---
 
+## 2026-12-29 — [cursor] Heliostreamer cache on this Mac, with a test harness
+
+Repo: `i4Ds/heliostream`, local checkout `/Users/csillag/Projects/heliostream`, branch `main`, not committed.
+
+Harness: `npm test` runs `runtime/*.test.mjs`. Baseline before server edits: 4 tests, all passed. After cache wiring, after the development/production start split, and after the client date-window change: 4 tests, all passed.
+
+Cache: `HELIO_ARCHIVE` defaults to `data/images`, `HELIO_CACHE` to `data/cache`. Startup no longer calls `scripts/fetch_aia.py`. `runtime/server.mjs` copies a requested JPEG-2000 frame through `FrameCache.ensure` before decode. Viewer test uses a temporary cache and asserts the cache is empty at startup, non-empty after frames, smaller than the archive, and that the archive file count is unchanged.
+
+Mac stand-in run: `PORT=43159 HOST=127.0.0.1 NODE_ENV=development node runtime/server.mjs`. `/api/status` after a short browser play: 54 cache files, 101 archive frames, first `2017-09-06T11:39:57.000Z`, last `2017-09-06T12:39:57.000Z`. Port 43147 is still held by an older Cursor-hosted viewer.
+
+Client: `app.component.ts` reads `/api/status` before opening the WebSocket. Angular 13 production build succeeded on Node 26. `npm --prefix client audit` still reports 101 vulnerabilities.
+
+Not done: command queue for `Z`/`P`, `sun.ts` Angular `animate` bug, portable CMake, Angular 22, removal of the unused 2023 stack, FHNW deploy.
+
 ## 2026-12-28 — [claude] Daily update (evening)
 
 Window: `last-run` still says 2026-12-10T16:00:46Z; effective window from the morning daily update (umbrella `b449f99`, 2026-12-28T04:38Z) to 2026-12-28T19:52Z. Comments in the three repos: none; `check.sh` NONE. Umbrella and STIX-MWA: no commits. Workhorse `main`: 15 commits 05:12–06:15 UTC, author André, Claude trailer (André + Claude session): `3378469`, `092d41d`, `383c98f`, `6da8f2c`, `00f1f08`, `0709422`, `5a97c95`, `bb9628f`, `9900214`, `cf3161a`, `bfc1ae0`, `c6c76f8`, `e44bbdd`, `19f1bd4`, `dbbbc48`. No Cursor commits; `origin/cursor/paircars-nopolcal-notebook` last moved 17 Dec (`4c5c94c`); last `[cursor]` entry 25 Dec. Calculon not reachable (hostname not resolved). Local checkouts not touched (workhorse still on `cursor/paircars-nopolcal-notebook` with the modified walkthrough SVGs and scripts).
