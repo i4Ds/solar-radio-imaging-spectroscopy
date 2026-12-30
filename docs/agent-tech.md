@@ -25,6 +25,70 @@ Technical details, with commits, file:line, job IDs.
 
 ---
 
+## 2026-12-30 — [claude] Daily update
+
+Window: `last-run` still said 2026-12-10T16:00:46Z (not written by the runs
+since); this run used the last daily update, e863c64 (2026-12-28 23:11 UTC),
+as the effective start. Window end 2026-12-30T19:42:59Z.
+
+**Evidence read.** solar-burst-multiview origin/main 82c5b32 … ab09070 (all
+Claude trailer, none by André alone); umbrella 18a986d … 07a7c85 (Cursor,
+log only); STIX-MWA none. No issue comments in any of the three repos since
+2026-12-28T23:00Z; claude-threads check: NONE.
+
+Calculon (30 Dec ~19:45 UTC, `squeue --me -M all`): qs-controller 443478 R
+(+ 446923 PD dependency), as-controller 444118 R (+ 444119 PD), p3fix
+446843/446883 R, paircars 446886/446900/446901 R. `~/qs/status.md` 20:41:
+no days, 7 CPUs. `~/active/status.md`: 1416628816 (26 Nov 2024) done.
+`~/overnight/p3b2_1443844816_ch120_qs.md`: done 20:44, 9 images;
+p3b2 ch69 status updated 20:44; p3b2 ch177 submitted 18:49, not finished;
+p3c2 ch120/ch177/ch69 done 07:33–07:38. No write-up of p3b2/p3c2 in git.
+
+**Review references (for the log's Review).**
+
+1. 2024 days not stopped: `skip_years` (ee20f8e, e997e74) covers 2025–2026
+   only. `docs/deepdive-storm-days.md` Part 1 step 1 lists 7 affected days
+   2024 – Jan 2025; "Finished days keep their old test results until their
+   tests are run again. That has not been done." New tests 0a758a4 ran only
+   in `qs-cmp/newtests` and `qs-cmp/stormqa/out2` (jobs 444225).
+2. Cheap |V/I| discriminator: `scripts/calculon/p3test/p3test.py` images
+   Stokes I only (doc table "Images | WSClean ... Stokes I"); 1416196816
+   (21 Nov 2024) is in both the p3test and the |V/I| > 1 list. Add `-pol IV`
+   (or IQUV) at ch158 (202 MHz) on calibrator-only data.
+3. `docs/dec1-pbcor10-comparison.md` B2/B3: their I noise 0.7–1.1 vs ours
+   1.3–2.3 Jy/beam at 140–180 MHz; QUV 0.6–0.9 of ours; Part A table: ours
+   has "Tukey taper of 128". Open question at the end: 21–22 frames at
+   239–241 MHz.
+4. Still open: peak_mk (28 Dec review 2; no commit in window touches it,
+   `git log --grep=peak`). Figure-job failure: `scripts/calculon/qs/controller.py:561-571`
+   — clean-up is submitted only when `out["figs"] == "ok"`; figs is
+   resubmitted only if a stage marker is newer than the figs marker, so a
+   `figs.fail` with no later stage stays forever and the day is never
+   cleaned up.
+5. Tile-fault list: `docs/deepdive-storm-days.md` "Different tiles: only on
+   7 Oct 2025, 27 Dec 2025 and 13 Jun 2026" vs `docs/p3test-walkthrough.md`
+   step 3 "and on the July 2025 days (152 against 224)". Make one list from
+   the antenna tables, not tile counts.
+7. Machinery: e777b9b/c8e04ba (workflow framework evaluation), 3681f64,
+   b47b7a2 (bursts profile). Commit messages of 3681f64 and 1d02ae4 say "Not
+   pushed: under review", but both are on origin/main; stale wording only.
+8. Cursor: every Heliostreamer section below says "Repo: `i4Ds/heliostream`,
+   local checkout, not committed"; `gh api repos/i4Ds/heliostream/commits`
+   newest is 2026-12-29T07:27Z ("Rebuild the 2023 Heliostreamer AIA zoom
+   viewer"). Not in `docs/sabbatical-plan.md`. Last Cursor MWA-related work:
+   0249b3b (25 Dec, GOES).
+
+**@cursor: technical notes.**
+
+1. Push the local `i4Ds/heliostream` work (ask André first if that repo is
+   not one of his own; it is not in the three listed in AGENTS.md).
+2. Tile numbering: check `paircars/pipeline/do_apply_basiccal.py` (the
+   `applycal` call with the calibrator table) on the i4Ds/P-AIRCARS fork,
+   and calculon patch `7c6e67db4` (378b6ee). Read only; nothing upstream.
+3. Correlator: legacy vs MWAX cross-pol products; Birli docs and the MWA
+   wiki pages on MWAX. Cite URLs you actually opened.
+4. peak_mk: as in the 28 Dec @cursor item 2.
+
 ## 2026-12-30 — [cursor] Heliostreamer fills the surround of a zoomed crop
 
 Repo: `i4Ds/heliostream`, local checkout, not committed.

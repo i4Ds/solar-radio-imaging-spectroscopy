@@ -286,7 +286,7 @@ Older highlights: [docs/older-highlights.md](docs/older-highlights.md).
 
 <a id="where-we-are"></a>
 
-## Where we are (28 December 2026)
+## Where we are (30 December 2026)
 
 **Season I — imaging (October–December).**
 
@@ -686,8 +686,42 @@ Older highlights: [docs/older-highlights.md](docs/older-highlights.md).
   one standard figure per day with the date each figure was made. The cluster
   could not be reached tonight, so none of this is checked there. No new
   campaign images. Cursor did not work.
-- **Next:** find why the polarisation step inflates the Sun on 17 September,
-  and whether it does the same on a quiet morning. Make the quiet-day screen catch noise storms and radio
+- **Since the evening of 28 December:** André paused the quiet-Sun archive
+  run on 29 December (finish what is running, then stop, and no new days
+  from 2025–2026). On 30 December it held no days; 19 days have finished
+  maps. The reason is the newer data, from 2024 on. André and Claude found
+  three problems there. First, when the Sun and the calibration source were
+  observed with different sets of tiles (7 October 2025, 27 December 2025,
+  13 June 2026, and by the tile count the July 2025 days), P-AIRCARS gives
+  56 of 184 tiles the calibration of another tile. Calibrated by hand with
+  the right tiles, 7 October 2025 shows the quiet disk and one bright
+  source; P-AIRCARS's maps show only a spot. A run with the tiles matched by
+  name is being tested. Second, on 10 of the 11 finished days from 2024–2026
+  the circularly polarised part of the noise storm comes out larger than its
+  total brightness above 180 MHz. That is impossible, so it is an instrument
+  or software fault; it is seen on none of the 8 days from 2014–2015. The
+  tiles match on the 2024 days, so this is a second fault, cause not
+  confirmed. Third, on these days the images are about 12.8 seconds apart,
+  not 10 as they were labelled. The tests now catch the impossible
+  polarisation. On 27 August 2014 the polarisation (leakage) step makes
+  217.6 MHz 10 per cent fainter than its neighbour; without it the two agree.
+  With 17 September this is the second day where that step changes the
+  brightness. On 12 July 2014 the brightness jumps at 131.84 MHz come from
+  interference at 132.0 MHz; the archive pipeline now flags interference in
+  the Sun data before P-AIRCARS. The new burst pipeline (bursts at the
+  original time step) finished its first day, 26 November 2024: 13 of the
+  14 bursts found in the first image are instrumental (every frequency
+  doubles at once, cause not confirmed); one event of about 150 seconds is
+  likely solar. P-AIRCARS maps of 1 December 2015 made on another machine
+  agree with ours within 3 per cent in brightness from 88 to 241 MHz; their
+  polarisation has the same sign error at 216–241 MHz that we corrected on
+  25 December. Cursor worked on Heliostreamer, a viewer for zooming into
+  AIA images. No new campaign images.
+- **Next:** find what in the 2024–2026 data makes the polarisation larger
+  than the brightness (first on calibrator-only maps, without P-AIRCARS's
+  self-calibration), and whether matching the tiles by name brings the disk
+  back on 7 October 2025. Find why the polarisation step changes the Sun's
+  brightness on 17 September and 27 August 2014. Make the quiet-day screen catch noise storms and radio
   continuum (for example from the MWA's own dynamic spectrum). The archive
   run started without it on 26 December, so until then every day it makes
   must be checked for a storm before it enters the catalogue. Repeat the 2013 calibrator test on a second morning

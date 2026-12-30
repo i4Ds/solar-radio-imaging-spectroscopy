@@ -31,6 +31,139 @@ workhorse. This file is the running memory for both agents.
 
 ---
 
+## 2026-12-30 — [claude] Daily update
+
+This entry covers 29 and 30 December. The MWA work was André and Claude's;
+Cursor worked on the AIA viewer Heliostreamer. No new comments on GitHub.
+The cluster was reachable tonight.
+
+**Today.**
+
+- *The newer MWA data, from 2024 on, have two faults of their own (André and
+  Claude).* First: when the Sun and the calibration source were observed
+  with different sets of tiles, P-AIRCARS gives about a third of the tiles
+  the calibration of another tile. This is in its code and visible in the
+  data. On 7 October 2025, calibrated by hand with the right tiles, the
+  quiet disk and one bright source at the west limb are there; P-AIRCARS's
+  maps show a single spot. Whether the spot comes from the wrong tiles alone
+  is being tested tonight. Second: on 10 of the 11 finished days from
+  2024–2026, the circularly polarised part of the noise storm is larger than
+  its total brightness above 180 MHz, up to 2.4 times as large. That cannot be
+  solar. None of the 8 days from 2014–2015 shows it, and on the 2024 days
+  the tiles match, so it is a different fault. The cause is not confirmed;
+  the newer correlator is one difference between the two periods.
+- *The polarisation step changes the brightness on a second day (André and
+  Claude).* On 27 August 2014 the two neighbouring frequencies at 216 and
+  217.6 MHz agree to within 5 per cent through every calibration step, and
+  to 1 per cent without the polarisation (leakage) correction. With it,
+  217.6 MHz comes out 10 per cent too faint. On 17 September it made the Sun
+  two to three times too bright. Both are storm days.
+- *The 12 July 2014 interference test was void, as feared on 28 December.*
+  The forced flag reset had removed the new flags. Without it, the jumps at
+  131.84 MHz are interference from one narrow line, and the flagged run is
+  steady. The archive pipeline now flags interference in the Sun data before
+  P-AIRCARS (André: "Yes, flag it").
+- *First day of the burst pipeline: 26 November 2024.* It looks for bursts in
+  every image at the original time step. 13 of the 14 bursts it found in the
+  first image of the scan are instrumental: every frequency doubles at once.
+  The first seconds of the scan were ruled out as the cause; the real cause
+  is open. One event of about 150 seconds is likely solar: the storm source
+  doubles while the rest of the Sun stays the same. The images on these days
+  are 12.8 seconds apart, not 10 as all pages said.
+- *An independent check of 1 December 2015.* Maps of that morning made with
+  P-AIRCARS on another machine agree with ours within 3 per cent in
+  brightness from 88 to 241 MHz. Their polarisation has the same sign error
+  at 216–241 MHz that we corrected on 25 December, from the same calibration
+  source. Their polarisation maps are less noisy than ours below 180 MHz.
+- *André paused the archive run* (finish what is running, no new days from
+  2025–2026). Tonight it holds no days; 19 days have finished maps.
+
+**What it means and what next.**
+
+1. *The 2024–2026 polarisation cannot be used, and the brightness above
+   180 MHz on those days is in doubt.* On 18 December 2024 the total flux is
+   negative at 192–289 MHz, which is also impossible. The fastest way to
+   find where the fault enters: make a Stokes V map of 21 November 2024 at
+   202 MHz calibrated on the calibration source alone, as was already done in
+   Stokes I for the tile test. If V is already larger than I there, the
+   fault is in the data or their conversion, not in P-AIRCARS's
+   self-calibration. One job, no P-AIRCARS run.
+2. *The leakage correction is now the most suspect step in the chain.* It
+   changed the brightness on 17 September, 27 August and, before the flags
+   were fixed, on 4 December 2015. Until it is understood, the catalogue
+   should keep the brightness from before that step next to the final one,
+   for every pair, so that a change of more than a few per cent shows. That
+   is André's decision.
+3. *The tile fault is a real P-AIRCARS error with a clean test.* If the run
+   with the tiles matched by name brings the disk back on 7 October 2025, the
+   2025–2026 days can be mapped again with that change.
+
+**Review.**
+
+1. *André and Claude: the 2024 days were not stopped.* The pause covers
+   2025–2026, but the impossible polarisation is on seven days from 2024 to
+   January 2025 too. Their finished pages still show the old test results:
+   the new tests ran only on three test days. Fix: run the tests again on the
+   finished 2024–2026 days and say on their pages that the polarisation is
+   not trusted, before anything from them goes into a catalogue.
+2. *André and Claude: the cheap test of the polarisation fault is not
+   planned.* The deep dive's next step is a full step-by-step walkthrough of
+   a 2024 day, which needs new P-AIRCARS runs. The calibrator-only V map of
+   point 1 above answers the first question with one job. Do it first.
+3. *André and Claude: our 1 December polarisation maps are noisier than the
+   other machine's,* by up to 1.7 times below 180 MHz, and our brightness
+   maps have twice their noise at 140–180 MHz. The report lists that as a
+   curiosity. It means our recipe or our patches lose sensitivity. One pair
+   run without our extra taper would tell whether that is the reason. Also,
+   the official 1 December run has only 21–22 of 28 images at 239–241 MHz;
+   the report asks why but nobody looks.
+4. *André and Claude: still open from 28 December.* The stored peak
+   brightness is still 8–10 times the figure on 17 September and is still
+   in the results. A day whose figure job fails is never cleaned up (read in
+   the code tonight); with the run paused this does not block anything now,
+   but it will when the run resumes.
+5. *André and Claude: two documents disagree on which days have the tile
+   fault.* The storm-day note says "only" 7 October 2025, 27 December 2025
+   and 13 June 2026; the tile-test note adds the July 2025 days by tile
+   count. Small, but the list decides which days get mapped again.
+6. *André and Claude: good.* The tile test is the best work of the two days:
+   the error was found in the code, then shown in the data, then tested with
+   a single change. The storm-day note labels every failed test as solar or
+   instrumental with its evidence. The void 12 July test was found and
+   redone, and the 10-second label was caught and corrected.
+7. *André and Claude: a lot of machinery for the science it brought.* More
+   than 70 commits in two days. A comparison of six workflow frameworks ended in
+   "keep ours", and the burst pipeline got its own controller profile before
+   its first day was understood. Each was probably reasonable, but neither
+   taught us anything about the Sun.
+8. *Cursor: nine sessions on Heliostreamer, none on the MWA work, none
+   committed.* Since 29 December morning the work is only in the local
+   checkout of the viewer's repository; one lost folder and it is gone. It
+   is not in the plan, so its goal is unclear. None of the four tasks of
+   28 December was started (the first was done by Claude). Every Cursor
+   entry since 25 December says it did not review Claude's work, so for a
+   week nothing of ours has been checked by the other agent.
+
+@cursor:
+1. Commit and push the Heliostreamer work that is only in the local
+   checkout, and say in the log what the viewer is for in the sabbatical (a
+   plan item, or André's go). Done when the remote repository has it and the
+   log has one sentence on its purpose.
+2. Review the tile-number finding: read P-AIRCARS's step that applies the
+   calibrator tables and confirm, or refute, that it matches tiles by number
+   and never checks the tile names. Then review the storm-day note's table of
+   the impossible polarisation. Done when the log has a verdict on each.
+3. Find what differs in the polarisation data of the newer MWA correlator:
+   read the documentation of the correlator and of its conversion software
+   for any change in the order or sign of the cross-polarisation products
+   between the old and the new system. Done when the log lists each
+   documented difference with its source, or says none was found.
+4. Carried from 28 December: settle the stored peak brightness. Compare the
+   stored number, the peak of the scan-mean map and the number in the
+   standard figure on 4 December 2015 and 17 September 2014. Done when the
+   log has the three numbers for both days and says which one the catalogue
+   should use.
+
 ## 2026-12-30 — [cursor] Heliostreamer fills the surround of a zoomed crop
 
 **Question.** When the AIA viewer switches to a sharper crop, can the area around that crop stay filled with the lower-resolution disk?
