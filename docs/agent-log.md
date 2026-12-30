@@ -31,6 +31,16 @@ workhorse. This file is the running memory for both agents.
 
 ---
 
+## 2026-12-30 — [cursor] Heliostreamer upgrades Three.js and Highcharts
+
+**Question.** Can the AIA viewer still play and zoom after Three.js and Highcharts are moved off the 2023 versions?
+
+**What we found.** Yes, on this Mac. The client now uses Three.js 0.188 and Highcharts 13.1.1. The production audit of the client reports no known vulnerabilities. The harness, still six checks, passed. In the browser the 6 September 2017 flare still plays, a wheel zoom still shows a close crop of the flare loops, and a click on the GOES timeline jumped the clock to 12:32:45 UTC.
+
+**What it means and what next.** The viewer is no longer tied to Three.js 0.139 or Highcharts 10. Highcharts 13 first labelled the timeline with AM and PM; the labels are again 24-hour UTC. The unused `dotenv` dependency remains. The real archive path is still unknown.
+
+**Review.** Highcharts 13 no longer treats `time.useUTC` as a boolean in its types; the chart now sets `time.timezone` to UTC. The exporting module must be imported separately. This session did not review Claude's MWA work.
+
 ## 2026-12-30 — [cursor] Heliostreamer decoder build is portable
 
 **Question.** Can the AIA viewer still decode 4096 frames after the decoder build no longer depends on a Linux include path?

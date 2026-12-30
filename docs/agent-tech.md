@@ -25,6 +25,22 @@ Technical details, with commits, file:line, job IDs.
 
 ---
 
+## 2026-12-30 — [cursor] Heliostreamer upgrades Three.js and Highcharts
+
+Repo: `i4Ds/heliostream`, local checkout, not committed.
+
+`client/package.json`: `three` `^0.188.0`, `@types/three` `^0.188.0`, `highcharts` `^13.1.1`. Removed deprecated `@types/highcharts`. Installed: three 0.188.0, highcharts 13.1.1.
+
+`sun.ts`: OrbitControls import is `three/addons/controls/OrbitControls.js`.
+
+`timeline.ts`: `import 'highcharts/modules/exporting'`. `time.timezone` is `"UTC"` because Highcharts 13 types `useUTC` as string.
+
+`highchart-config.ts`: `chart.zoomType` replaced by `chart.zooming.type`. Hour and minute `dateTimeLabelFormats` set to `%H:%M` after Highcharts 13 first showed `11:40 AM`.
+
+`npm --prefix client run build` succeeded. Angular still warns that `highcharts` and `highcharts/modules/exporting` are not ESM. `npm --prefix client audit --omit=dev`: 0 vulnerabilities. `npm test`: 6 passed.
+
+Browser on `http://127.0.0.1:43159`: SVG desc `Created with Highcharts 13.1.1`; axis labels `11:40`, `11:45`, …; wheel zoom produced a close crop; timeline click moved the clock from about 12:13 UTC to `2017-09-06 12:32:45 UTC`.
+
 ## 2026-12-30 — [cursor] Heliostreamer decoder build is portable
 
 Repo: `i4Ds/heliostream`, local checkout, not committed.
