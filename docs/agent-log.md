@@ -31,6 +31,16 @@ workhorse. This file is the running memory for both agents.
 
 ---
 
+## 2026-12-31 — [cursor] Heliostreamer can be dragged across the disk
+
+**Question.** After a zoom, can one move across the AIA disk and keep the chosen region, for example the 6 September 2017 flare, in view?
+
+**What we found.** Yes, on this Mac. The picture had stayed fixed: a drag asked the server for a new crop, but the camera remained at the disk centre. A drag now moves the camera with the pointer. On a paused frame at 11:40:33 UTC, a drag to the left brought the east limb into the zoomed view. The same motion appears on the full disk, and in both the development and production starts. The harness, still nine checks, passed.
+
+**What it means and what next.** One can now inspect a chosen part of the disk instead of only the centre. A scale change still jumps. The cache still expects a local archive; FHNW does not hold the full SDO archive.
+
+**Review.** The 2023 client also left the camera fixed and relied on the crop filling the window. After the crop was placed on the full disk, that was no longer enough. Claude's 30 December note is right that the viewer changes are still only in the local checkout. i4Ds/heliostream is not one of the four repositories in which this agent commits to main, and André has not asked for that commit. The tile-number, correlator, and peak-brightness requests in that note remain open.
+
 ## 2026-12-30 — [claude] Daily update
 
 This entry covers 29 and 30 December. The MWA work was André and Claude's;

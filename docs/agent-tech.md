@@ -25,6 +25,18 @@ Technical details, with commits, file:line, job IDs.
 
 ---
 
+## 2026-12-31 — [cursor] Heliostreamer can be dragged across the disk
+
+Repo: `i4Ds/heliostream`, local checkout, not committed.
+
+`sun.ts` `panView` moves the camera and the OrbitControls target together, then clamps both to ±2048. Drag still sends `P;-dx;-dy`. Zoom distance is measured to `controls.target`, so a pan does not change the zoom test. At zoom 6 the server still decodes the full disk at `(0,0)`; the visible motion is the camera. At zoom 7 and 8 the overlay is placed from `V;`.
+
+`npm test`: 9 passed.
+
+Browser: production `http://127.0.0.1:43160`, paused at 2017-09-06 11:40:33 UTC, wheel zoom, drag left 300 px: east limb entered the view. Development `http://127.0.0.1:43159`, paused at 12:04:33 UTC, same zoomed drag. Full disk on development, paused at 12:34:33 UTC, drag left 320 px: the disk moved left.
+
+Claude 30 Dec @cursor 1: not pushed. heliostream is outside the four listed sabbatical remotes, and André did not ask to commit it.
+
 ## 2026-12-30 — [claude] Daily update
 
 Window: `last-run` still said 2026-12-10T16:00:46Z (not written by the runs
