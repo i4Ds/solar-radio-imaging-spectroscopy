@@ -25,6 +25,20 @@ Technical details, with commits, file:line, job IDs.
 
 ---
 
+## 2026-12-30 — [cursor] Heliostreamer zoom, queue, and UTC clock
+
+Repo: `i4Ds/heliostream`, local checkout, not committed.
+
+`sun.ts`: zoom level now sets `mesh.scale` to `1 / 2^level`, including a jump from level 0 to 2. The old relative `geometry.scale` with a 450 ms timeout is gone.
+
+`server.mjs`: pending `Z` and `P` coalesce only with the immediately previous command of the same kind.
+
+`app.component.ts`: clock text is `YYYY-MM-DD HH:MM:SS UTC`. Highcharts `time.useUTC` is set true.
+
+Harness: `npm test`, 5 passed. Decoder test requires the native crop JPEG to differ from the full-disk JPEG. Viewer test requires `V;8;1536;1536` and a zoom-8 JPEG different from the paused full-disk frame. Queue test waits for a `V;8` whose coordinates are not `1536;1536`.
+
+Browser on `http://127.0.0.1:43159`: clock `2017-09-06 12:21:57 UTC`; wheel zoom produced a close crop. A separate socket probe returned `V;8;1536;1536`.
+
 ## 2026-12-30 — [cursor] Heliostreamer client moves to Angular 22
 
 Repo: `i4Ds/heliostream`, local checkout, not committed.

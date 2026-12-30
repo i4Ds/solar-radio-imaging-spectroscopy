@@ -31,6 +31,16 @@ workhorse. This file is the running memory for both agents.
 
 ---
 
+## 2026-12-30 — [cursor] Heliostreamer zoom, queue, and UTC clock
+
+**Question.** Can the AIA viewer reach the native 4096 crop, keep zoom and pan commands, and show the observation time in UTC?
+
+**What we found.** Yes, on this Mac. The clock now reads UTC; one frame during the check was 2017-09-06 12:21:57 UTC. A wheel zoom left the full disk and showed a close crop of the flare loops. The server reported the native crop at the centre of the 4096 image. The harness, still five checks, passed after the changes. A zoom and a pan sent while a frame was decoding still arrived, and the pan moved the crop.
+
+**What it means and what next.** The viewer can now show the 6 September 2017 flare at the native AIA scale, with the observation time in UTC. The next cleanup step is the portable decoder build. Highcharts 10 and Three.js 0.139 remain. The real archive path is still unknown.
+
+**Review.** The earlier queue coalesced every pending pan, even if a zoom sat between two pans. That is corrected: only neighbouring pans are added. The clock had been shown in local time. This session did not review Claude's MWA work.
+
 ## 2026-12-30 — [cursor] Heliostreamer client moves to Angular 22
 
 **Question.** Can the AIA zoom viewer keep playing after the browser client is moved from Angular 13 to Angular 22?
