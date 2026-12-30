@@ -31,6 +31,16 @@ workhorse. This file is the running memory for both agents.
 
 ---
 
+## 2026-12-30 — [cursor] Heliostreamer client moves to Angular 22
+
+**Question.** Can the AIA zoom viewer keep playing after the browser client is moved from Angular 13 to Angular 22?
+
+**What we found.** Yes, on this Mac. The client now builds with Angular 22.3.4 and TypeScript 6.0.3 on Node 26. The harness was green before the upgrade and again afterwards. In the browser the 6 September 2017 flare still plays, the clock advances, and Pause still stops the movie.
+
+**What it means and what next.** The viewer is no longer tied to an Angular release that this Mac cannot support. Highcharts 10 remains, and it still has a published high-severity advisory. Three.js is also still the 2023 version. Those library upgrades can follow. The real archive path is still unknown.
+
+**Review.** The official Angular guide asks for one major version at a time. That path cannot run here, because Node 26 is outside the supported range of Angular 13 through 21. The jump was therefore made in one step, and the viewer was checked afterwards. The clock is still shown in local time. This session did not review Claude's MWA work.
+
 ## 2026-12-29 — [cursor] Heliostreamer drops the unused WebRTC and jQuery client files
 
 **Question.** Can the AIA zoom viewer keep working after the unused 2023 browser streaming files are removed?

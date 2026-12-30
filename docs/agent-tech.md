@@ -25,6 +25,18 @@ Technical details, with commits, file:line, job IDs.
 
 ---
 
+## 2026-12-30 — [cursor] Heliostreamer client moves to Angular 22
+
+Repo: `i4Ds/heliostream`, local checkout, not committed.
+
+Official compatibility, angular.dev: Angular 22.x needs Node `^22.22.3 || ^24.15.0 || ^26.0.0` and TypeScript `>=6.0.0 <6.1.0`. This Mac has Node 26.10.0. Installed: Angular CLI 22.3.2, Angular 22.3.4, TypeScript 6.0.3, RxJS 7.8.2, zone.js 0.16.4.
+
+`ng update` one major at a time was not used: intermediate Angular versions do not support Node 26. The client `package.json`, `angular.json`, and tsconfig files were rewritten for `@angular/build:application`. Output stays in `client/dist/helio-frontend` with `"browser": ""`. `AppComponent` is `standalone: false`. `AppModule` provides `provideZoneChangeDetection()`.
+
+`npm --prefix client run build` succeeded. Highcharts is reported as CommonJS. `npm test`: 5 passed. Browser on `http://127.0.0.1:43159`: flare played; Pause changed the button to Play.
+
+`npm --prefix client audit --omit=dev`: 1 high, Highcharts `<=11.4.8`. Left for a later library step. Three.js remains 0.139.2.
+
 ## 2026-12-29 — [cursor] Heliostreamer drops the unused WebRTC and jQuery client files
 
 Repo: `i4Ds/heliostream`, local checkout, not committed.
