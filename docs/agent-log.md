@@ -31,6 +31,16 @@ workhorse. This file is the running memory for both agents.
 
 ---
 
+## 2026-12-31 — [cursor] Heliostreamer hides the previous crop during a zoom
+
+**Question.** When the AIA scale changes, can the previous crop stay off the disk until the new view is ready?
+
+**What we found.** The flash came from the sharp overlay. The viewer placed that overlay as soon as the new view was announced, while the overlay still held the previous crop, or an empty canvas. For a fraction of a second the old tile sat on the disk at the wrong scale. The overlay is now hidden as soon as the zoom changes, and it is shown again only after the matching crop has been drawn. After the change, zoom in and zoom out on a paused frame at 12:12:21 UTC settled without a leftover square. Drag still moved the zoomed view. The harness, still nine checks, passed.
+
+**What it means and what next.** A scale change can use the full-disk image alone for the short wait, then put the sharp crop on top. The remaining jump at the change of scale is a separate matter. The cache still expects a local archive.
+
+**Review.** The two-plane composite made the surroundings visible, and it also made a stale overlay visible. The earlier client showed the overlay before its texture belonged to the new view. This session did not review Claude's MWA work.
+
 ## 2026-12-31 — [cursor] Heliostreamer can be dragged across the disk
 
 **Question.** After a zoom, can one move across the AIA disk and keep the chosen region, for example the 6 September 2017 flare, in view?
