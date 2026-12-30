@@ -25,6 +25,24 @@ Technical details, with commits, file:line, job IDs.
 
 ---
 
+## 2026-12-30 — [cursor] Heliostreamer archive cache and two start modes
+
+Repo: `i4Ds/heliostream`, local checkout, not committed.
+
+Already present from the first cache step: `ArchiveCatalog`, `FrameCache`, request-only copy, no startup download, `/api/status` window from the archive, `npm run dev` and `npm start`.
+
+Completed now:
+- Production exits unless `HELIO_ARCHIVE` and `HELIO_CACHE` are set.
+- Development builds `client/dist/helio-frontend-dev` with source maps. Production serves `client/dist/helio-frontend`.
+- Development logs cache hits, fills, and decode times. Production starts one decoder per CPU.
+- Missing static files with an extension return 404, so `/main.js.map` is not the HTML page.
+- `/api/status` includes `archiveReachable`.
+- Cache eviction test; production refusal test; production status test.
+
+`npm test`: 9 passed. Development on `http://127.0.0.1:43159`: `main.js`, `main.js.map` 200, flare played, wheel zoom cropped. Production on `http://127.0.0.1:43160` with the Mac stand-in archive: hashed `main-WDVEERYZ.js`, missing map 404, flare played. `NODE_ENV=production` without `HELIO_ARCHIVE` exited 1.
+
+Not done: systemd unit and nginx notes. Real FHNW archive path still unknown.
+
 ## 2026-12-30 — [cursor] Heliostreamer upgrades Three.js and Highcharts
 
 Repo: `i4Ds/heliostream`, local checkout, not committed.

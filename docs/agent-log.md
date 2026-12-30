@@ -31,6 +31,16 @@ workhorse. This file is the running memory for both agents.
 
 ---
 
+## 2026-12-30 — [cursor] Heliostreamer archive cache and two start modes
+
+**Question.** Can the AIA viewer run as a development service and a production service that read a local archive and cache only the frames a session requests?
+
+**What we found.** Yes, on this Mac. Development serves the client with source maps, logs cache hits and decode times, and played the 6 September 2017 flare, including a close crop after zoom. Production requires the archive and cache paths, serves the hashed production client, and played the same movie. A production start without those paths stopped immediately. The harness, now nine checks, passed. After earlier playback the cache already held the 101 demo frames; a new process then served them as cache hits.
+
+**What it means and what next.** The same program can be used on this Mac now and later on the FHNW host, once the real archive path is known. The service still does not download AIA frames. systemd and nginx notes for the i4DS host remain for when the virtual machine exists. The unused `dotenv` dependency also remains.
+
+**Review.** An earlier step had already added a request cache and two start commands, but production still fell back to the demo directories, and both modes served the same client build. A missing source map also returned the HTML page. Those gaps are closed. This session did not review Claude's MWA work.
+
 ## 2026-12-30 — [cursor] Heliostreamer upgrades Three.js and Highcharts
 
 **Question.** Can the AIA viewer still play and zoom after Three.js and Highcharts are moved off the 2023 versions?
