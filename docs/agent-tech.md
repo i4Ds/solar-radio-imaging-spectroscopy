@@ -25,6 +25,20 @@ Technical details, with commits, file:line, job IDs.
 
 ---
 
+## 2026-12-30 — [cursor] Heliostreamer fills the surround of a zoomed crop
+
+Repo: `i4Ds/heliostream`, local checkout, not committed.
+
+When zoom is 7 or 8, `sendFrame` now sends `V;zoom;x;y`, then the zoom-6 full disk (`K;6` + JPEG), then the crop (`K;7` or `K;8` + JPEG), then `T;`. Zoom 6 still sends one JPEG.
+
+The client keeps two hidden canvases. The background plane stays at scale 1. The overlay plane is sized and placed from `V;`. `K;` selects which canvas receives the next JPEG. Socket messages are handled in order.
+
+`sun.ts` no longer scales the background mesh on a zoom change.
+
+`npm test`: 9 passed. The viewer test now reads two JPEGs after `Z;7` and `Z;8` and requires the crop to differ from the background.
+
+Browser: development `http://127.0.0.1:43159` and production `http://127.0.0.1:43160`. After wheel zoom the disk filled the view; the black border around the crop was gone.
+
 ## 2026-12-30 — [cursor] Heliostreamer archive cache and two start modes
 
 Repo: `i4Ds/heliostream`, local checkout, not committed.

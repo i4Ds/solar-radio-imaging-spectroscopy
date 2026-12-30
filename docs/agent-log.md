@@ -31,6 +31,16 @@ workhorse. This file is the running memory for both agents.
 
 ---
 
+## 2026-12-30 — [cursor] Heliostreamer fills the surround of a zoomed crop
+
+**Question.** When the AIA viewer switches to a sharper crop, can the area around that crop stay filled with the lower-resolution disk?
+
+**What we found.** Yes, on this Mac. The earlier zoom left a sharp square in the centre and black around it. The viewer now keeps the full disk as the background and places the sharper crop on the corresponding part of that disk. After a wheel zoom, the limbs and the surrounding corona remain visible. The harness, still nine checks, passed. The same filled zoom appears in the development and production starts.
+
+**What it means and what next.** A scale change no longer replaces the Sun with a floating tile. The surroundings are the 1024 full-disk image, so they are softer than the crop. A later step could insert the intermediate 2048 view as a middle layer. The cache still expects a local archive; FHNW does not hold the full SDO archive.
+
+**Review.** The previous client scaled the single image plane down when the crop arrived, which is why the tile sat in a black field. This session did not review Claude's MWA work.
+
 ## 2026-12-30 — [cursor] Heliostreamer archive cache and two start modes
 
 **Question.** Can the AIA viewer run as a development service and a production service that read a local archive and cache only the frames a session requests?
