@@ -25,6 +25,16 @@ Technical details, with commits, file:line, job IDs.
 
 ---
 
+## 2026-12-31 — [cursor] Heliostreamer hides the previous crop during a zoom
+
+Repo: `i4Ds/heliostream`, local checkout, not committed.
+
+Cause: `V;` called `placeOverlay` before the matching JPEG was drawn. The overlay then showed the previous `frame_hi` canvas, or a blank canvas, at the new scale.
+
+Change: `applyZoomLevel` and `sendUpdatedZoom` hide the overlay. `V;` only stores zoom, x, y. The overlay is placed after the crop JPEG is drawn, and only if that crop matches `current_zoom_lvl + 6`. Zoom 6 hides the overlay after the full-disk JPEG.
+
+`npm test`: 9 passed. Production client `main-Q7OTMCU7.js`. Browser: production zoom in and out at 2017-09-06 12:12:21 UTC; development zoom and pan at 12:12:57 UTC.
+
 ## 2026-12-31 — [cursor] Heliostreamer can be dragged across the disk
 
 Repo: `i4Ds/heliostream`, local checkout, not committed.
