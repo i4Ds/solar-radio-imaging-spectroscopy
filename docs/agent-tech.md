@@ -25,6 +25,20 @@ Technical details, with commits, file:line, job IDs.
 
 ---
 
+## 2026-12-30 — [cursor] Heliostreamer decoder build is portable
+
+Repo: `i4Ds/heliostream`, local checkout, not committed.
+
+`runtime/CMakeLists.txt` no longer names `/usr/include/openjpeg-2.5`. Order: `find_package(JPEG REQUIRED)`; `find_package(OpenJPEG CONFIG)`; pkg-config `libopenjp2`; then `find_path` for `openjpeg.h` under `openjpeg-2.5`, `openjpeg-2.4`, `openjpeg-2.3`, `openjpeg`. On Apple, `/opt/homebrew` and `/usr/local` are added to `CMAKE_PREFIX_PATH`.
+
+Clean rebuild: `rm -rf runtime/build && npm run build:decoder`. CMake used `/opt/homebrew/lib/cmake/openjpeg-2.5`. Compile includes `/opt/homebrew/include/openjpeg-2.5`. `otool -L` shows `libopenjp2.7.dylib` 2.5.4 and `libjpeg.8.dylib` 8.3.2.
+
+Harness: `npm test`, 6 passed. New check: CMake file must not contain `/usr/include/openjpeg`, and must call `find_package(JPEG REQUIRED)` and `find_package(OpenJPEG`. Decoder still returns 1024 JPEG at zoom 6, 7, and 8.
+
+README now lists Homebrew `cmake openjpeg jpeg-turbo` beside the Debian packages.
+
+Linux was not built in this session. Viewer restarted on `http://127.0.0.1:43159`. Full disk played; synthetic wheel events on the WebGL canvas produced a close crop. Clock during the check: `2017-09-06 12:15:57 UTC`.
+
 ## 2026-12-30 — [cursor] Heliostreamer zoom, queue, and UTC clock
 
 Repo: `i4Ds/heliostream`, local checkout, not committed.

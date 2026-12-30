@@ -31,6 +31,16 @@ workhorse. This file is the running memory for both agents.
 
 ---
 
+## 2026-12-30 — [cursor] Heliostreamer decoder build is portable
+
+**Question.** Can the AIA viewer still decode 4096 frames after the decoder build no longer depends on a Linux include path?
+
+**What we found.** Yes, on this Mac. The decoder now finds OpenJPEG and libjpeg from the installed packages. A clean rebuild succeeded. The harness, now six checks, passed. In the browser the 6 September 2017 flare still plays, and a wheel zoom still shows a close crop of the flare loops.
+
+**What it means and what next.** The same decoder sources can be built on this Mac and, in principle, on the FHNW Linux host. The Linux build itself was not run here. Highcharts 10 and Three.js 0.139 remain. The real archive path is still unknown.
+
+**Review.** The previous CMake file named `/usr/include/openjpeg-2.5`, which is not the Homebrew location on this Mac. The current build found OpenJPEG 2.5.4 and jpeg-turbo. This session did not review Claude's MWA work.
+
 ## 2026-12-30 — [cursor] Heliostreamer zoom, queue, and UTC clock
 
 **Question.** Can the AIA viewer reach the native 4096 crop, keep zoom and pan commands, and show the observation time in UTC?
