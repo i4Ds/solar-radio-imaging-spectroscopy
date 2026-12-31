@@ -25,6 +25,14 @@ Technical details, with commits, file:line, job IDs.
 
 ---
 
+## 2026-12-31 — [cursor] Linear preparation of the 17 June 2022 stations
+
+Repo: `ecallisto_ng`, branch `cursor/unified-spectrogram`, local and uncommitted. Not pushed.
+
+`prepare_station` is now in `src/ecallisto_ng/data_processing/utils.py`. Steps: `float64`, `intensity_to_linear`, `elimwrongchannels`, divide each channel by the median of the first 300 samples. Native shape kept. Example runner `example/rfi_flagging/prepare_june17.py` writes `example/rfi_flagging/gallery/june17/prepared/`. Event cache `1339475176.pkl`, 51 files. Shape check: 0 of 51 changed. Display uses the 1 to 99.5 percentile of the 04:24:53–04:31:53 window. `_stacked_stations` still starts from the archive digits.
+
+Clear burst: Australia-ASSA 60, ALMATY 58, ALMATY 59, INDIA-GAURI 59, INDIA-OOTY 01, INDIA-OOTY 02, INDIA-UDAIPUR 01, KRIM 00. Faint: KASI 59, MONGOLIA-UB 01, HURBANOVO 59, Malaysia_Banting 60, MRO 59. Scale failures: Australia-ASSA 62 and 63, MRO 60 and 62, SWISS-Landschlacht 63, SWISS-IRSOL 01, SWISS-HB9SCT 01, ROMANIA 01, NORWAY-NY-AALESUND 01.
+
 ## 2026-12-31 — [cursor] Heliostreamer reads only the requested archive frames
 
 Repo: `i4Ds/heliostream`, branch `cursor/heliostreamer-v0.1-demo`. The v0.1 demo commit is on that remote branch. The production-cache additions after that commit are local and uncommitted.

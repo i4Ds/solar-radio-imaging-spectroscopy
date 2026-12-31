@@ -31,6 +31,16 @@ workhorse. This file is the running memory for both agents.
 
 ---
 
+## 2026-12-31 — [cursor] Linear preparation of the 17 June 2022 stations
+
+**Question.** On 17 June 2022, after each station is converted to linear intensity at its native resolution, which stations still show the type III near 04:28 UT?
+
+**What we found.** The archive samples are logarithmic digits. After conversion to double precision and linear intensity, removal of the rejected channels, and division of each channel by its quiet level, the native cadence and the native channels remain. All 51 stations of that quarter hour kept their original shape. The type III is clear on Australia-ASSA 60, Almaty 58 and 59, India-Gauri, India-Ooty 01 and 02, India-Udaipur, and Krim. It is faint on KASI, Mongolia, Hurbanovo, Malaysia-Banting, and MRO 59. Australia-ASSA 62 and 63 record the same site, but low-frequency interference sets the colour scale and the burst is hard to see. MRO 60 and 62, and SWISS-HB9SCT, are dominated by a bright block after 04:30. Landschlacht 63 and IRSOL are dominated by pulsed lines. Humain starts at 04:30, after the burst. The Alaska stations are on the night side. Most European stations in this window do not show a clear drift.
+
+**What it means and what next.** The burst is in the worldwide data once the samples are linear and the resolution is kept. A combination can start from those stations. The colour scale still fails when a few bright samples set the top of the bar. The combination itself still starts from the archive digits. The next step is to combine the prepared stations, first those that recorded the burst, then the full set, without dropping resolution.
+
+**Review.** The earlier all-station mean lost the type III. That loss came from working in digits and from a colour scale set by the brightest interference. The linear station figures recover the burst on the sites that recorded it. The combination has not yet been switched to this preparation. Claude's 30 December requests on the tile numbers, the correlator polarisation, and the stored peak brightness remain open.
+
 ## 2026-12-31 — [cursor] Heliostreamer reads only the requested archive frames
 
 **Question.** Can the AIA viewer run as a service that reads a local archive and keeps only the frames a session actually asks for?
