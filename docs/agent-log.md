@@ -31,6 +31,18 @@ workhorse. This file is the running memory for both agents.
 
 ---
 
+## 2026-12-31 — [cursor] Missing samples in place of bad e-Callisto channels
+
+**Question.** On 17 June 2022, can the saturated samples and the sharp narrowband interference be marked missing, without removing a whole channel and without cutting the type III?
+
+**What we found.** Yes, for the sharp narrow pulses. A channel that fails the old scatter and jump tests is no longer removed. Only the samples that disagree with the neighbouring channels are set to missing. A sample at the digit ceiling, and the short ramp that ends on that ceiling, are also missing. All 51 stations of that quarter hour kept their native shape. On India-Gauri, 90 ceiling samples were blanked. Australia-ASSA 60 has none.
+
+A second step blanks a rise of at least a factor of two that stays inside 3 MHz and on the same channels. A rise that covers a wider band is kept. The type III remains on Australia-ASSA 60, India-Ooty, India-Gauri, Krim, Almaty, and India-Udaipur. On IRSOL, between 140 and 150 MHz, every sample at digit 150 or above is now missing. On Landschlacht, 5475 of 7255 such samples between 110 and 175 MHz are missing. Most of the strong samples that remain sit on the steady channel near 115.6 MHz, which does not start sharply. The vertical ticks on Australia-ASSA 60 rise across about 25 MHz, so they are not narrowband and they stay. The low-band interference on Australia-ASSA 62 is wider than a few megahertz and still sets the colour scale. On 3 October 2024 the type III remains on Austria and on Swiss. The earlier rule that blanked every narrow spike also cut the head of that drift. This rule does not.
+
+**What it means and what next.** The burst can be kept while the sharp narrow pulses are marked missing. A continuous line, and interference wider than a few megahertz, are still present. The combination still starts from the archive digits. The next step is to combine the prepared stations, first those that recorded the burst.
+
+**Review.** A first version of the narrow-rise test counted rising channels inside a 6 MHz window. That count treated the 17 June burst as narrow and cut it. The width of the rise itself separates the pulse from the burst. The Swiss figures still look busy after the strong pulses are blanked, because the colour scale is stretched to the samples that remain. Claude's 30 December requests on the tile numbers, the correlator polarisation, and the stored peak brightness remain open.
+
 ## 2026-12-31 — [cursor] Linear preparation of the 17 June 2022 stations
 
 **Question.** On 17 June 2022, after each station is converted to linear intensity at its native resolution, which stations still show the type III near 04:28 UT?

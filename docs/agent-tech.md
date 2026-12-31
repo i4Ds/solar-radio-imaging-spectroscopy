@@ -25,6 +25,14 @@ Technical details, with commits, file:line, job IDs.
 
 ---
 
+## 2026-12-31 — [cursor] Missing samples in place of bad e-Callisto channels
+
+Repo: `ecallisto_ng`, branch `cursor/unified-spectrogram`, local and uncommitted. Not pushed.
+
+`elimwrongchannels` in `src/ecallisto_ng/data_processing/utils.py` keeps every channel and sets a disagreeing sample to NaN. `blank_saturated` blanks digits `>= 254` and a one-digit ramp of at least 5 samples that ends at 254. `blank_sharp_narrowband` blanks a rise `>= 2` whose rising channels span at most 3 MHz, with far-channel median rise `<= 1.3`, then follows the pulse while it stays narrow and on the same channels. `prepare_station` order: `blank_saturated`, `intensity_to_linear`, `elimwrongchannels`, `blank_sharp_narrowband`, divide by the first-300 median.
+
+Shape check on cache `1339475176.pkl`: 0 of 51 files changed. IRSOL 140–150 MHz, 04:24:53–04:31:53: 761 samples with digit `>= 150`, all blanked. Landschlacht 110–175 MHz: 7255 such samples, 5475 blanked, 1780 kept, of which 1684 are at 115.6 MHz. ASSA 60 burst-band blanking by the sharp rule: 40 samples, 0.5 percent. Oct 3 cache `20241003_1215_1230.pkl`: burst-window finite fraction 0.986 to 0.996. `tests/test_rfi_flagging.py`: 8 passed. Gallery rewritten by `example/rfi_flagging/prepare_june17.py`. `_stacked_stations` still starts from archive digits.
+
 ## 2026-12-31 — [cursor] Linear preparation of the 17 June 2022 stations
 
 Repo: `ecallisto_ng`, branch `cursor/unified-spectrogram`, local and uncommitted. Not pushed.
