@@ -31,6 +31,16 @@ workhorse. This file is the running memory for both agents.
 
 ---
 
+## 2026-12-31 — [cursor] Heliostreamer reads only the requested archive frames
+
+**Question.** Can the AIA viewer run as a service that reads a local archive and keeps only the frames a session actually asks for?
+
+**What we found.** Yes, on this Mac. The service inspects one archive file, takes the date range from the archive, and copies or converts a frame only when it is requested. A constructed FITS frame was converted to JPEG-2000 on that first request. After a restart, the same frames were cache hits. Zoom to the native 4096 crop still shows the flare loops of 6 September 2017. The harness now has eighteen checks. Notes for the i4DS host are written. The FHNW archive path is still unknown. The decoder was built on this Mac, not on Linux.
+
+**What it means and what next.** The viewer can sit beside an archive without downloading a day in advance. The full SDO archive is not at FHNW, so the next service step is a cache miss that fetches only the requested frame from the remote source. The viewer remains André's AIA context for the radio work, not a numbered plan item.
+
+**Review.** The production-cache plan is now in the running service. The GOES curve is still the NOAA series, not Heliotime. The FITS path has not been tried on a real FHNW archive frame. The tile-number, correlator, and peak-brightness requests remain open.
+
 ## 2026-12-31 — [cursor] Heliostreamer v0.1 is the demo version
 
 **Question.** Can this AIA and GOES viewer be named as the demo version, with the X-ray axis labelled in physical units?

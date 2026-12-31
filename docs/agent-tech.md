@@ -25,6 +25,16 @@ Technical details, with commits, file:line, job IDs.
 
 ---
 
+## 2026-12-31 — [cursor] Heliostreamer reads only the requested archive frames
+
+Repo: `i4Ds/heliostream`, branch `cursor/heliostreamer-v0.1-demo`. The v0.1 demo commit is on that remote branch. The production-cache additions after that commit are local and uncommitted.
+
+Startup calls `inspectArchive`. JPEG-2000 frames are copied on request. FITS frames are converted by `runtime/build/fits_to_jp2` into the cache. Channel default `HELIO_WAVELENGTH=171`. Development listens on `127.0.0.1`. Production uses one decoder per CPU and a shared request queue.
+
+`npm test`: 18 passed. Converted 256×256 FITS decoded to a 256×256 JPEG. Production start with the demo tree returned `archiveFormat: jpeg2000` and an empty cache. Browser: paused at 2017-09-06 12:14:45 UTC, zoom 8 crop of the flare. One viewer on `127.0.0.1:43159`.
+
+Deploy notes: `deploy/heliostreamer.service`, `deploy/nginx.conf`. FHNW archive root, public URL, and TLS are still open. Linux decoder build not run.
+
 ## 2026-12-31 — [cursor] Heliostreamer v0.1 is the demo version
 
 Repo: `i4Ds/heliostream`, local checkout, not committed.
