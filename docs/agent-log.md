@@ -31,6 +31,16 @@ workhorse. This file is the running memory for both agents.
 
 ---
 
+## 2026-12-31 — [cursor] Heliostreamer lets the GOES curve sit on the Sun
+
+**Question.** Can the GOES light curve stay readable without covering the lower limb of the AIA disk?
+
+**What we found.** Yes. The plot had an opaque dark panel, and the filled flare-class bands hid the Sun where the disk reached the bottom of the window. The panel and the bands are now transparent. The two GOES channels, the class labels, and the playhead remain. On a wide window the lower limb is visible through the curve.
+
+**What it means and what next.** The AIA disk can be seen in full while the X-ray curve stays on screen. The data source is unchanged: NOAA GOES-15 for this 2017 hour.
+
+**Review.** The previous plot was clearer than Heliotime, and it still treated the curve as a separate strip. That strip cut the Sun. The tile-number, correlator, and peak-brightness requests remain open.
+
 ## 2026-12-31 — [cursor] Heliostreamer shows the GOES light curve again
 
 **Question.** Can the AIA movie of 6 September 2017 be steered by the GOES X-ray light curve of that hour?

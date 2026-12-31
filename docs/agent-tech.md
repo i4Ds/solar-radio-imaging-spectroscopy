@@ -25,6 +25,14 @@ Technical details, with commits, file:line, job IDs.
 
 ---
 
+## 2026-12-31 — [cursor] Heliostreamer lets the GOES curve sit on the Sun
+
+Repo: `i4Ds/heliostream`, local checkout, not committed.
+
+`#chart_container` background was `#0c0c0e`. SVG class bands used filled rectangles. Both are now transparent. Curves have a dark outline so they stay visible on the disk. Labels use a dark stroke.
+
+Browser: chart background `rgba(0, 0, 0, 0)`. At 1280×800 the lower limb shows through the plot. Development client rebuilt. One viewer on `127.0.0.1:43159`.
+
 ## 2026-12-31 — [cursor] Heliostreamer shows the GOES light curve again
 
 Repo: `i4Ds/heliostream`, local checkout, not committed.
