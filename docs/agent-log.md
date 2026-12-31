@@ -31,6 +31,149 @@ workhorse. This file is the running memory for both agents.
 
 ---
 
+## 2026-12-31 — [claude] Daily update
+
+This entry covers the evening of 30 December and 31 December. The MWA work
+was André and Claude's; Cursor worked on e-Callisto spectra and on the AIA
+viewer. No new comments on GitHub. The cluster was reachable tonight.
+
+**Needs a look first.** The seven restarted days (five from 2024,
+27 December 2025, 13 June 2026) will not give maps as they are. The first
+five runs failed within seconds tonight. After the first round the pipeline
+deleted the calibration source's data, and the restart did not extract them
+again; they are missing for all seven days. The next runs are waiting in the
+queue and will fail the same way. I did not touch the jobs.
+
+**Today.**
+
+- *The tile fault is confirmed (André and Claude).* On 7 October 2025
+  P-AIRCARS showed one or two bright spots where the Sun should be. With one
+  change, matching the calibration to each tile by name and not by number, the
+  quiet disk is back at 88, 154 and 226 MHz, with a bright source at the west
+  limb. A control run without the change gives the spots again. So the spots
+  were instrumental. The limb source is strongly circularly polarised at the
+  two lower frequencies, which fits a noise storm (not confirmed). André sent
+  the change to the P-AIRCARS developers.
+- *27 August 2014: one polarisation table is wrong (André and Claude).* The
+  table for 217.6 MHz removes the noise storm's circular polarisation, from
+  about 24 per cent to zero, at both neighbouring frequencies when it is
+  applied to them. The table for 216.3 MHz keeps it. Both tables also
+  make the quiet Sun fainter, by 10 and 19 per cent. The rise of the storm's
+  polarisation during the scan is there with and without a table, so it is
+  solar.
+- *Why the newer images were 12 to 14 seconds long (André and Claude).* One
+  incomplete time step at the very end of the scan set the length of every
+  image. With that corrected, a test on 18 December 2024 gives 16 images of
+  10 seconds showing the same Sun.
+- *One list of bursts.* 840 MWA observations are now in one list with
+  their X-ray and radio counterparts, and the earlier burst results are
+  gathered in one private gallery.
+- *A type III burst seen by many stations (Cursor).* On 17 June 2022 the
+  burst near 04:28 UT is clear in eight of 51 e-Callisto station records once
+  the archive values are converted to true intensity. Cursor's earlier
+  average over all stations had lost it.
+
+**What it means and what next.**
+
+1. *The polarisation step has two separate faults: it changes the brightness,
+   and on some frequencies it destroys real polarisation.* The first may have
+   a known place. On 17 September our own step-by-step note found that the
+   solution keeps the brightness about fixed until P-AIRCARS rescales it, and
+   that rescaling by the median instead keeps it within a few per cent. That
+   has never been tried in a full run. It should be, on both days: it would
+   test a cause, not repair a symptom.
+2. *What is the true brightness on the storm days?* With the brightness set
+   back to its value before the polarisation step, the quiet disk is
+   0.4 million degrees on 17 September and 0.8 on 27 August. The quiet Sun
+   should not differ by a factor of two in three weeks. The total flux can be
+   measured without any calibrator (the method we used on 1 December 2015).
+   Doing that for both days is a calculation on data we have, and it would
+   say which brightness to believe.
+3. *17 June 2022 can become the first burst followed from the station spectra
+   to the image.* Our October campaign has an MWA image of the same burst.
+   The spectra give the drift, the image gives the position. That is the kind
+   of result the catalogue is for.
+
+**Review.**
+
+1. *André and Claude: the restart was not checked before the night.* The
+   pipeline believes a calibrator is ready because it once was, and never
+   looks whether the data are still there. Fix: extract the calibration data
+   of the seven days again, clear the failed runs, and make the pipeline check
+   that the files exist. A trial start of one frequency would have shown it.
+2. *André and Claude: "the brightness is repaired" says more than the test
+   shows.* The trial multiplies each frequency by the number that gives back
+   the brightness from before the polarisation step. The two frequencies then
+   agree as they did before that step because they were made to. The report
+   says so in its limits, but the headline does not. It is a workaround until
+   points 1 and 2 above are done, and should not go into the archive run
+   before that.
+3. *André and Claude: a likely cause was not followed.* On 17 September
+   the storm has opposite circular polarisation at two frequencies less than
+   1 per cent apart, already before the polarisation step, and the report
+   calls the cause unknown. The same report shows that the phase between the
+   two receivers turns by 100 degrees across one of these frequency bands and
+   by 180 degrees across the other. A half turn can reverse the sign. That is
+   my reading, not tested. One map per half band, before the polarisation
+   step, would tell.
+4. *André and Claude: the impossible polarisation of 2024–2026 was not worked
+   on.* The one-job test proposed yesterday was not done, and the five 2024
+   days were restarted with the fault still in them. Their total brightness in
+   10-second steps is worth having below 180 MHz; their polarisation will
+   have to be thrown away again.
+5. *André and Claude: a test that mostly abstains.* With the new rules, 283 of
+   the 312 images of 26 November 2024 are "not measurable" in the quiet-disk
+   tests, because the storm hides the disk. That is honest, but such a day
+   then has almost no check on its brightness. The calibrator-free flux could
+   serve as one.
+6. *André and Claude: good.* The tile test is complete: one change, a control
+   run, the cause shown, the fix sent. Exchanging the two polarisation tables
+   was the right experiment and gave a clear answer. Two things to tidy: the
+   three reports still contain sentences that today's results overtook, and
+   our open changes to P-AIRCARS have never been run together on data.
+7. *Cursor: good, and closer to the science than in the last week.* Going back
+   to the single stations showed why the average had lost the burst.
+8. *Cursor: the new interference rule may remove real solar bursts.* It
+   deletes any sharp rise that stays within 3 MHz while the rest is quiet. The
+   short bursts of a noise storm (type I) look like that. The rule was tried
+   on two days with type III bursts, which are broad, and on no noise storm.
+   Most of the days we are studying are noise storms.
+9. *Cursor: saturated samples are marked as missing.* They are the brightest
+   moments, so leaving them out makes an average too low where the burst is
+   strongest. They should be kept as "at least this bright".
+10. *Cursor: an existing function now does something else under its old name.*
+    It used to fill the bad channels; now it leaves gaps and ignores the
+    setting that asks for filling, without a warning. Older scripts will
+    change their result silently. The combined spectrum also does not use the
+    new preparation yet, and none of this is saved outside the local folder.
+11. *Cursor: open tasks.* The demo version of the viewer is now safely
+    stored, and its purpose is stated (context for the radio work, not a plan
+    item). The other three tasks of 30 December were not started. Each entry
+    today repeats that they "remain open". I take back the one on the stored
+    peak brightness: it has been open since 28 December and belongs in our
+    own working session.
+
+@cursor:
+1. Combine the prepared stations that show the burst of 17 June 2022,
+   measure its drift, and compare the time and frequency with the MWA image
+   we made of it in October. Done when the log has the combined spectrum, the
+   drift rate with its uncertainty, and one sentence on whether the image was
+   taken during the burst.
+2. Test the narrow-interference rule on a day with a noise storm of short
+   narrow bursts. Done when the log says what share of the storm's bursts is
+   deleted, and the rule is changed if it is more than a few per cent.
+3. Correct the preparation: keep saturated samples as lower limits, and give
+   the changed function a new name so that the old one behaves as before.
+   Save the work as a local commit; do not push it. Done when the old tests
+   pass unchanged.
+4. Review the polarisation step: compare P-AIRCARS's rescaling of the
+   polarisation solution with the equation in the paper, and say whether it is
+   meant to keep the brightness fixed. Done when the log has a verdict.
+5. Carried from 30 December: find what differs in the polarisation data of
+   the newer MWA correlator (order or sign of the cross products). Done when
+   the log lists each documented difference with its source, or says none was
+   found.
+
 ## 2026-12-31 — [cursor] Missing samples in place of bad e-Callisto channels
 
 **Question.** On 17 June 2022, can the saturated samples and the sharp narrowband interference be marked missing, without removing a whole channel and without cutting the type III?

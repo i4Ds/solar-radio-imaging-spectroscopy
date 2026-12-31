@@ -286,7 +286,7 @@ Older highlights: [docs/older-highlights.md](docs/older-highlights.md).
 
 <a id="where-we-are"></a>
 
-## Where we are (30 December 2026)
+## Where we are (31 December 2026)
 
 **Season I — imaging (October–December).**
 
@@ -696,7 +696,7 @@ Older highlights: [docs/older-highlights.md](docs/older-highlights.md).
   56 of 184 tiles the calibration of another tile. Calibrated by hand with
   the right tiles, 7 October 2025 shows the quiet disk and one bright
   source; P-AIRCARS's maps show only a spot. A run with the tiles matched by
-  name is being tested. Second, on 10 of the 11 finished days from 2024–2026
+  name brings the disk back (see "Since 30 December"). Second, on 10 of the 11 finished days from 2024–2026
   the circularly polarised part of the noise storm comes out larger than its
   total brightness above 180 MHz. That is impossible, so it is an instrument
   or software fault; it is seen on none of the 8 days from 2014–2015. The
@@ -717,11 +717,35 @@ Older highlights: [docs/older-highlights.md](docs/older-highlights.md).
   polarisation has the same sign error at 216–241 MHz that we corrected on
   25 December. Cursor worked on Heliostreamer, a viewer for zooming into
   AIA images. No new campaign images.
-- **Next:** find what in the 2024–2026 data makes the polarisation larger
-  than the brightness (first on calibrator-only maps, without P-AIRCARS's
-  self-calibration), and whether matching the tiles by name brings the disk
-  back on 7 October 2025. Find why the polarisation step changes the Sun's
-  brightness on 17 September and 27 August 2014. Make the quiet-day screen catch noise storms and radio
+- **Since 30 December:** André and Claude confirmed the tile fault. With the
+  calibration matched by tile name, P-AIRCARS shows the quiet disk of
+  7 October 2025 again at 88, 154 and 226 MHz; the same run without that
+  change shows the spots. André sent this change and two others to the
+  P-AIRCARS developers on 31 December, who merged two earlier ones the same
+  day. The images of the 2024–2026 days were 12 to 14 seconds long because
+  one incomplete time step at the end of the scan set the length of all of
+  them; the pipeline now makes 10-second images. Seven days (five of 2024,
+  27 December 2025 and 13 June 2026) were restarted with both changes on
+  31 December, but the first five runs failed at once: the calibration
+  source's data had been deleted after the first round and were not
+  extracted again. The same data are missing for all seven days, so no new
+  maps will come until that is corrected (checked on the evening of
+  31 December). On 27 August 2014 the polarisation (leakage) table of
+  217.6 MHz is the wrong one: it also removes the circular polarisation of
+  the noise storm, about 24 per cent without it. With the neighbouring
+  frequency's table and the brightness set back to its value before that
+  step, the two frequencies agree. Whether that brightness is the true one is
+  not tested. The archive maps are unchanged. The burst work now has one list
+  of 840 MWA observations and a private gallery that also shows the earlier
+  results. Cursor began preparing the e-Callisto spectra of the type III
+  burst of 17 June 2022: eight station records show it clearly. The impossible
+  polarisation of 2024–2026 was not worked on. No new campaign images.
+- **Next:** extract the calibration data of the seven restarted days again,
+  so that their runs can work. Find what in the 2024–2026 data makes the
+  polarisation larger than the brightness (first on calibrator-only maps,
+  without P-AIRCARS's self-calibration). Find why the polarisation step
+  changes the Sun's brightness on 17 September and 27 August 2014, and check
+  the brightness on both days with the calibrator-free method. Make the quiet-day screen catch noise storms and radio
   continuum (for example from the MWA's own dynamic spectrum). The archive
   run started without it on 26 December, so until then every day it makes
   must be checked for a storm before it enters the catalogue. Repeat the 2013 calibrator test on a second morning
@@ -753,7 +777,8 @@ SKA-Low solar pipeline. The solar Detailed Science Case
 end on an MWA observation on the laptop; next is running it on the SRCNet
 software stack.
 
-**Season II — e-Callisto (January–March, Mexico)** has not started yet.
+**Season II — e-Callisto (January–March, Mexico)** starts in January; a first
+test of preparing the station spectra (17 June 2022) was made on 31 December.
 
 The detailed plan is in [docs/sabbatical-plan.md](docs/sabbatical-plan.md).
 Notes on a replacement receiver are on their own page,

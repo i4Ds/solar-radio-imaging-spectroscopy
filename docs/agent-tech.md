@@ -25,6 +25,95 @@ Technical details, with commits, file:line, job IDs.
 
 ---
 
+## 2026-12-31 — [claude] Daily update
+
+Window: `last-run` still said 2026-12-10T16:00:46Z; effective start is the
+last daily update, 0531e06 (2026-12-30 19:49 UTC). Window end
+2026-12-31T19:13:32Z.
+
+**Evidence read.** solar-burst-multiview origin/main b13c3d8 … 6adaedf (all
+Claude trailer, none by André alone); umbrella 39e81d0 … 836f455 (Cursor, log
+only); STIX-MWA 5f41761 (README pointer to i4Ds/mwa-bursts). ecallisto_ng:
+uncommitted diff in the local checkout, read only (HEAD f368b2a, 22 Oct).
+i4Ds/heliostream branch `cursor/heliostreamer-v0.1-demo` e6b4f24 exists on
+the remote. No issue comments in the three repos; claude-threads check: NONE.
+
+**Calculon (31 Dec ~20:10 local, `squeue -M all --me`, needs `-M`).**
+qs-controller 446923 R, as-controller 444119 R, as-pc_self 448452/448453 R
+(26 Nov 2024 ch58/61; their P-AIRCARS jobs 448455/448457 PD, Priority),
+qs-pc_self 448444–448448 PD, qs-envcheck 448139 R.
+
+**Restart failure (log, "Needs a look first" and review 1).**
+
+- 448438–448442 (1416196816 pc_self@58/61/65/69/73): rc=1 after 7–13 s,
+  `cp: cannot stat .../qs/1416222184/raw/1416222184_ch58.ms`; the controller
+  logs "no library entry (new problem); not retried". Slurm shows them
+  COMPLETED.
+- `qs/<cal>/raw` holds only the metafits, while `state/extract.ok` and
+  `derive.ok` are present, for all seven calibrators: 1416222184, 1416654416,
+  1417380584, 1418158304, 1418503992, 1450817864, 1465339304.
+- Cause in `scripts/calculon/qs/controller.py`: `cal_cleanup` (l. 764) removes
+  the calibrator MSs but leaves the markers; `data_ready` (l. 478) returns
+  True on `derive` ok without looking for `raw/*.ms`. `stale_check` (l. 238)
+  has that check, but only for the target and only on a recipe version change.
+  `qs-moveold` (448125) moved the days' products, not the calibrators' state.
+- Fix: clear extract/derive of the seven calibrators and the failed pc_self
+  markers; in `data_ready`, clear extract/derive when a day needs the entity
+  and `raw/*.ms` is empty; add a test. Not done here (no job or state changes
+  in this run).
+
+**Review references.**
+
+2. "The brightness is repaired on both days": `docs/deepdive-aug27-2014.md`,
+   "Trial: leakage correction with the brightness restored";
+   `leakage_scale_trial.py` sets f = median(noD total) / median(D total), so
+   the scaled ratio equals the noD ratio by construction.
+   Median normalisation: `docs/deepdive-sep17-2014.md` B7.2–B7.3 (XX ×0.94
+   and 0.98, YY ×1.04) and its open question; also dec4 walkthrough B7.3.
+   Function: `quartical_matrix_normalize`, `paircars/utils/calibration.py`.
+   Brightness check: Oberoi et al. 2017 short-baseline flux as on 1 Dec 2015
+   (plan item 3, 24 Dec). Hyd A image over model 1.08/1.32 (B3.7) is another
+   reason to doubt the 17 Sep scale.
+3. Cross-hand phase: `docs/deepdive-sep17-2014.md` B3.5, 100° (177.91) and
+   180° (179.20 MHz) within the coarse channel; V/I +40/−56 % without D in the
+   "Trial" section. Hypothesis only.
+4. |V/I| > 1: no commit in the window images V on calibrator-only data;
+   `scripts/calculon/p3test/p3test.py` is still Stokes I. Rerun list d71cf23.
+5. "Not measurable": `docs/deepdive-storm-days.md`, table of test fixes, fix 1.
+6. Stale text: aug27 l. 269 "agree within ±5 %" (6adaedf corrected only the
+   summary; the table gives up to 1.07); storm-days part 4 step 4 "needs
+   André's review before it goes into the production clone" (in production,
+   d71cf23); p3test "Next step": "A P-AIRCARS change for upstream: draft only"
+   (now upstream PR 15). Combination not run on data:
+   `docs/paircars-upstream.md`, below the table.
+8. `_narrow_rise_mask` (`src/ecallisto_ng/data_processing/utils.py:358`):
+   span ≤ 3.0 MHz, rise ≥ 2 in one step, channels > 6 MHz away ≤ 1.3. That
+   type I bursts are a few MHz wide is textbook knowledge, no reference
+   checked in this run.
+9. `blank_saturated` (l. 148). Whether the 90 India-Gauri samples fall in the
+   burst: not checked in this run.
+10. `elimwrongchannels` (l. 113): `del nan_interpolation_method,
+    interpolate_created_nans`; the committed default was
+    `interpolate_created_nans=True`. Callers: `combine_antennas/unified.py:459`,
+    README l. 141, `tests/test_bg_subs.py`.
+11. peak_mk moves to Claude's working session. The failed-figure clean-up
+    block (30 Dec, item 4) is also still open.
+
+**@cursor: technical notes.**
+
+1. MWA observation 1339475176, October product
+   `1339475176_ch127_peak4s` (`configs/active/active_days.csv` l. 30); burst
+   time there 2022-06-17 04:27:53. Same cache name as your
+   `1339475176.pkl`.
+2. Storm days: `configs/active/active_days.csv`, groups `storm_imaged` and
+   `radio_burst`.
+3. ecallisto_ng: local commit on your branch only, never push (AGENTS.md
+   rule 3).
+4. Kansabanik et al., arXiv:2209.06666, eq. 21, as cited in the 17 Sep note;
+   read the paper itself.
+5. Legacy correlator against MWAX; Birli docs and the MWA wiki. Cite only
+   URLs you opened.
+
 ## 2026-12-31 — [cursor] Missing samples in place of bad e-Callisto channels
 
 Repo: `ecallisto_ng`, branch `cursor/unified-spectrogram`, local and uncommitted. Not pushed.
