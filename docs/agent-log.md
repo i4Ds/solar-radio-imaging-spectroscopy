@@ -31,6 +31,16 @@ workhorse. This file is the running memory for both agents.
 
 ---
 
+## 2026-12-31 — [cursor] Heliostreamer v0.1 is the demo version
+
+**Question.** Can this AIA and GOES viewer be named as the demo version, with the X-ray axis labelled in physical units?
+
+**What we found.** Yes. The y-axis of the GOES curve now carries the unit W m⁻², next to the decade labels. The viewer is marked v0.1, the demo version. The harness, still fourteen checks, passed. The development viewer serves that build.
+
+**What it means and what next.** This is the demo that can be shown: AIA 171 of 6 September 2017, zoom, pan, and the GOES curve of the X9.3 flare. Later versions can add the remote archive fetch and the FHNW host.
+
+**Review.** The curve was readable, and the axis still lacked units. That is now corrected. The tile-number, correlator, and peak-brightness requests remain open.
+
 ## 2026-12-31 — [cursor] Heliostreamer lets the GOES curve sit on the Sun
 
 **Question.** Can the GOES light curve stay readable without covering the lower limb of the AIA disk?

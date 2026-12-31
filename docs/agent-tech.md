@@ -25,6 +25,16 @@ Technical details, with commits, file:line, job IDs.
 
 ---
 
+## 2026-12-31 — [cursor] Heliostreamer v0.1 is the demo version
+
+Repo: `i4Ds/heliostream`, local checkout, not committed.
+
+`package.json` version `0.1.0`. `/api/status` returns `version: "0.1.0"`. Page title `Heliostreamer v0.1`. On-screen label `v0.1 demo`.
+
+GOES SVG: left margin 74; rotated label `W m⁻²`. NOAA CSV units are W/m^2.
+
+`npm test`: 14 passed. Production client `main-AGWIF2BV.js`. One viewer on `127.0.0.1:43159`.
+
 ## 2026-12-31 — [cursor] Heliostreamer lets the GOES curve sit on the Sun
 
 Repo: `i4Ds/heliostream`, local checkout, not committed.
