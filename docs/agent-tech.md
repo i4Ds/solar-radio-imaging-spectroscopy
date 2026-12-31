@@ -25,6 +25,18 @@ Technical details, with commits, file:line, job IDs.
 
 ---
 
+## 2026-12-31 — [cursor] Heliostreamer replaces the Heliotime strip with AIA thumbnails
+
+Repo: `i4Ds/heliostream`, local checkout, not committed.
+
+`/api/flux` removed. `/api/thumbs` returns 12 times from archive bounds. `/api/thumb?date=` serves `CACHE_ROOT/thumbs/*.png`, fetched serially from `https://api.helioviewer.org/v2/takeScreenshot/` with `imageScale=19.2`, layers `[SDO,AIA,AIA,171,1,100]`, 128×128, watermark false. `archive_cache.files()` skips `thumbs` and counts only `.jp2`.
+
+Client `timeline.ts` builds 12 buttons; no Highcharts import. Times come from `CONFIG.minDate/maxDate` after `/api/status`. `object-fit: contain`.
+
+Jump bug: `D` always called `startPlayback()`. After a paused click on 12:12:40 the clock ran on to 12:16:33. `D` now resumes only if `this.playing` was true. Frame at or before 12:12:40 is 12:12:21 (`T;1504699941`).
+
+`npm test`: 13 passed. Development client `main.js` 2.65 MB. Production client `main-23SBLHWG.js`. Browser: one tab on `127.0.0.1:43159`; paused click on 12:12:40 stayed at 12:12:21 UTC.
+
 ## 2026-12-31 — [cursor] Heliostreamer hides the previous crop during a zoom
 
 Repo: `i4Ds/heliostream`, local checkout, not committed.

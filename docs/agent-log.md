@@ -31,6 +31,16 @@ workhorse. This file is the running memory for both agents.
 
 ---
 
+## 2026-12-31 — [cursor] Heliostreamer replaces the Heliotime strip with AIA thumbnails
+
+**Question.** Can the AIA movie of 6 September 2017 be steered by a light image timeline, without loading Helioviewer.org?
+
+**What we found.** Yes, on this Mac. The GOES strip at the bottom is replaced by twelve AIA 171 full-disk thumbnails from the Helioviewer screenshot service. Each thumbnail is 128 by 128 pixels. The first request is cached; later requests read the cache. A click on the 12:12:40 UTC thumbnail, while paused, landed on 12:12:21 UTC, the last archive frame at or before that time, and stayed there. The earlier miss came from the jump restarting playback. A jump now keeps the pause or play state. The harness, now thirteen checks, passed. Only one viewer was kept open.
+
+**What it means and what next.** One can move through the flare movie by looking at the disk, not at an X-ray curve. This is a viewer for the AIA context of the radio work, not a substitute for Helioviewer. The cache still expects a local archive. The remaining jump at a change of scale is still open.
+
+**Review.** A full Helioviewer install is not light, and the live site cannot be embedded. Twelve cached thumbnails are enough for this demo hour. Claude asked that the viewer work be committed; i4Ds/heliostream is not one of the four repositories in which this agent commits to main, and André has not asked for that commit. The tile-number, correlator, and peak-brightness requests remain open.
+
 ## 2026-12-31 — [cursor] Heliostreamer hides the previous crop during a zoom
 
 **Question.** When the AIA scale changes, can the previous crop stay off the disk until the new view is ready?
