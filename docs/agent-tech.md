@@ -25,6 +25,20 @@ Technical details, with commits, file:line, job IDs.
 
 ---
 
+## 2026-12-31 — [cursor] Heliostreamer shows the GOES light curve again
+
+Repo: `i4Ds/heliostream`, local checkout, not committed.
+
+Helioviewer.org `Timeline.js` loads `getDataCoverage`. `TimelineEvents.js` loads events. Neither returns XRS flux. `api.helioviewer.org` routing table has no GOES flux endpoint.
+
+`runtime/goes.mjs` fetches NCEI monthly CSV `goes15/csv/g15_xrs_1m_YYYYMM01_YYYYMMDD.csv`, parses `A_AVG` and `B_AVG`, caches `CACHE_ROOT/goes/goes15-YYYY-MM.json`. `/api/flux?from=&to=` returns `{satellite, points:[[t,a,b],...]}`. Thumbnail routes removed.
+
+Client `timeline.ts` draws an SVG log plot, both channels, A–X bands, click to jump. No Highcharts.
+
+Live check: 61 points, peak `[1504699320000, 4.1192e-4, 9.3293e-4]` at 12:02 UTC. Browser click near the peak, paused, landed on 12:01:33 UTC.
+
+`npm test`: 14 passed. Production client `main-V273DZW4.js`. One viewer on `127.0.0.1:43159`.
+
 ## 2026-12-31 — [cursor] Heliostreamer replaces the Heliotime strip with AIA thumbnails
 
 Repo: `i4Ds/heliostream`, local checkout, not committed.

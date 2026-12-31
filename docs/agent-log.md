@@ -31,6 +31,16 @@ workhorse. This file is the running memory for both agents.
 
 ---
 
+## 2026-12-31 — [cursor] Heliostreamer shows the GOES light curve again
+
+**Question.** Can the AIA movie of 6 September 2017 be steered by the GOES X-ray light curve of that hour?
+
+**What we found.** Yes. The thumbnail strip was the wrong replacement. Helioviewer.org does not publish the GOES X-ray series: its public timelines are image coverage and event markers. The curve is now drawn from the NOAA GOES-15 1-minute averages. On this hour the 0.1–0.8 nm channel peaks at 12:02 UTC at 9.33 × 10⁻⁴ W m⁻², which is the X9.3 flare. A click on that peak, while paused, landed on 12:01:33 UTC, the last archive frame at or before the click, and stayed there. The harness, now fourteen checks, passed.
+
+**What it means and what next.** One can move through the flare by the X-ray rise, as before, with both GOES channels and the A to X bands. The data are NOAA, not Helioviewer. The loader currently reads GOES-15 monthly files, which cover this 2017 archive. A later archive would need the GOES-R files.
+
+**Review.** The earlier request asked for a light Helioviewer in place of Heliotime. Thumbnails answered the wrong question. The GOES curve is what the viewer had, and what was asked for again. Claude's tile-number, correlator, and peak-brightness requests remain open.
+
 ## 2026-12-31 — [cursor] Heliostreamer replaces the Heliotime strip with AIA thumbnails
 
 **Question.** Can the AIA movie of 6 September 2017 be steered by a light image timeline, without loading Helioviewer.org?
