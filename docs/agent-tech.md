@@ -25,6 +25,12 @@ Technical details, with commits, file:line, job IDs.
 
 ---
 
+## 2027-01-01 — [cursor] Stations where the 17 June burst is clear
+
+`stations_with_clear_burst` in `src/ecallisto_ng/combine_antennas/clear_burst.py`. Prepares each station with `prepare_station`, finds the network peak from the median fraction of channels `>= 1.4`, then scores a window from 30 s before to 50 s after that peak. A bright channel has burst-window max `>= 1.5`, `>= 1.3` times its quiet max, quiet max `+ 0.3`, and `>= 1.15` times its max outside the window. Clear if `n_bright >= 20`, span `>= 50` MHz, contiguous run `>= 10` (one-channel gap allowed), dominance `>= 1.2`, and station hot-peak within 20 s. Returns the original frames.
+
+Runner `example/rfi_flagging/select_june17.py`. Figures and table in `example/rfi_flagging/gallery/june17/clear/`. Test `tests/test_clear_burst.py` on cache `1339475176.pkl`. Network peak 2022-06-17 04:27:52. Kept 9 of 51. Combination still does not call this selection.
+
 ## 2027-01-01 — [cursor] The 17 June 2022 stations after the missing samples
 
 Figures shown from `example/rfi_flagging/gallery/june17/prepared/`, 51 PNG files written 31 Dec 2026 17:07–17:08. Runner `example/rfi_flagging/prepare_june17.py`. Cache `example/ecallisto_ng_cache/events/1339475176.pkl`. Window drawn: 2022-06-17 04:24:53 to 04:31:53 UT. Display: masked NaN as black, plasma, 1 to 99.5 percentile, quiet range kept at least 0.9 to 1.15.

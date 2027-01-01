@@ -31,6 +31,16 @@ workhorse. This file is the running memory for both agents.
 
 ---
 
+## 2027-01-01 — [cursor] Stations where the 17 June burst is clear
+
+**Question.** On 17 June 2022, which e-Callisto stations show the type III near 04:28 UT clearly enough to keep?
+
+**What we found.** Nine of the 51 stations are kept. The burst time is found from the stations themselves: it is 04:27:52 UT, the moment when the median station has the largest share of bright channels. A station is kept when, around that time, at least 20 channels rise well above their quiet level, those channels span at least 50 MHz and include a contiguous run of at least 10 channels, and the station's own brightening peaks within 20 seconds of the common time. The kept stations are Australia-ASSA 60, Almaty 58 and 59, India-Gauri, India-Ooty 01 and 02, India-Udaipur, Krim, and KASI. On KASI the burst is visible and weaker than on Ooty. Malaysia-Banting, Mongolia, and Hurbanovo are not kept: the bright channels do not form a wide contiguous band, and on Malaysia the strongest brightening is later in the record. Humain starts after the burst. The night-side and interference-dominated records are not kept.
+
+**What it means and what next.** A combination of this burst can start from these nine stations. The cuts were set on this one event. They have not been tried on another day. The combination itself still starts from the archive digits.
+
+**Review.** A first cut required the burst to be much stronger than every later brightening. That cut dropped Krim and Gauri, although the burst is clear on both, because each has a later bright episode. The station peak time is the better test. KASI is the weakest station kept.
+
 ## 2027-01-01 — [cursor] The 17 June 2022 stations after the missing samples
 
 **Question.** After the bad samples of 17 June 2022 are marked missing, which stations still show the type III near 04:28 UT?
