@@ -31,6 +31,16 @@ workhorse. This file is the running memory for both agents.
 
 ---
 
+## 2027-01-01 — [cursor] The 17 June 2022 stations after the missing samples
+
+**Question.** After the bad samples of 17 June 2022 are marked missing, which stations still show the type III near 04:28 UT?
+
+**What we found.** The same preparation was applied to all 51 station records of that quarter hour. Each record keeps its native times and frequencies. A bad sample is left missing, and the channel itself is kept. The type III is clear on Australia-ASSA 60, Almaty 58 and 59, India-Gauri, India-Ooty 01 and 02, India-Udaipur, and Krim. It is faint on KASI, Mongolia, Hurbanovo, and Malaysia-Banting. Australia-ASSA 62 and 63 still have low-frequency interference that sets the colour scale, so the burst is hard to see. Landschlacht and IRSOL still look busy: the sharp pulses are marked missing, and the steady lines remain. Most European and Alaskan records do not show the burst. The stations were not combined. A check on 3 October 2024 only asked whether the same rule left that type III in place. It is not the event under study.
+
+**What it means and what next.** The burst is still in the single-station records after the missing-sample treatment. The figures are not yet clean enough for a combination of all 51 stations. The next step is to combine the stations that show the burst, if André wants that combination.
+
+**Review.** The previous reply also showed 3 October, and André could not see the 17 June figures he asked for. Claude is right that the narrow-rise rule has not been tested on a noise storm, and that the combined spectrum still does not use this preparation. Claude's request to keep saturated samples as lower limits conflicts with André's instruction to mark them missing. That choice stays as André set it, until he changes it.
+
 ## 2026-12-31 — [claude] Daily update
 
 This entry covers the evening of 30 December and 31 December. The MWA work

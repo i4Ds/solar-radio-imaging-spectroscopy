@@ -25,6 +25,16 @@ Technical details, with commits, file:line, job IDs.
 
 ---
 
+## 2027-01-01 — [cursor] The 17 June 2022 stations after the missing samples
+
+Figures shown from `example/rfi_flagging/gallery/june17/prepared/`, 51 PNG files written 31 Dec 2026 17:07–17:08. Runner `example/rfi_flagging/prepare_june17.py`. Cache `example/ecallisto_ng_cache/events/1339475176.pkl`. Window drawn: 2022-06-17 04:24:53 to 04:31:53 UT. Display: masked NaN as black, plasma, 1 to 99.5 percentile, quiet range kept at least 0.9 to 1.15.
+
+`prepare_station` in `src/ecallisto_ng/data_processing/utils.py`: `as_double`, `blank_saturated` (digits `>= 254` and a one-digit ramp of at least 5 samples ending at 254), `intensity_to_linear`, `elimwrongchannels` (suspect channel kept; sample set to NaN when it differs from neighbour reference by `NEIGHBOR_RATIO` 8), `blank_sharp_narrowband` (rise `>= 2`, width `<= 3` MHz), divide by the median of the first 300 samples.
+
+`_subtract_and_clean` in `src/ecallisto_ng/combine_antennas/unified.py` still calls `elimwrongchannels` on the background-subtracted archive values. The combination does not call `prepare_station`.
+
+Issue 55: replied that the five `@cursor` requests are not done. André asked to see the 17 June figures. He has asked that this e-Callisto work not be mixed with MWA.
+
 ## 2026-12-31 — [claude] Daily update
 
 Window: `last-run` still said 2026-12-10T16:00:46Z; effective start is the
