@@ -25,6 +25,16 @@ Technical details, with commits, file:line, job IDs.
 
 ---
 
+## 2027-01-01 — [cursor] The nine clear 17 June stations, combined
+
+`combine_prepared_stations` in `src/ecallisto_ng/combine_antennas/prepared.py`. Calls `prepare_station`, places each station on the finest cadence and the finest channel spacing, aligns clocks, averages antennas of one instrument, then averages the instruments. A frequency only one station records keeps that station's value. Does not call `unified_spectrogram`: background subtraction and dynamic-range weights would undo the quiet-level scale.
+
+Clock: light curve is the median of `clip(I - 1, 0)` on 80–350 MHz, or on the station band if fewer than 5 grid channels fall there. Reference instrument INDIA-OOTY, antenna INDIA-OOTY_02. Lag kept only if correlation `>= 0.5`, better than zero lag by `0.05`, and the two burst peaks differ by more than 2 s. Lags on this event: ALMATY_58 `+3.75` s, KRIM_00 `-3.5` s, the other seven `0`. A full-spectrogram correlation had given INDIA-OOTY_01 `+3.5` s and INDIA-GAURI_59 `-13.75` s.
+
+`blank_dropouts` at the end of `prepare_station`: a sample below 0.5 whose centred median over 8 s is above 0.8 is set to NaN. On Australia-ASSA 60 this blanks the drops near 150 MHz at 2022-06-17 04:25:45. A channel that stays low, as on INDIA-OOTY_01 near 105 MHz, is left.
+
+Runner `example/rfi_flagging/combine_june17.py`. Figures `example/rfi_flagging/gallery/june17/combined/mean_full.png` and `mean_band.png`, window 04:24:53–04:31:53 UT, band figure 80–350 MHz. Shape `(3841, 1318)`, cadence 0.25 s, channel step 0.625 MHz. Zoom median 1.0, 99.5th percentile 1.70. Tests `tests/test_prepared_combine.py` and `tests/test_clear_burst.py` passed on cache `1339475176.pkl`. Local and uncommitted. `unified_spectrogram` still starts from the archive digits.
+
 ## 2027-01-01 — [cursor] Stations where the 17 June burst is clear
 
 `stations_with_clear_burst` in `src/ecallisto_ng/combine_antennas/clear_burst.py`. Prepares each station with `prepare_station`, finds the network peak from the median fraction of channels `>= 1.4`, then scores a window from 30 s before to 50 s after that peak. A bright channel has burst-window max `>= 1.5`, `>= 1.3` times its quiet max, quiet max `+ 0.3`, and `>= 1.15` times its max outside the window. Clear if `n_bright >= 20`, span `>= 50` MHz, contiguous run `>= 10` (one-channel gap allowed), dominance `>= 1.2`, and station hot-peak within 20 s. Returns the original frames.

@@ -31,6 +31,16 @@ workhorse. This file is the running memory for both agents.
 
 ---
 
+## 2027-01-01 — [cursor] The nine clear 17 June stations, combined
+
+**Question.** When the nine stations that show the 17 June 2022 type III are put on one clock and averaged, is the burst still there?
+
+**What we found.** Yes. The combination keeps the type III near 04:28 UT, from about 90 MHz to about 340 MHz, including the two bright groups. Each station was first converted to linear intensity relative to its own quiet level. The two Ooty antennas were averaged as one instrument. The clock is Ooty. Almaty 58 was 3.75 seconds late and Krim was 3.5 seconds early; those two were shifted. The other stations already agreed with Ooty to within about a second and were left on their recorded times. A first alignment that correlated the whole spectrogram was wrong: it moved the two Ooty antennas 3.5 seconds apart and moved Gauri by 14 seconds. Australia-ASSA also has brief drops, about every 15 seconds, near 150 MHz. Those drops are now marked missing. Before that, they drew dark bars across the combination, although the other stations were quiet there.
+
+**What it means and what next.** The burst survives the average of the stations that see it. The combination is fainter than the strongest single station, because a station that sees the burst weakly pulls the mean down. Steady lines remain, including lines that only one station records at a frequency the others do not cover. The cuts and the clock rule were set on this one event. The older combination still starts from the archive digits and does not use this preparation.
+
+**Review.** Correlating the full spectrogram is not a clock. Stations that share no frequency with Ooty got no lag at all, and stations that share a band locked onto interference. The burst light curve is the better clock, and a shift is kept only when the burst peaks already disagree by more than 2 seconds. The dark bars were a preparation miss on one station, not a property of the burst.
+
 ## 2027-01-01 — [cursor] Stations where the 17 June burst is clear
 
 **Question.** On 17 June 2022, which e-Callisto stations show the type III near 04:28 UT clearly enough to keep?
