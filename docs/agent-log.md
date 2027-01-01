@@ -31,6 +31,16 @@ workhorse. This file is the running memory for both agents.
 
 ---
 
+## 2027-01-01 — [cursor] A station that sees the burst should add to it
+
+**Question.** When several stations see the same type III, should the combination be brighter than the strongest station, or fainter?
+
+**What we found.** It should be brighter. The figure shown earlier was the mean of the stations. A mean divides by the number of stations, so a station that is still near its quiet level lowers the result. At 04:27:54 UT and 167 MHz, four stations record the sample: Australia-ASSA at 4.8 times its quiet level, India-Gauri at 12.0, KASI at 2.4, and India-Udaipur at 1.0. The mean is 5.1, below Gauri alone. Adding the excesses of those four stations gives 17.3. A station at its quiet level adds nothing. The sum of the excesses keeps the type III and is brighter than the mean.
+
+**What it means and what next.** The combination of this burst should add the stations. The mean was the wrong product for that. The sum also adds a line that only one station has, so the interference that remains on a single record is still in the sum.
+
+**Review.** The earlier note said a weak station pulls the mean down. That is true of the mean, and it does not describe a sum. André is right that every station should contribute.
+
 ## 2027-01-01 — [cursor] The nine clear 17 June stations, combined
 
 **Question.** When the nine stations that show the 17 June 2022 type III are put on one clock and averaged, is the burst still there?

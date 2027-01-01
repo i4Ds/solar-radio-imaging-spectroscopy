@@ -25,6 +25,12 @@ Technical details, with commits, file:line, job IDs.
 
 ---
 
+## 2027-01-01 — [cursor] A station that sees the burst should add to it
+
+The combined figures shown first are the mean, `mean_full.png` and `mean_band.png`. The sum figures are `example/rfi_flagging/gallery/june17/combined/sum_full.png` and `sum_band.png`. Sum is `1 + sum(I_station - 1)` over instruments that have a finite sample. Ooty antennas are averaged before the sum. Same clocks and lags as the mean.
+
+At 2022-06-17 04:27:54.042, 166.88 MHz: ASSA 4.804, Gauri 12.045, Udaipur 1.027, KASI 2.432. Mean 5.077. Sum of excesses + 1 = 17.308. Burst-window 99th percentile on 80–350 MHz: mean 2.62, sum 9.43. `combine_prepared_stations` still returns the mean. Local and uncommitted.
+
 ## 2027-01-01 — [cursor] The nine clear 17 June stations, combined
 
 `combine_prepared_stations` in `src/ecallisto_ng/combine_antennas/prepared.py`. Calls `prepare_station`, places each station on the finest cadence and the finest channel spacing, aligns clocks, averages antennas of one instrument, then averages the instruments. A frequency only one station records keeps that station's value. Does not call `unified_spectrogram`: background subtraction and dynamic-range weights would undo the quiet-level scale.
