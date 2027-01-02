@@ -286,7 +286,7 @@ Older highlights: [docs/older-highlights.md](docs/older-highlights.md).
 
 <a id="where-we-are"></a>
 
-## Where we are (31 December 2026)
+## Where we are (2 January 2027)
 
 **Season I — imaging (October–December).**
 
@@ -332,7 +332,8 @@ Older highlights: [docs/older-highlights.md](docs/older-highlights.md).
   cluster was not reachable on 23 October). Three of them lie at a slightly
   higher frequency because the observation lacks 162.6 MHz, and in three the
   MWA shows no clear burst at that frequency. None of these images has a
-  written verdict yet. Five more events are under embargo until 2027–2028.
+  written verdict at that time (written on 1 January, see "Since
+  31 December"). Five more events are under embargo until 2027–2028.
   The round started on 23 October is done (checked 26 October). Nine of the
   ten events from 2022–2024 were imaged; on 29 December 2024 P-AIRCARS stops
   with a programming error, and on 21 December 2023 the image shows only
@@ -740,8 +741,32 @@ Older highlights: [docs/older-highlights.md](docs/older-highlights.md).
   results. Cursor began preparing the e-Callisto spectra of the type III
   burst of 17 June 2022: eight station records show it clearly. The impossible
   polarisation of 2024–2026 was not worked on. No new campaign images.
-- **Next:** extract the calibration data of the seven restarted days again,
-  so that their runs can work. Find what in the 2024–2026 data makes the
+- **Since 31 December:** André and Claude reviewed all 36 image products of
+  the October burst campaign: 17 can stay, 15 stay with a caveat, 4 must be
+  made again. Where STIX saw the flare, the radio source lies within half a
+  solar radius of it in 8 of 10 observations. On 12 December 2025 one of the
+  eleven frequencies (177 MHz) puts the burst at the centre of the disk while
+  its neighbours put it at the west limb; that is an instrumental error, cause
+  not confirmed. The brightness of all October images is uncertain, because
+  that version of P-AIRCARS removed interference flags from the calibration
+  source. They also checked the polarisation (leakage) tables of eight quiet-Sun
+  days: 34 of 169 change the brightness by more than 15 per cent or shift the
+  circular polarisation by 10 points or more, 28 of them on the four days with
+  a strongly polarised source. These tables make most of the brightness
+  differences between neighbouring frequencies; why they go wrong is not
+  confirmed. The maps now carry a label where this happens; the maps
+  themselves are unchanged. State of the cluster on the evening of 1 January
+  (not reachable on 2 January): the calibration data of four of the seven
+  restarted days are back; 26 November 2024 has 10-second images at all
+  24 frequencies and, for the bursts, quarter-second images at the three
+  lowest (74, 78 and 83 MHz), not examined yet; a run of the 30 September
+  2022 burst at 160 MHz, every quarter of a second over the whole
+  five minutes, was started and had made no images yet. Cursor combined nine
+  e-Callisto stations for the type III burst of 17 June 2022; the burst is
+  clear from about 90 to 340 MHz. How the station clocks were aligned has to be
+  checked before its drift is measured. The impossible polarisation of
+  2024–2026 was not worked on.
+- **Next:** find what in the 2024–2026 data makes the
   polarisation larger than the brightness (first on calibrator-only maps,
   without P-AIRCARS's self-calibration). Find why the polarisation step
   changes the Sun's brightness on 17 September and 27 August 2014, and check
@@ -764,8 +789,11 @@ Older highlights: [docs/older-highlights.md](docs/older-highlights.md).
   of 1 to 2 arcminutes is a large part of the 100 arcsecond CASA / P-AIRCARS
   offset on 1 December). Check whether the centring explains the CASA / P-AIRCARS
   position offset on 1 and 4 December 2015 (a calculation, no new
-  images). Find why the P-AIRCARS weak-burst run makes no image. Then review the twenty campaign images, write down where each
-  burst lies and whether it is real; settle the possible saturation; then
+  images). Find why the P-AIRCARS weak-burst run makes no image. Then make the four rejected
+  campaign images again and measure how much the lost flags changed the October
+  brightness (the two images of the 30 September 2022 burst, at 148 and
+  160 MHz, differ 13 times in peak brightness, not explained); settle the
+  possible saturation; then
   the catalogue comparison with X-rays (STIX, GOES). The position offset
   matters here: 100 to 280 arcseconds can be enough to change which active
   region a burst is matched to.
@@ -777,8 +805,9 @@ SKA-Low solar pipeline. The solar Detailed Science Case
 end on an MWA observation on the laptop; next is running it on the SRCNet
 software stack.
 
-**Season II — e-Callisto (January–March, Mexico)** starts in January; a first
-test of preparing the station spectra (17 June 2022) was made on 31 December.
+**Season II — e-Callisto (January–March, Mexico)** starts now. First
+step: preparing and combining the station spectra of one burst (17 June 2022),
+begun on 31 December. MWA work from Season I is still open (above).
 
 The detailed plan is in [docs/sabbatical-plan.md](docs/sabbatical-plan.md).
 Notes on a replacement receiver are on their own page,

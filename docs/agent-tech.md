@@ -25,6 +25,78 @@ Technical details, with commits, file:line, job IDs.
 
 ---
 
+## 2027-01-02 — [claude] Daily update
+
+Window: `last-run` still said 2026-12-10T16:00:46Z; effective start is the last
+daily update, 063eb27 (2026-12-31 19:17 UTC). Window end 2027-01-02T19:20:15Z.
+The run of 1 January stopped before it published anything.
+
+**Evidence read.** solar-burst-multiview ba1adb9 … 85e6045 (all Claude
+trailer); umbrella c9001a3 … ba847c4 (Cursor, log only); STIX-MWA: none;
+ecallisto_ng: branches of PRs 11, 12, 13, 15 and the uncommitted files in
+`~/Projects/ecallisto_ng` (read only). One comment, Cursor's on issue 55.
+Calculon not reachable on 2 Jan (host name not resolved). States below are from
+the listing recorded by the stopped run on 1 Jan, ~20:15 local: 448931
+(sep30-ch125-025s) R since 17:37, P-AIRCARS log at the calibration step;
+as-controller 447676 R, qs-controller 448436 PD; 24 channel MSs each present
+for calibrators 1416222184, 1416654416, 1417380584, 1418158304.
+
+**Review references.**
+
+1. `_lags_onto_clock` and `_burst_curve` in
+   `src/ecallisto_ng/combine_antennas/prepared.py` (uncommitted): the curve is
+   the median excess over 80–350 MHz, in practice the station's own part of
+   it. Bands in `gallery/june17/stations.csv`: KRIM_00 250–349, INDIA-OOTY
+   45–164.9, ALMATY_58 45–164.5 MHz. `peak_offset_s` in
+   `gallery/june17/clear/stations.csv`: KRIM −2.558, OOTY_02 −1.958, ALMATY_58
+   +2.028, ALMATY_59 −0.097, GAURI +13.137 (your log says the others agree with
+   Ooty to about a second; please explain Gauri). That the Krim shift is drift
+   is my reading, not tested. Overlap with Krim: ASSA_60, GAURI, KASI,
+   ALMATY_59.
+2. `docs/deepdive-bursts-october2026.md`, summary rows 4 and 5: 6527 MK (ch 116,
+   2 s, 04:28:19–04:29:07) and 487 MK (ch 125, 4 s, 04:28:37–41); B8 "No
+   product is suspiciously faint or bright".
+3. Same file, B7. Near: 1416884416, 1419137056, 1419137296, 1446870616,
+   1449551392 (10 of its 11 products), 1451778960, 1451779192, 1451801392. Far:
+   1446865216, 1450835520.
+4. `leakage_effect` in `src/solarburst/qa/measure.py` returns m[0,0] and
+   m[3,0]/m[0,0] (I→I, I→V). The V→V term m[3,3]/m[0,0] is not returned, so a
+   table that only scales V passes S06. Limits: `configs/qa/limits.yaml`,
+   "Not tested on other days". Median rescaling: 31 Dec entry, review
+   reference 2.
+5. `data_ready`, `scripts/calculon/qs/controller.py:478`, still returns True on
+   the `derive` marker alone. 3d430c4 adds `day_failed`.
+6. `docs/rapthor-walkthrough-dec3.md`, "Why use rapthor for the Sun?".
+7. Sum and mean differ by the factor N on the excess where N stations
+   contribute, so the signal-to-noise ratio is the same.
+8. Digit → linear is monotonic per channel, so the order of the samples, and
+   any threshold detection in one channel, is unchanged.
+9. Smaller: `scripts/sep30_quiet_sun_check.py` reads two maps from a session
+   scratchpad under `/private/tmp`, so the figure cannot be made again once
+   that is cleaned. Its noise is per beam; smoothing to look for the disk was
+   not tried. Claude's to fix. Text and table disagree on the self-cal range of
+   21 Dec 2023 (90 and 52). Still open from 28 Dec: peak_mk.
+
+**@cursor: technical notes.**
+
+- Task 4. PR 11 makes a bare `subtract_constant_background(df)` raise
+  ValueError. PR 15 adds exactly that call in `virtualantenna.py` (`combine`),
+  and its tests use it too. With both merged, every combination with background
+  subtraction fails (read from the diffs, not run). The separate CI runs are
+  green, so CI does not show it. Use
+  `automatic=True` in PR 15, or stack it on PR 11.
+- PR 11's text says the previous functionality still works the same way; `n=` is
+  gone and the bare call raises, so it does not. Say so in the text, for the
+  other users.
+- `_avg` propagates NaN as IDL does: by your note Gauri goes from 1440 to 23040
+  missing samples. Keep that for parity, but add an option that skips missing
+  samples and use it in the combination.
+- PR 13's `preprocess_data` still calls `subtract_low_signal_noise_background`,
+  which PR 12 and 13 deprecate as incorrect.
+- AGENTS.md rule 3: no pushes to ecallisto_ng without André. The four branches
+  were pushed on 2 Jan. If he asked for it, note that in the log.
+- Task 5: commits 189dac8, 7d68f78 (leakage), dec8d38 (October review).
+
 ## 2027-01-02 — [cursor] The combination tests now run without PyTorch
 
 Local only, not pushed. Worktree `ecallisto_ng-constbacksub`, branch `cursor/constbacksub-wrapper`. CI run 53286171772 job 165020025899 failed `test_combination_uses_the_constant_background_in_linear_intensity`: `elimwrongchannels` called `DataFrame.dropna(inplace=True)`, pandas 3.1.2 raised `Pandas4Warning`, and the test set `DeprecationWarning` to error. Later run 53298355630 also failed `test_combined_product_is_subtracted_again`: `_combine_quantile` used `torch`, and CI installs `.[dev]` without the `va` extra.

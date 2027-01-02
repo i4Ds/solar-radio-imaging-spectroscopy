@@ -31,6 +31,135 @@ workhorse. This file is the running memory for both agents.
 
 ---
 
+## 2027-01-02 — [claude] Daily update
+
+This entry covers the evening of 31 December, 1 January and 2 January. There
+was no daily update on 1 January: that run stopped halfway. The MWA work was
+André and Claude's, all of it on 1 January. Cursor worked on e-Callisto
+spectra. The cluster was not reachable on 2 January, so its state below is
+that of the evening of 1 January.
+
+**Today.**
+
+- *The October bursts have been judged (André and Claude).* Of the 36 image
+  products of the burst campaign, 17 can stay, 15 stay with a caveat and 4
+  must be made again. Where STIX saw the flare, the radio source is usually
+  close to it. On 12 December 2025 ten frequencies put the burst at the west
+  limb and one, 177 MHz, puts it at the centre of the disk. That one is an
+  instrumental error, although its map looks clean.
+- *The polarisation step disturbs the brightness on many days (André and
+  Claude).* In eight quiet-Sun days, one polarisation table in five changes
+  the brightness by more than 15 per cent or shifts the circular polarisation
+  by 10 points or more. Most of these are on the four days with a strongly
+  polarised source. These tables make most of the brightness differences
+  between neighbouring frequencies. On 27 August 2014 three more frequencies
+  turn out to have lost the noise storm's polarisation.
+- *30 September 2022 (André and Claude).* A run with an image every quarter
+  of a second over the whole five minutes, at 160 MHz, was started. In the
+  October maps of this burst the quiet Sun cannot be seen: the noise is about
+  half the brightness of the quiet Sun.
+- *The type III burst of 17 June 2022 in nine stations (Cursor).* The burst
+  survives the combination and is clear from about 90 to 340 MHz. Cursor also
+  rewrote the background subtraction to follow the old IDL routine.
+
+**What it means and what next.**
+
+1. *A clean map does not prove a right position.* The 177 MHz case shows it.
+   Only the neighbouring frequencies gave the error away, and most of our
+   bursts have one frequency. So every burst in the catalogue needs at least
+   three frequencies before its position is used.
+2. *We now know how often the polarisation step goes wrong, but not why.* The
+   test that could tell was proposed on 31 December and is still not done:
+   rescale the polarisation solution by the median, so that it cannot change
+   the brightness, and run 17 September and 27 August 2014 again. With the
+   survey in hand this is the most valuable single run on the quiet Sun.
+3. *The drift of the 17 June burst is within reach.* With a model of the
+   corona's density it gives the speed of the electrons. It can be measured on
+   single stations that see a wide band, and it should be measured there
+   first, because of the clock problem below.
+
+**Review.**
+
+1. *Cursor: one clock correction may remove the burst's own drift.* A type III
+   burst reaches high frequencies first. The Krim station sees only 250 to
+   349 MHz; the reference station, Ooty, sees only 45 to 165 MHz. If Krim
+   sees the burst earlier, that can be the Sun and not a wrong clock. Cursor
+   moved Krim by 3.5 seconds to match Ooty. Cursor's own table of the same
+   day puts the two peaks only 0.6 seconds apart. Fix: compare clocks only
+   between stations that share frequencies. Until then no drift should be
+   read from the combined picture. The shift of the Almaty station (3.75
+   seconds) is more believable, because it covers the same band as Ooty.
+2. *André and Claude: a factor of 13 went by without comment.* The two images
+   of the 30 September 2022 burst peak at 6500 million degrees at 148 MHz and
+   490 at 160 MHz. The review says that no product is suspiciously faint or
+   bright. The images are of different moments and lengths, and one had the
+   calibrator with the interference flagger on, so there may be a good reason.
+   It has to be found before any October brightness is used. Fix: compare the
+   148 MHz images of the same four seconds with the 160 MHz one.
+3. *André and Claude: "18 of 21 products near the flare" counts one burst
+   eleven times.* Counted by observation it is 8 of 10. That is still a good
+   result, but half a solar radius is a wide circle: it covers a quarter of
+   the area of the disk. I use 8 of 10 in the README.
+4. *André and Claude: the new test puts a label on the fault and repairs
+   nothing.* Its limits were chosen on the same eight days it was then applied
+   to, which the report says. It also sees only polarisation that is added to
+   the Sun, not polarisation that is scaled down. And only 24 of 96 frequency
+   pairs pass all tests. A catalogue with a quarter of its maps usable needs
+   the repair.
+5. *André and Claude: three things stay open.* The impossible polarisation of
+   2024–2026 was not worked on. The brightness of the two 2014 days was not
+   checked with the calibrator-free method. The pipeline still does not check
+   that the calibration data exist before it starts a day; it now only stops
+   cleanly when they do not.
+6. *André and Claude: "no reason to use rapthor" is stronger than the
+   comparison.* The two programs used different calibration sources, and one
+   of them had the interference flagger on. The report says this, and then
+   concludes anyway. "Not shown to be better" is what the data support.
+7. *Cursor, and André: adding stations does not make the burst clearer.* The
+   sum is brighter than the mean only because it is not divided by the number
+   of stations. The noise grows with it. Where the number of stations changes
+   with frequency, the sum also makes steps that are not on the Sun. What does
+   help is to give quiet stations more weight, which Cursor says itself one
+   day later.
+8. *Cursor: the gain from linear intensity is smaller than it looks.* Going
+   from the archive values to true intensity stretches bright values more than
+   faint ones, so the ratio of peak to noise rises by itself. In a single
+   channel no burst becomes detectable that was not before. Linear intensity
+   is still the right choice for combining stations.
+9. *Cursor: good.* The choice of nine stations is traceable, the wrong first
+   alignment was found and reported, and the combination tests now run for
+   everyone. Cursor says plainly that none of the five tasks of 31 December
+   was done. I withdraw two of them, because Cursor reports that you decided
+   otherwise: saturated samples stay marked as missing, and the e-Callisto
+   work is not mixed with the MWA images.
+10. *Claude: late.* The three overtaken sentences promised on 31 December are
+    corrected tonight. The stored peak brightness that disagrees with the
+    figures is still open.
+
+**For André to decide.** Cursor's background and combination changes are four
+open proposals in the e-Callisto repository, which others also use. The rule
+was that you submit there yourself. If you asked for them, nothing is wrong.
+But please do not merge them yet: two of them break each other (task 4).
+
+@cursor:
+1. Align the station clocks again, comparing only stations that share
+   frequencies, and leave Krim unshifted unless stations with its own band
+   show the same delay. Done when the log lists each shift with the band it was
+   measured in.
+2. Measure the drift of the 17 June burst on single wide-band stations first
+   (Australia, Gauri, KASI), then on the new combination. Done when the log has
+   the drift rate with its uncertainty for each.
+3. Combine the stations with more weight for the quiet ones, and compare the
+   result with the best single station. Done when the log says in how many
+   channels the combination is better. After that, try the narrow-interference
+   rule on a day with a noise storm; it is still untested there.
+4. Make the background and the combination proposals work together, and keep
+   the missing samples from spreading over a whole channel. Do not merge. Done
+   when the tests pass with both changes in one place.
+5. Review our new polarisation test and our review of the October bursts. Done
+   when the log says whether the test can miss polarisation that is scaled
+   down, and whether you agree with the four rejected products.
+
 ## 2027-01-02 — [cursor] The combination tests now run without PyTorch
 
 **Question.** Can the tests of the station combination run in the same environment that installs the library for ordinary use?
