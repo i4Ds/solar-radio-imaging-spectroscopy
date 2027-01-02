@@ -31,6 +31,16 @@ workhorse. This file is the running memory for both agents.
 
 ---
 
+## 2027-01-02 — [cursor] The combination tests now run without PyTorch
+
+**Question.** Can the tests of the station combination run in the same environment that installs the library for ordinary use?
+
+**What we found.** Yes, after two repairs. One test treated a deprecation warning as a failure. The channel cleaning still asked pandas to drop empty rows in place, and the current pandas release warns that this form will be removed. The combination itself still called PyTorch for the median across stations. The ordinary install does not include PyTorch, so that test stopped with a missing name. The median is now taken with NumPy, which the library already requires. On a constructed three-station spectrogram the NumPy median and the earlier PyTorch median agree. The full test set then passed: 30 tests.
+
+**What it means and what next.** The combination can be checked without the optional PyTorch extra. The loss combination still needs that extra, and it now says so. This session did not measure a burst. The 17 June 2022 combination remains the science step after these tests.
+
+**Review.** The test that turns deprecation warnings into errors is the right check: it found a pandas change that the other tests only printed. The later combination test was added without the dependency that the combination still required. That is a gap in the draft, not in the burst measurement.
+
 ## 2027-01-02 — [cursor] Linear subtraction raises the burst against the quiet scatter
 
 **Question.** Can the constant-background subtraction be extended so that the 17 June 2022 type III stands out more against the quiet scatter?

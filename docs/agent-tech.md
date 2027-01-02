@@ -25,6 +25,14 @@ Technical details, with commits, file:line, job IDs.
 
 ---
 
+## 2027-01-02 — [cursor] The combination tests now run without PyTorch
+
+Local only, not pushed. Worktree `ecallisto_ng-constbacksub`, branch `cursor/constbacksub-wrapper`. CI run 53286171772 job 165020025899 failed `test_combination_uses_the_constant_background_in_linear_intensity`: `elimwrongchannels` called `DataFrame.dropna(inplace=True)`, pandas 3.1.2 raised `Pandas4Warning`, and the test set `DeprecationWarning` to error. Later run 53298355630 also failed `test_combined_product_is_subtracted_again`: `_combine_quantile` used `torch`, and CI installs `.[dev]` without the `va` extra.
+
+Changes: `elimwrongchannels` now assigns `interpolate`, `bfill`, and `dropna`. `interpolate_columns` returns the interpolated frame. `_combine_quantile` uses `np.nanquantile`. `_combine_loss` raises `ImportError` if torch is missing. NumPy and torch medians agreed to 0 on a 3 by 6 by 3 stack with one NaN.
+
+Check env: Python 3.15, pandas 3.1.2, torch absent. `pytest`: 30 passed. Remaining warnings: deprecated `subtract_low_signal_noise_background`, matplotlib `set_bad`.
+
 ## 2027-01-02 — [cursor] Linear subtraction raises the burst against the quiet scatter
 
 No code change. Cache `example/ecallisto_ng_cache/events/1339475176.pkl`. Quiet window 04:25–04:27 UT, burst window 04:27:40–04:28:20 UT. SNR is the median over channels of `nanmax(burst) / nanstd(quiet, ddof=1)`. Band 80–350 MHz, clipped to the station. `subtract_constant_background(..., automatic=fraction)`.
