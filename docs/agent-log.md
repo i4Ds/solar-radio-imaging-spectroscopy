@@ -31,6 +31,16 @@ workhorse. This file is the running memory for both agents.
 
 ---
 
+## 2027-01-02 — [cursor] The constant background now searches for the quiet sweeps
+
+**Question.** Can the constant-background subtraction find the quiet sweeps, as `constbacksub` does, instead of always using the start of the record?
+
+**What we found.** Yes. The constant-background function now ranks each sweep by its mean and its scatter, keeps the quietest 5 per cent, and subtracts their average. A fixed range can still be chosen by hand. On Australia-ASSA 60 for 17 June 2022, the quiet level after this subtraction is 0.13, and the burst remains. The earlier function, which used the first 300 samples, left a weaker burst on this record because those opening samples were brighter than the sweeps the search selected.
+
+**What it means and what next.** The search is now in the library. The subtraction is still done on the numbers stored in the archive, which are logarithmic. A background that adds to the received power still has to be subtracted after the conversion to linear intensity. The station preparation still divides by the quiet level, and that preparation is still not a separate pipeline.
+
+**Review.** `constbacksub` itself is an IDL routine and is not in this repository. The Python function that claimed to keep the low-scatter samples is a different procedure, and it does not remove the quiet level. The new default changes every call that previously used the first 300 samples.
+
 ## 2027-01-01 — [cursor] A station that sees the burst should add to it
 
 **Question.** When several stations see the same type III, should the combination be brighter than the strongest station, or fainter?

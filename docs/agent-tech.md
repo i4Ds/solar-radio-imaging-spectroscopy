@@ -25,6 +25,12 @@ Technical details, with commits, file:line, job IDs.
 
 ---
 
+## 2027-01-02 — [cursor] The constant background now searches for the quiet sweeps
+
+`subtract_constant_background` in `src/ecallisto_ng/data_processing/utils.py` now defaults to the `constbacksub` `/auto` selection: byte-scaled mean plus truncated byte-scaled standard deviation, lowest 5 per cent, inclusive count as in the IDL `list(0:nPart)`. Manual `minimum`/`maximum` and `direction` are kept. `n=` still selects the median of the first `n` rows. `return_background=True` returns the subtracted spectrum. Subtraction is in the units of the input frame. No linear conversion inside the function.
+
+ASSA 60, cache `1339475176.pkl`, archive values: quiet median after the new default 0.134, burst-window 99th percentile 26.63. Earlier reimplementation of `constbacksub` on the same record: quiet 0.12, burst 26.85. Test `tests/test_constant_background.py` passed. `test_bg_subs.py` was not run: it downloads. Local and uncommitted. `prepare_station` still divides and still lives in `utils.py`.
+
 ## 2027-01-01 — [cursor] A station that sees the burst should add to it
 
 The combined figures shown first are the mean, `mean_full.png` and `mean_band.png`. The sum figures are `example/rfi_flagging/gallery/june17/combined/sum_full.png` and `sum_band.png`. Sum is `1 + sum(I_station - 1)` over instruments that have a finite sample. Ooty antennas are averaged before the sum. Same clocks and lags as the mean.
