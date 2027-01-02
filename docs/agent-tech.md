@@ -25,6 +25,14 @@ Technical details, with commits, file:line, job IDs.
 
 ---
 
+## 2027-01-02 — [cursor] Linear subtraction raises the burst against the quiet scatter
+
+No code change. Cache `example/ecallisto_ng_cache/events/1339475176.pkl`. Quiet window 04:25–04:27 UT, burst window 04:27:40–04:28:20 UT. SNR is the median over channels of `nanmax(burst) / nanstd(quiet, ddof=1)`. Band 80–350 MHz, clipped to the station. `subtract_constant_background(..., automatic=fraction)`.
+
+Archive / linear, fraction 0.05: ASSA 60, 108–350 MHz, 5.44 / 6.85. Ooty 02, 80–165 MHz, 7.21 / 10.11. Gauri, 5.55 / 6.52. Udaipur, 80–247 MHz, 5.29 / 6.20. KASI, 4.25 / 4.82. Krim, 250–349 MHz, 34.54 / 103.08.
+
+Linear best fraction among 0.01, 0.02, 0.05, 0.10, 0.20: ASSA 0.05 (6.85), Ooty 0.05 (10.11), Gauri 0.05 (6.52), Udaipur 0.02 (6.21), KASI 0.01 (5.08), Krim 0.01 (103.09). ASSA archive quiet median channel std stays 0.6416 for every fraction. MAD of the quiet window is often zero on the integer archive values; the earlier MAD ratios are not used. Figure `example/rfi_flagging/gallery/june17/background_change/snr_vs_fraction.png`.
+
 ## 2027-01-02 — [cursor] The constant background now follows constbacksub
 
 `subtract_constant_background` in `src/ecallisto_ng/data_processing/utils.py` now follows `constbacksub.pro` (SSW `ethz_old/idl/modify/constbacksub.pro`). Default `direction='X'`. Manual mode requires `minimum` and `maximum`; both are clamped to `[0, nx-1]` and `maximum` is excluded, as `LIndGen(max-min)+min`. `automatic=True` or `1` uses 5 per cent; a fraction uses that fraction. `Keyword_Set` is false for `automatic=0`. Ranking: `Avg(im, 1)` without `/NAN`, `Sigma(im, 1, 1)` with the documented dimension (same axis as `Avg`; the surviving obsolete `sigma.pro` listing passes a 0-based dimension to `TOTAL` and would not match `Avg` on a non-square image), non-finite scatter replaced by `Max(sig)`, `BytScl` float formula `(255+0.9999)*(x-min)/(max-min)`, `Fix`, `Sort`, `nPart = min(N*fraction, nx-1)` truncated, `list(0:nPart)` inclusive. Background is `Avg` of the selected profiles, not a median, and missing samples propagate. `return_background` and `return_background_array` correspond to `BACKGROUND` and `BKGARR`. The old `n=` median path is removed. Callers that previously passed only the frame now pass `automatic=True`.

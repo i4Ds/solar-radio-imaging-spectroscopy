@@ -31,6 +31,16 @@ workhorse. This file is the running memory for both agents.
 
 ---
 
+## 2027-01-02 — [cursor] Linear subtraction raises the burst against the quiet scatter
+
+**Question.** Can the constant-background subtraction be extended so that the 17 June 2022 type III stands out more against the quiet scatter?
+
+**What we found.** Yes, and the useful change is the domain, not a new search. The quiet scatter of a channel barely changes when a constant background is subtracted, so the signal-to-noise ratio changes only if the burst excess changes. On Australia-ASSA 60, India-Ooty 02, and India-Gauri, the same automatic search in linear intensity gives a higher ratio than the search on the archive values: 6.85 against 5.44, 10.11 against 7.21, and 6.52 against 5.55. The ratio is the median, over the channels, of the burst peak divided by the scatter of the quiet window. Changing the fraction of quiet sweeps from 1 per cent to 20 per cent moves that ratio only a little. In linear intensity the default 5 per cent is already the best of those fractions on these three stations.
+
+**What it means and what next.** `constbacksub` can stay as it is. The extension that raises the signal-to-noise ratio is to convert to linear intensity first, then subtract the quiet spectrum. Dividing each channel by its quiet level is a different operation, and it is not required for this gain. The combination of stations is a separate step: a station with quieter channels should count for more. That combination has not been measured here.
+
+**Review.** A first ratio used the median absolute deviation of the quiet window. On these records that deviation is often zero, because the archive values are integers, so that ratio is not a usable measure. The quiet standard deviation is the measure used above.
+
 ## 2027-01-02 — [cursor] The constant background now follows constbacksub
 
 **Question.** Does the constant-background subtraction now do what `constbacksub` does, and does that change the 17 June 2022 spectrograms?
