@@ -31,6 +31,16 @@ workhorse. This file is the running memory for both agents.
 
 ---
 
+## 2027-01-02 — [cursor] The constant background now follows constbacksub
+
+**Question.** Does the constant-background subtraction now do what `constbacksub` does, and does that change the 17 June 2022 spectrograms?
+
+**What we found.** The Python function now follows `constbacksub`. Without the automatic search it needs a first and last profile, and the last is excluded. The automatic search is requested, as in `constbacksub(z, /auto)`. It keeps the quietest profiles, including the extra profile that the IDL range keeps, and subtracts their average. A missing sample is not skipped. On Australia-ASSA 60, with no missing samples, the quiet median after the automatic search is 0.13 and the burst remains. The previous search gave the same quiet median; the largest sample difference is 0.38 of the stored archive units. The older library function, the median of the first 300 samples, left a burst 99th percentile of 13.0 on that record. The automatic search leaves 26.4.
+
+**What it means and what next.** On a complete record the picture is the quiet-sweep subtraction already shown. After bad samples are marked missing, the identical routine spreads each missing sample across that channel, because the average of a channel that contains a missing sample is itself missing. On India-Gauri that turns 1440 missing samples into 23040, and 3 per cent of the burst window is missing. The burst is still visible. The subtraction is still done on the logarithmic archive values. The station preparation still divides by the quiet level.
+
+**Review.** The previous Python function was not `constbacksub`. It searched by default, skipped missing samples, kept the old first-sample median, and scaled the ranks with a different formula. Those differences are removed. IDL itself is not installed here, so the match is to the published source of `constbacksub` and of the average, scatter, and byte-scale routines it calls.
+
 ## 2027-01-02 — [cursor] The constant background now searches for the quiet sweeps
 
 **Question.** Can the constant-background subtraction find the quiet sweeps, as `constbacksub` does, instead of always using the start of the record?
